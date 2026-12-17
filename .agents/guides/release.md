@@ -45,9 +45,9 @@ The tag starts `.github/workflows/release.yml`. The workflow:
 4. copies `LICENSE` and `NOTICE` into each package, and publishes the packages
    in the order `core`, `elements`, `templates`, `webhelp`.
 
-The workflow runs `npm publish`, not `npm stage publish`, so no maintainer
-approval is necessary. The registry can show a new version some minutes after
-the publish.
+npm can hold a version for approval even after `npm publish`. While it waits,
+npm shows the version `0.0.0-stage`. A maintainer of the package approves the
+version on npmjs.com. The version `0.1.1` waited between one and five minutes.
 
 When a step fails, the steps after it do not run. A failure in step 4 can
 leave some packages published. Fix the cause and publish the other packages
