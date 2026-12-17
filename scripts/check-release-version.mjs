@@ -1,34 +1,24 @@
 #!/usr/bin/env node
 /**
- * Check the release version and write the DITA-OT plugin registry entry.
+ * Check that the four plugin packages, their dependencies on each other, and
+ * the Maven module of `RenderSiteTask` have the version of the release tag.
  *
- * The script checks that the four plugin packages, their dependencies on each
- * other, and the Maven module of `RenderSiteTask` have the version of the
- * release tag. Then it reads `dist/com.oxygenxml.webhelp.lite.zip` and writes
- * `dist/com.oxygenxml.webhelp.lite.json`: the entry of this version for the
- * DITA-OT plugin registry (https://github.com/dita-ot/registry), with the
- * address of the zip on the GitHub release and its SHA-256 checksum.
- *
- * Usage: `node scripts/release-files.mjs --tag v<version>`. Run
- * `npm run build:plugin` before.
+ * Usage: `node scripts/check-release-version.mjs --tag v<version>`.
  */
 
-import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { PLUGIN_ID, PLUGIN_ZIP, REPO_ROOT } from './lib/bundles.mjs';
+import { REPO_ROOT } from './lib/bundles.mjs';
 
 const PACKAGES = ['core', 'elements', 'templates', 'webhelp'];
-const REPOSITORY = 'https://github.com/oxygenxml-incubator/webhelp-lite';
 const POM_FILE = path.join(REPO_ROOT, 'plugins', 'webhelp', 'dita-ot', 'java', 'pom.xml');
-const DIST_DIR = path.join(REPO_ROOT, 'dist');
 
 const { values } = parseArgs({ options: { tag: { type: 'string' } } });
 const version = /^v(\d+\.\d+\.\d+)$/.exec(values.tag ?? '')?.[1];
 if (!version) {
-  console.error('Usage: release-files.mjs --tag v<major>.<minor>.<patch>');
+  console.error('Usage: check-release-version.mjs --tag v<major>.<minor>.<patch>');
   process.exit(2);
 }
 
@@ -38,21 +28,7 @@ if (mismatches.length) {
   process.exit(1);
 }
 
-const zip = await fs.readFile(PLUGIN_ZIP);
-const entry = {
-  name: PLUGIN_ID,
-  description: 'WebHelp Lite: a static WebHelp site that React renders at build time and hydrates in the browser.',
-  keywords: ['webhelp', 'react', 'html'],
-  homepage: REPOSITORY,
-  vers: version,
-  license: 'Apache-2.0',
-  deps: [{ name: 'org.dita.base', req: '>=4.2.0' }],
-  url: `${REPOSITORY}/releases/download/v${version}/${PLUGIN_ID}.zip`,
-  cksum: createHash('sha256').update(zip).digest('hex'),
-};
-const entryFile = path.join(DIST_DIR, `${PLUGIN_ID}.json`);
-await fs.writeFile(entryFile, `${JSON.stringify(entry, null, 2)}\n`);
-console.log(`Wrote the registry entry of ${PLUGIN_ID} ${version} to ${path.relative(REPO_ROOT, entryFile)}.`);
+console.log(`The packages and the Maven module have the version ${version}.`);
 
 /**
  * Find the plugin packages, and the dependencies between them, with another

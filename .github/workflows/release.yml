@@ -2,11 +2,10 @@
 #
 # The build job runs the tests and builds the DITA-OT plugin zip with read-only
 # permissions. The publish job gets the write permissions. It runs no
-# dependency code: it attaches the zip and the registry entry to a GitHub
-# release, and publishes the four packages to npm with `--ignore-scripts`.
-# The secret `NPM_TOKEN` holds an npm token that can publish under
-# `@oxygenxml`. `.agents/guides/release.md` tells how to prepare a release
-# and how to add the entry to the DITA-OT plugin registry.
+# dependency code: it attaches the zip to a GitHub release, and publishes the
+# four packages to npm with `--ignore-scripts`. The secret `NPM_TOKEN` holds
+# an npm token that can publish under `@oxygenxml`.
+# `.agents/guides/release.md` tells how to prepare a release.
 name: Release
 
 on:
@@ -38,13 +37,11 @@ jobs:
       # Maven runs `npm run build`, the JUnit tests of RenderSiteTask, and writes the plugin zip.
       - run: npm run build:plugin
       - run: npm run test:graal
-      - run: node scripts/release-files.mjs --tag "$GITHUB_REF_NAME"
+      - run: node scripts/check-release-version.mjs --tag "$GITHUB_REF_NAME"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: plugin
-          path: |
-            dist/com.oxygenxml.webhelp.lite.zip
-            dist/com.oxygenxml.webhelp.lite.json
+          path: dist/com.oxygenxml.webhelp.lite.zip
           if-no-files-found: error
 
   publish:
@@ -69,7 +66,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >
           gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
-          dist/com.oxygenxml.webhelp.lite.zip dist/com.oxygenxml.webhelp.lite.json
+          dist/com.oxygenxml.webhelp.lite.zip
       # Each package carries the license and the notice of the repository.
       # Publish in dependency order, so each dependency is on npm first.
       - name: Publish the packages to npm

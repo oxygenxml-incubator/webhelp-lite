@@ -2,18 +2,16 @@
 
 **Do this when:** the owner of the repository asks for a release.
 
-A release publishes the four packages to npm, attaches the DITA-OT plugin zip
-to a GitHub release, and adds the plugin to the DITA-OT plugin registry. Each
-of these steps is public and you cannot undo it. Do a step only when the owner
-asks for it.
+A release publishes the four packages to npm, and attaches the DITA-OT plugin
+zip to a GitHub release. Each of these steps is public and you cannot undo it.
+Do a step only when the owner asks for it.
 
 ## 1. What the release needs
 
 | Item | Owner of the item |
 |---|---|
-| The `@oxygenxml` scope on npm, and an npm token that can publish under it, in the repository secret `NPM_TOKEN` | The owner of the repository |
+| The `@oxygenxml` scope on npm, and a granular npm token that can publish under it with no two-factor prompt, in the repository secret `NPM_TOKEN` | The owner of the repository |
 | Write access to the repository, to push the tag | The owner of the repository |
-| A GitHub account, to open a pull request on [`dita-ot/registry`](https://github.com/dita-ot/registry) | The owner of the repository |
 
 ## 2. Prepare the version
 
@@ -21,13 +19,12 @@ asks for it.
 2. Write `<version>` in these places:
    - the `version` of `plugins/{core,elements,templates,webhelp}/package.json`;
    - each `@oxygenxml/webhelp-lite*` dependency of these files;
-   - the `<version>` of the module in `plugins/webhelp/dita-ot/java/pom.xml`;
-   - the address of the zip in the quick start of `README.md`.
+   - the `<version>` of the module in `plugins/webhelp/dita-ot/java/pom.xml`.
 3. Run `npm install`, so `package-lock.json` has the new version.
 4. Run the checks of the `pre-commit-checks` skill, and
    `npm run build:plugin`.
-5. Run `node scripts/release-files.mjs --tag v<version>`. It stops when one of
-   the files of step 2, other than `README.md`, has another version.
+5. Run `node scripts/check-release-version.mjs --tag v<version>`. It stops when one of
+   the files of step 2 has another version.
 6. Commit, and merge the change into `main`.
 
 ## 3. Run the release
@@ -43,35 +40,24 @@ The tag starts `.github/workflows/release.yml`. The workflow:
 
 1. runs `npm run quality`, `npm test`, `npm run build:plugin` with the JUnit
    tests, and `npm run test:graal`;
-2. runs `scripts/release-files.mjs`, which checks the version and writes the
-   registry entry `dist/com.oxygenxml.webhelp.lite.json`;
-3. makes the GitHub release `v<version>` with the plugin zip and the registry
-   entry;
+2. runs `scripts/check-release-version.mjs`, which checks the version;
+3. makes the GitHub release `v<version>` with the plugin zip;
 4. copies `LICENSE` and `NOTICE` into each package, and publishes the packages
    in the order `core`, `elements`, `templates`, `webhelp`.
+
+The workflow runs `npm publish`, not `npm stage publish`, so no maintainer
+approval is necessary. The registry can show a new version some minutes after
+the publish.
 
 When a step fails, the steps after it do not run. A failure in step 4 can
 leave some packages published. Fix the cause and publish the other packages
 with `npm publish --workspace plugins/<name>`. npm does not accept the same
 version two times.
 
-## 4. Add the plugin to the DITA-OT plugin registry
+To run a failed publish job again, first delete the GitHub release
+`v<version>` and keep the tag. Step 3 fails when the release exists.
 
-After the release, `dita install com.oxygenxml.webhelp.lite` can find the
-plugin only when the registry has an entry for the version.
-
-1. Download `com.oxygenxml.webhelp.lite.json` from the GitHub release.
-2. In a fork of [`dita-ot/registry`](https://github.com/dita-ot/registry),
-   open `com.oxygenxml.webhelp.lite.json`. For the first release, make the
-   file with an empty array `[]`.
-3. Add the downloaded entry as the last item of the array.
-4. Open a pull request on `dita-ot/registry`.
-
-The entry gives the address of the zip on the release and its SHA-256
-checksum. Do not change the zip of a release after the registry has the
-entry: `dita install` rejects a zip with another checksum.
-
-## 5. Check the release
+## 4. Check the release
 
 On a computer with DITA-OT 4.2 or later and Java 17 or later, and with no
 Node.js, follow the quick start of [`README.md`](../../README.md#quick-start).

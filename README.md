@@ -27,9 +27,6 @@ You need DITA-OT 4.2 or later and Java 17 or later. You do not need Node.js.
    dita install https://github.com/oxygenxml-incubator/webhelp-lite/releases/latest/download/com.oxygenxml.webhelp.lite.zip
    ```
 
-   When the DITA-OT plugin registry has the plugin, `dita install
-   com.oxygenxml.webhelp.lite` also works.
-
 2. Publish a map:
 
    ```sh
