@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="git-token-reference">
+  <title>Git access tokens</title>
+  <shortdesc>Content Fusion needs read and write access to the repository contents. It clones
+    the repository, creates a branch for each review task, and commits changes.</shortdesc>
+  <refbody>
+    <section id="by-platform">
+      <title>Permissions for each Git platform</title>
+      <simpletable relcolwidth="1* 3*">
+        <sthead>
+          <stentry>Platform</stentry>
+          <stentry>Token and permission</stentry>
+        </sthead>
+        <strow>
+          <stentry>GitHub</stentry>
+          <stentry>A fine-grained personal access token with <i>Contents: Read and write</i> on
+            the selected repositories. A classic token needs the <codeph>repo</codeph>
+            scope.</stentry>
+        </strow>
+        <strow>
+          <stentry>GitLab</stentry>
+          <stentry>A personal or project access token with scopes for clone, pull, and
+            push.</stentry>
+        </strow>
+        <strow>
+          <stentry>Bitbucket</stentry>
+          <stentry>A token with read and write access to the repositories.</stentry>
+        </strow>
+        <strow>
+          <stentry>Azure DevOps</stentry>
+          <stentry>A personal access token with read and write access to code.</stentry>
+        </strow>
+      </simpletable>
+    </section>
+    <section id="practices">
+      <title>Good practices</title>
+      <ul>
+        <li>Give the token only the permissions for clone, pull, push, and branch.</li>
+        <li>Limit the token to the repositories that you use with Content Fusion.</li>
+        <li>Set an expiration date, and replace the token before it expires.</li>
+        <li>Revoke tokens that you do not use.</li>
+      </ul>
+      <note type="caution">A token without write access to the contents can fail with an HTTP
+        403 error, even when the token itself is valid.</note>
+    </section>
+  </refbody>
+</reference>

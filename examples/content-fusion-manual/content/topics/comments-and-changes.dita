@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="comments-and-changes">
+  <title>Comment and suggest changes</title>
+  <shortdesc>As a reviewer, read the files of a task, add comments, and edit the text with
+    tracked changes.</shortdesc>
+  <taskbody>
+    <context>
+      <p>Content Fusion opens each file in a visual editor in the browser. You do not see XML
+        tags. Every edit that you make is a tracked change, so the owner can accept or reject
+        it.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Open the link that the owner sent you.</cmd>
+      </step>
+      <step>
+        <cmd>Select a file in the list of task files.</cmd>
+      </step>
+      <step>
+        <cmd>To ask a question or explain a problem, select the text and add a comment.</cmd>
+        <info>
+          <p>Other participants can reply to your comment. Keep the discussion in the
+            comment thread, not in email.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>To fix the text, type the correction directly in the editor.</cmd>
+        <stepresult>
+          <p>The editor shows inserted text and deleted text in different colours.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>When you have checked all the files, click <uicontrol>Finalize my
+            review</uicontrol>.</cmd>
+        <info>
+          <p>You can add a message for the owners. Content Fusion also adds a short message that
+            tells the owners that you finished.</p>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>Your reviewer status is <i>Finalized</i>. The task status does not change.</p>
+    </result>
+  </taskbody>
+</task>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The zip of the DITA-OT plugin. The Java sources are not part of it: the task jar is. -->
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0">
+  <id>plugin</id>
+  <formats>
+    <format>zip</format>
+  </formats>
+  <baseDirectory>com.oxygenxml.webhelp.lite</baseDirectory>
+  <fileSets>
+    <fileSet>
+      <directory>${project.basedir}/..</directory>
+      <outputDirectory>/</outputDirectory>
+      <excludes>
+        <exclude>java/**</exclude>
+      </excludes>
+    </fileSet>
+    <fileSet>
+      <directory>${repo.root}/plugins/core/dita-ot</directory>
+      <outputDirectory>/</outputDirectory>
+    </fileSet>
+    <fileSet>
+      <directory>${project.basedir}/../../dist/lib</directory>
+      <outputDirectory>lib</outputDirectory>
+    </fileSet>
+    <fileSet>
+      <directory>${project.basedir}/../../dist/assets</directory>
+      <outputDirectory>lib/assets</outputDirectory>
+    </fileSet>
+    <fileSet>
+      <directory>${plugin.lib.dir}</directory>
+      <outputDirectory>lib</outputDirectory>
+    </fileSet>
+    <!-- The element rendering templates. They stay off until a publication gives the
+         `webhelp.lite.element-rendering` parameter. -->
+    <fileSet>
+      <directory>${repo.root}/plugins/templates/dist/templates</directory>
+      <outputDirectory>templates</outputDirectory>
+    </fileSet>
+    <fileSet>
+      <directory>${repo.root}</directory>
+      <outputDirectory>/</outputDirectory>
+      <includes>
+        <include>LICENSE</include>
+        <include>NOTICE</include>
+      </includes>
+    </fileSet>
+  </fileSets>
+</assembly>

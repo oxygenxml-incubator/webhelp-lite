@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="git-repositories">
+  <title>Connect a Git repository</title>
+  <shortdesc>Create a project from an existing Git repository on GitHub, GitLab, Bitbucket, or
+    Azure DevOps.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>You need a personal access token with read and write access to the repository
+        contents. See <xref href="git-token-reference.dita"/>.</p>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Check the token from a terminal before you use it in Content Fusion.</cmd>
+        <info>
+          <codeblock outputclass="language-bash">git ls-remote https://&lt;user&gt;:&lt;token&gt;@github.com/acme/docs.git HEAD</codeblock>
+          <p>The command prints one commit ID when the token can read the repository.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>On the main <uicontrol>Projects</uicontrol> page, click <uicontrol>New
+            project</uicontrol>.</cmd>
+      </step>
+      <step>
+        <cmd>Select <uicontrol>Import from Git</uicontrol>.</cmd>
+      </step>
+      <step>
+        <cmd>Enter the URL of the repository, your Git user name, and the token.</cmd>
+        <info>
+          <note type="warning">Do not commit the token into the repository, and do not paste it
+            into a review comment.</note>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>Content Fusion clones the repository and opens the <uicontrol>Publications</uicontrol>
+        page of the new project.</p>
+    </result>
+  </taskbody>
+</task>

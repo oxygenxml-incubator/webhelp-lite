@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin id="com.example.webhelp-lite.reference-topic">
+  <require plugin="com.oxygenxml.webhelp.lite"/>
+  <feature extension="com.oxygenxml.webhelp.lite.contribution" file="webhelp-lite/contribution.xml"/>
+</plugin>

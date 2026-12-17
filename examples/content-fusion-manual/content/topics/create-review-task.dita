@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="create-review-task">
+  <title>Create a project review task</title>
+  <shortdesc>Start a review of files that are already in a Content Fusion project.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Only users with the Author platform user role can create a project review task.</p>
+    </prereq>
+    <context>
+      <p>A project review task works on its own branch of the Git repository. The project stays
+        unchanged until you integrate the task.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Open the project from the main <uicontrol>Projects</uicontrol> page.</cmd>
+      </step>
+      <step>
+        <cmd>Open the <uicontrol>Review Tasks</uicontrol> page of the project.</cmd>
+      </step>
+      <step>
+        <cmd>Create a new task and select the files to review.</cmd>
+        <info>
+          <note type="tip">Add the DITA map when reviewers must read the topics in context. Add
+            single topics for a short, focused review.</note>
+        </info>
+      </step>
+      <step>
+        <cmd>Optional: open the task settings and set a due date.</cmd>
+        <stepresult>
+          <p>The due date shows in the header of the task for every participant.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Invite the reviewers.</cmd>
+        <info>
+          <p>See <xref href="invite-reviewers.dita"/>.</p>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>The task has the status <i>In review</i>. Reviewers can now open it.</p>
+    </result>
+  </taskbody>
+</task>

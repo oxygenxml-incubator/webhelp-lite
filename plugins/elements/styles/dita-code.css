@@ -1,0 +1,355 @@
+/*
+ * Code blocks, code phrases, the copy button, and syntax diagrams.
+ *
+ * Every rule is scoped to `.wh-topic`. The import order in
+ * `content-bundle.css` is cascade order, so keep this sheet in its place there.
+ */
+
+/* ---------- Code ---------- */
+
+/*
+ * The four preformatted elements look different, so a reader knows what kind
+ * of text each one holds:
+ *   pre        plain monospace text on a light band with no border
+ *   codeblock  source code in a box with an accent edge
+ *   screen     terminal output, light text on a dark surface
+ *   msgblock   program messages on a message tint
+ */
+.wh-topic pre {
+  color: var(--wh-text-primary);
+  font-family: var(--wh-font-mono);
+  font-size: var(--wh-read-code);
+  line-height: 1.6;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  position: relative;
+  tab-size: 2;
+  /* An empty block keeps the height of one line; the 2px are the borders of a code block. */
+  padding: 0.875rem 0;
+  padding-inline-start: var(--wh-box-inset);
+  min-height: calc(1lh + 1.75rem + 2px);
+}
+
+/* The end padding is on the child box, inside the scroll box: a line that ends in it does not scroll. */
+.wh-topic pre:is(.codeblock, .pre) > :is(code, .pre__text) {
+  display: block;
+  padding-inline-end: 1rem;
+}
+
+/*
+ * A plain `pre` has no border, so a reader does not take it for code. The band
+ * gives a long line's scroll bar a box to sit in, instead of a bar that floats
+ * under the text.
+ */
+.wh-topic pre.pre {
+  background: var(--wh-surface-1);
+  border-radius: var(--wh-radius-sm);
+}
+
+.wh-topic pre.codeblock {
+  background: var(--wh-code-surface);
+  border: 1px solid var(--wh-code-border);
+  border-inline-start: 3px solid var(--wh-brand-300);
+  border-radius: var(--wh-radius-md);
+  color: var(--wh-code-text);
+  padding-inline-start: calc(var(--wh-box-inset) - 3px);
+}
+/* The end padding reserves the copy button's gutter so it never lands on code. */
+.wh-topic pre.codeblock:has(> .wh-copy-button) > code {
+  padding-inline-end: 3.5rem;
+}
+
+/* A code reference that did not load says so; the box would show nothing. */
+.wh-topic .codeblock__unavailable {
+  color: var(--wh-text-secondary);
+  font-family: var(--wh-font-sans);
+  font-style: italic;
+  white-space: normal;
+}
+
+/*
+ * `show-line-numbers`: each line is a `span.codeblock__line`. The number is
+ * generated content, so a selection and the copy button take the code only.
+ * The number sits on the baseline of its line and scrolls with it.
+ */
+.wh-topic pre.codeblock.show-line-numbers {
+  counter-reset: wh-code-line;
+  padding-inline-start: 0.5rem;
+}
+.wh-topic pre.codeblock.show-line-numbers .codeblock__line {
+  counter-increment: wh-code-line;
+}
+.wh-topic pre.codeblock.show-line-numbers .codeblock__line::before {
+  content: counter(wh-code-line);
+  display: inline-block;
+  min-width: 3ch;
+  margin-inline-end: 1rem;
+  text-align: end;
+  color: var(--wh-text-muted);
+  user-select: none;
+}
+
+.wh-topic pre.screen {
+  --wh-scroll-thumb: var(--wh-text-on-chrome-muted);
+  background: var(--wh-surface-chrome);
+  border-radius: var(--wh-radius-md);
+  color: var(--wh-text-on-chrome);
+}
+
+.wh-topic pre.msgblock {
+  background: var(--wh-note-bg);
+  border: 1px solid var(--wh-note-border);
+  border-radius: var(--wh-radius-sm);
+  padding-inline-start: calc(1rem + 2px);
+}
+
+/*
+ * `text-decoration: overline` draws at the top of the font ascent, which in
+ * Inter is far above the capitals. A 1px line at cap height reads as an overline.
+ */
+.wh-topic .overline {
+  text-decoration: none;
+  background: linear-gradient(currentcolor, currentcolor) 0 0.2em / 100% 1px no-repeat;
+}
+
+/* DITA-OT `tt` is teletype text. */
+.wh-topic .tt {
+  font-family: var(--wh-font-mono);
+  font-size: var(--wh-read-code);
+}
+
+/*
+ * Copy button, injected by `CodeBlockCopyButtons`. It rests at low contrast so it
+ * does not compete with the code, and comes forward on hover or keyboard focus.
+ */
+.wh-copy-button {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--wh-code-border);
+  border-radius: var(--wh-radius-xs);
+  background: var(--wh-surface-raised);
+  color: var(--wh-text-muted);
+  font-family: var(--wh-font-sans);
+  font-size: 0.6875rem;
+  font-weight: var(--wh-weight-strong);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease-out, color 120ms ease-out;
+}
+
+.wh-topic pre:hover > .wh-copy-button,
+.wh-copy-button:focus-visible,
+.wh-copy-button[data-wh-copied] {
+  opacity: 1;
+}
+
+.wh-copy-button:hover {
+  color: var(--wh-text-primary);
+  border-color: var(--wh-border-strong);
+}
+
+.wh-copy-button[data-wh-copied] {
+  color: var(--wh-tip-accent);
+  border-color: var(--wh-tip-border);
+}
+
+/* Touch devices have no hover, so the button must always be reachable. */
+@media (hover: none) {
+  .wh-copy-button { opacity: 1; }
+}
+
+.wh-topic .wh-code-inline,
+.wh-topic code,
+.wh-topic .codeph,
+.wh-topic .filepath,
+.wh-topic .userinput,
+.wh-topic .systemoutput,
+.wh-topic .varname,
+.wh-topic .parmname,
+.wh-topic .apiname,
+.wh-topic .cmdname,
+.wh-topic .msgph,
+.wh-topic .option {
+  font-family: var(--wh-font-mono);
+  font-size: var(--wh-read-code);
+}
+
+/*
+ * A code phrase inside another code phrase (`<codeph>` renders `<code>` inside
+ * a span) or inside a code block keeps the size it inherits, so the 0.9 step
+ * applies once.
+ */
+.wh-topic :is(pre, .wh-code-inline, code, .codeph, .filepath, .userinput, .systemoutput, .varname, .parmname, .apiname, .cmdname, .msgph, .option, kbd, .wh-kbd) :is(.wh-code-inline, code, .codeph, .filepath, .userinput, .systemoutput, .varname, .parmname, .apiname, .cmdname, .msgph, .option, kbd, .wh-kbd) {
+  font-size: 1em;
+}
+
+/*
+ * An inline code run gets a quiet tint, never a bordered chip: a border makes the
+ * inline run heavier than the code block it refers to, and a row of them reads as
+ * buttons. A run inside a code block gets nothing.
+ */
+/*
+ * Padding is kept tight, and a chip breaks only when it does not fit.
+ *
+ * `white-space: nowrap` used to hold every chip on one line, so that a chip
+ * could not break mid-token and strand its right padding next to the following
+ * comma. But a long file path is a single token, and an unbreakable one widened
+ * the reading column past the viewport: a 390px phone scrolled sideways to 433px
+ * on any topic that named a path inline.
+ *
+ * `overflow-wrap: anywhere` breaks a token only when the line has run out, which
+ * is exactly the case that overflowed, and it also shrinks the chip's min-content
+ * width so the column stops growing. `box-decoration-break: clone` gives each
+ * fragment of a broken chip its own padding and tint, which is what the old
+ * comment was protecting.
+ */
+.wh-topic :not(pre) > :is(.wh-code-inline, code, samp, .codeph, .filepath, .userinput, .systemoutput, .varname, .parmname, .apiname, .cmdname, .msgph, .option) {
+  background: var(--wh-code-inline-surface);
+  border-radius: var(--wh-radius-xs);
+  /* A wider side padding reads as a space next to punctuation: "( CB1 )". */
+  padding: 0.1em 0.12em;
+  margin: 0;
+  color: var(--wh-code-text);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* A code phrase inside a code block is plain code: no chip, no shift of its line. */
+.wh-topic pre :is(.wh-code-inline, code, samp, .codeph, .filepath, .userinput, .systemoutput, .varname, .parmname, .apiname, .cmdname, .msgph, .option, kbd, .wh-kbd) {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: inherit;
+  white-space: inherit;
+}
+
+/* A short code phrase with no space is one token (`RCodeph`). */
+.wh-topic .wh-code-inline--token {
+  white-space: nowrap;
+}
+
+/*
+ * A key the reader presses is a physical object, so it keeps its keycap outline —
+ * that is what distinguishes `userinput` from a code phrase.
+ */
+.wh-topic :is(kbd, .wh-kbd) {
+  font-family: var(--wh-font-mono);
+  font-size: var(--wh-read-code);
+  margin: 0;
+  background: var(--wh-surface-1);
+  border: 1px solid var(--wh-border-default);
+  border-bottom-width: 2px;
+  border-radius: var(--wh-radius-xs);
+  color: var(--wh-text-primary);
+  padding: 0.1em 0.4em;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  /* A shortcut that wraps draws a whole keycap on each line. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* A key of a shortcut breaks only at the `+` marks around it (`RShortcut`). */
+.wh-topic .wh-kbd__key {
+  white-space: nowrap;
+}
+
+/* In a table cell a key can break at its spaces, so a key such as
+   `[Mouse Triple Click]` does not set the floor of its column. */
+.wh-topic :is(td, th) .wh-kbd__key {
+  white-space: normal;
+}
+
+.wh-topic .wh-menu-sep {
+  color: var(--wh-text-muted);
+  padding: 0 0.35em;
+  font-weight: 400;
+}
+
+/* Step detail blocks (`info`, `stepresult`, `stepxmp`) read as secondary text. */
+.wh-topic .wh-step-detail {
+  color: var(--wh-text-secondary);
+  margin-top: 0.35rem;
+}
+
+/* A table that opens a step detail keeps the gap of a block after the command. */
+.wh-topic li .wh-step-detail > .dita-table-frame:first-child {
+  margin-top: 1.5rem;
+}
+
+/* Generic boxed block used by task prerequisites and similar grouped content. */
+.wh-topic .wh-boxed-block {
+  background: var(--wh-surface-1);
+  border: 1px solid var(--wh-border-subtle);
+  border-radius: var(--wh-radius-md);
+  margin: 1.25rem 0;
+  padding: 0.875rem 1rem;
+}
+
+.wh-topic .wh-boxed-block > .wh-heading:first-child {
+  margin-top: 0;
+}
+
+/* A syntax diagram is a code card, so it takes the start accent of a code block. */
+.wh-topic .wh-boxed-block.syntaxdiagram {
+  border-inline-start: 3px solid var(--wh-brand-300);
+}
+
+/* A `sectiontitle` has no top margin, but a part title follows diagram lines. */
+.wh-topic .syntaxdiagram :is(.fragment, .synblk) > .wh-heading {
+  margin-top: 1.5rem;
+}
+
+/* A syntax note is a line of its own under the syntax it explains. */
+.wh-topic .syntaxdiagram .synnote {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--wh-text-secondary);
+}
+
+/*
+ * A separator in a diagram is part of the syntax, so it has no padding of a
+ * menu separator, and the marks of a group sit tight on both sides.
+ */
+.wh-topic .syntaxdiagram .sep {
+  padding: 0;
+}
+
+/* DITA-OT writes a variable as `<var>`, which is italic. */
+.wh-topic .syntaxdiagram .var {
+  font-style: italic;
+}
+
+/* DITA-OT underlines the default choice of a group. */
+.wh-topic .wh-syntax-default {
+  text-decoration: underline;
+}
+
+.wh-topic .footnote {
+  color: var(--wh-text-muted);
+  font-size: var(--wh-read-caption);
+  margin: 0.75rem 0;
+}
+
+.wh-topic .uicontrol,
+.wh-topic .wintitle,
+.wh-topic .menucascade {
+  font-weight: var(--wh-weight-strong);
+  color: var(--wh-text-primary);
+}
+
+/*
+ * Every phrase in a link, a code phrase included, takes the colour of the link.
+ * A strong phrase in secondary text (a lede, a link description) takes the
+ * colour of that text. These rules have the specificity of the phrase rules
+ * above, so they must stay after them.
+ */
+.wh-topic :is(.shortdesc, .glossdef, .abstract, .related-links__desc, .linklist__desc, .linklist__info) :is(strong, b, .uicontrol, .wintitle, .menucascade),
+.wh-topic :is(a:not([class]), a.dita-xref) * {
+  color: inherit;
+}

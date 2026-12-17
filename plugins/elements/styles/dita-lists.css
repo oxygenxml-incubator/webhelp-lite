@@ -1,0 +1,189 @@
+/*
+ * Lists, definition lists, and task steps.
+ *
+ * Every rule is scoped to `.wh-topic`. The import order in
+ * `content-bundle.css` is cascade order, so keep this sheet in its place there.
+ */
+
+/* ---------- Lists ---------- */
+
+/*
+ * An outside marker ends where the item text starts and grows to the left, so
+ * numbers stay right-aligned. The padding holds a two-digit number, so "10."
+ * stays inside the column. Logical padding puts the markers on the right in a
+ * right-to-left topic.
+ */
+.wh-topic ul,
+.wh-topic ol {
+  margin: 0 0 1rem;
+  padding-inline-start: 1.75em;
+}
+.wh-topic li {
+  margin: 0 0 0.25rem;
+}
+
+/*
+ * The marker changes with the depth and repeats every three levels, so a
+ * reader sees the level of an item. The selectors stop at ten levels.
+ */
+.wh-topic ul { list-style-type: disc; }
+.wh-topic :is(ul, ol) ul { list-style-type: circle; }
+.wh-topic :is(ul, ol) :is(ul, ol) ul { list-style-type: square; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) ul { list-style-type: disc; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) ul { list-style-type: circle; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) ul { list-style-type: square; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) ul { list-style-type: disc; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) ul { list-style-type: circle; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) ul { list-style-type: square; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) ul { list-style-type: disc; }
+.wh-topic ol { list-style-type: decimal; }
+.wh-topic :is(ul, ol) ol { list-style-type: lower-alpha; }
+.wh-topic :is(ul, ol) :is(ul, ol) ol { list-style-type: lower-roman; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) ol { list-style-type: decimal; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) ol { list-style-type: lower-alpha; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) ol { list-style-type: lower-roman; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) ol { list-style-type: decimal; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) ol { list-style-type: lower-alpha; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) ol { list-style-type: lower-roman; }
+.wh-topic :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) ol { list-style-type: decimal; }
+
+/* A simple list is a run of short lines, not a bulleted list (DITA-OT `ul.sl`). */
+.wh-topic ul.sl {
+  list-style-type: none;
+  padding-inline-start: 0;
+}
+/*
+ * A paragraph in a list item has no bottom margin, so a one-paragraph item reads
+ * as one line and a nested list keeps the item gap: every level has one rhythm.
+ * A second paragraph takes its gap from the top margin below.
+ */
+.wh-topic li > :is(p, div.p) {
+  margin-bottom: 0;
+}
+.wh-topic li > :is(ul, ol, dl) {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+/* A list in a definition keeps the item gap of a list in a list item. */
+.wh-topic dd > :is(ul, ol, dl) {
+  margin-top: 0.25rem;
+}
+/* The last entry of a definition list, and a list that ends a definition, add no gap: the margins collapse into the item gap. */
+.wh-topic dl > :last-child,
+.wh-topic dd > :is(ul, ol, dl):last-child {
+  margin-bottom: 0;
+}
+.wh-topic li > :is(p, div.p):not(:first-child) {
+  margin-top: 0.5rem;
+}
+.wh-topic :is(ul, ol) + :is(ul, ol) {
+  margin-top: 1rem;
+}
+.wh-topic li::marker {
+  color: var(--wh-text-muted);
+}
+
+.wh-topic dl {
+  margin: 0 0 1rem;
+}
+.wh-topic dt {
+  font-weight: var(--wh-weight-strong);
+  color: var(--wh-text-primary);
+  margin-top: 1rem;
+}
+.wh-topic dl > :first-child > dt:first-child,
+.wh-topic dl > dt:first-child {
+  margin-top: 0;
+}
+/* Two terms of one entry share its definition, so they stand together, as lines of one term. */
+.wh-topic dt + dt {
+  margin-top: 0.125rem;
+}
+.wh-topic dd {
+  margin: 0.25rem 0 0;
+  margin-inline-start: 1.5rem;
+}
+
+/* A compact definition list (`RDl`) has the item gap of a list between its entries. */
+.wh-topic dl.compact > :not(:first-child) > dt:first-child {
+  margin-top: 0.25rem;
+}
+.wh-topic dl.compact > div {
+  margin-bottom: 0;
+}
+
+/* The heading row of a definition list labels the entries below it, in the same layout. */
+.wh-topic .dlhead {
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--wh-border-subtle);
+  color: var(--wh-text-secondary);
+}
+
+/*
+ * The parts of a glossary body are one-row definition lists. Consecutive parts
+ * align in two columns and read as one list.
+ */
+.wh-topic dl.gloss-part {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) 1fr;
+  column-gap: 1rem;
+  margin: 0;
+}
+.wh-topic dl.gloss-part + dl.gloss-part {
+  margin-top: 0.25rem;
+}
+.wh-topic :not(dl.gloss-part) + dl.gloss-part {
+  margin-top: 1rem;
+}
+.wh-topic dl.gloss-part:not(:has(+ dl.gloss-part)) {
+  margin-bottom: 1rem;
+}
+.wh-topic dl.gloss-part > :is(dt, dd) {
+  margin: 0;
+}
+.wh-topic dl.gloss-part > dt {
+  color: var(--wh-text-secondary);
+}
+/*
+ * An alternate form belongs to the body of the entry. DITA-OT gives its title
+ * the section level, so only the size steps down, to the h4 size.
+ */
+.wh-topic .glossAlt > .wh-heading {
+  font-size: var(--wh-read-h4);
+  letter-spacing: normal;
+}
+
+/* The kind label shares the heading line, so it keeps the heading size. */
+.wh-topic .gloss-alt__kind {
+  color: var(--wh-text-secondary);
+}
+
+/*
+ * The DTD allows no `<step>` in `<steps-informal>`, but authors write it, and a
+ * step renders as `<li>`. The indent of a list keeps its marker in the column.
+ */
+.wh-topic .steps-informal > li {
+  margin-inline-start: 1.75em;
+}
+
+/* Task steps read better as a numbered sequence with breathing room. */
+.wh-topic .steps > li,
+.wh-topic .steps-unordered > li,
+.wh-topic .substeps > li {
+  margin-bottom: 1rem;
+}
+/* The first substep is as far from its step as from the next substep. */
+.wh-topic .substeps {
+  margin-top: 1rem;
+}
+.wh-topic .info,
+.wh-topic .stepresult,
+.wh-topic .stepxmp {
+  color: var(--wh-text-secondary);
+  margin-top: 0.5rem;
+}
+
+/* The responsible party is a labelled line, not a run of body text. */
+.wh-topic .responsibleParty__label {
+  font-weight: var(--wh-weight-strong);
+}

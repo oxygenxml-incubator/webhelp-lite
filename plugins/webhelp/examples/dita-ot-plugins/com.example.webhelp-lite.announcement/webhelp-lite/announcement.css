@@ -1,0 +1,9 @@
+.example-announcement {
+  display: flex; align-items: center; gap: 0.5rem;
+  margin: 0 0 1.5rem; padding: 0.625rem 1rem; border-radius: 0.5rem;
+  background: #fef3c7; color: #78350f; font: 0.875rem/1.5 system-ui, sans-serif;
+}
+.example-announcement button {
+  margin-left: auto; border: 0; background: transparent; color: inherit;
+  font-size: 1.25rem; line-height: 1; cursor: pointer;
+}

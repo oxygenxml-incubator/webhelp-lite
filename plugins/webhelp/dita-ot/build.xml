@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Ant targets of the `webhelp-lite` transtype.
+
+  1. `preprocess2` resolves keys, content references, filters, and map-derived
+     links, the same way as the `dita` transtype.
+  2. The core targets of `build-core.xml` write the resolved DITA, the images,
+     and the publication data to the temporary directory.
+  3. `webhelp-lite.render` renders the site from the resolved DITA and writes
+     it to the output directory. `RenderSiteTask` runs the render bundle
+     (`lib/render-site.js`) in GraalJS, in the DITA-OT JVM, so the transtype
+     needs no Node.js (`docs/architecture/adr/0005-graaljs.md`).
+
+  The build copies `plugins/templates/dita-ot/` into `templates/`. Its target
+  turns on the element rendering templates after the preprocessing, when the
+  publication gives the `webhelp.lite.element-rendering` parameter.
+-->
+<project name="com.oxygenxml.webhelp.lite">
+
+  <import file="build-core.xml"/>
+  <import file="templates/build.xml"/>
+
+  <target name="dita2webhelp-lite"
+          depends="build-init,
+                   preprocess2,
+                   webhelp-lite.normalize,
+                   webhelp-lite.html5-text,
+                   webhelp-lite.copy-resources,
+                   webhelp-lite.publication-data,
+                   webhelp-lite.render"/>
+
+  <target name="webhelp-lite.init" depends="webhelp-lite.core.init">
+    <!-- `webhelp-lite.templates.configure` can set another contribution catalog before this target. -->
+    <property name="webhelp.lite.contributions" location="${dita.plugin.com.oxygenxml.webhelp.lite.dir}/contributions.xml"/>
+    <property name="webhelp.lite.lib.dir" location="${dita.plugin.com.oxygenxml.webhelp.lite.dir}/lib"/>
+    <!-- The task and the GraalJS jars load in a class loader of their own. -->
+    <taskdef name="webhelp-lite-render" classname="com.oxygenxml.webhelp.lite.RenderSiteTask">
+      <classpath>
+        <fileset dir="${webhelp.lite.lib.dir}" includes="*.jar"/>
+      </classpath>
+    </taskdef>
+  </target>
+
+  <target name="webhelp-lite.render" depends="webhelp-lite.init">
+    <!-- `user.input.file` is the path of the root map in the temporary directory, for example `maps/map.ditamap`. -->
+    <!-- `dita install` writes contributions.xml from contributions_template.xml. -->
+    <webhelp-lite-render
+        input="${webhelp.lite.resolved.dir}"
+        map="${user.input.file}"
+        publicationData="${webhelp.lite.publication.data}"
+        output="${dita.output.dir}"
+        bundle="${webhelp.lite.lib.dir}/render-site.js"
+        assets="${webhelp.lite.lib.dir}/assets"
+        contributions="${webhelp.lite.contributions}"
+        taskname="webhelp-lite"/>
+  </target>
+
+</project>

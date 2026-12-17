@@ -1,0 +1,458 @@
+{
+  "ar": {
+    "stepImportance": {
+      "optional": "اختياري",
+      "required": "مطلوب"
+    },
+    "caption": {
+      "fig": "شكل",
+      "table": "جدول"
+    },
+    "taskTable": {
+      "value": "القيمة",
+      "option": "اختيار",
+      "type": "النوع",
+      "description": "توصيف"
+    },
+    "relatedLinks": {
+      "parent": "الموضوع الأصلي",
+      "concepts": "المفاهيم المتعلقة",
+      "reference": "المرجع المتعلق",
+      "information": "المعلومات المتعلقة",
+      "tasks": "المهام المتعلقة"
+    },
+    "note": {
+      "fastpath": "طريقة مختصرة",
+      "important": "هام",
+      "danger": "خطر",
+      "caution": "تحذير",
+      "restriction": "ممنوع",
+      "remember": "تذكر",
+      "note": "ملاحظة",
+      "trouble": "المشكلة",
+      "notice": "Notice",
+      "tip": "تلميح",
+      "warning": "تحذﻳر",
+      "attention": "تنبيه"
+    },
+    "colon": ":"
+  },
+  "de": {
+    "stepImportance": {
+      "optional": "Optional",
+      "required": "Erforderlich"
+    },
+    "caption": {
+      "fig": "Abbildung",
+      "table": "Tabelle"
+    },
+    "taskTable": {
+      "value": "Wert",
+      "option": "Option",
+      "type": "Typ",
+      "description": "Bezeichnung"
+    },
+    "relatedLinks": {
+      "parent": "Übergeordnetes Thema",
+      "concepts": "Zugehörige Konzepte",
+      "reference": "Zugehörige Verweise",
+      "information": "Zugehörige Informationen",
+      "tasks": "Zugehörige Tasks"
+    },
+    "note": {
+      "fastpath": "Direktaufruf",
+      "important": "Wichtig",
+      "danger": "GEFAHR",
+      "caution": "VORSICHT",
+      "restriction": "Einschränkung",
+      "remember": "Merke",
+      "note": "Anmerkung",
+      "trouble": "Problem",
+      "notice": "HINWEIS",
+      "tip": "Tipp",
+      "warning": "WARNUNG",
+      "attention": "Achtung"
+    },
+    "colon": ":"
+  },
+  "de-AT": {
+    "stepImportance": {
+      "optional": "Optional",
+      "required": "Erforderlich"
+    },
+    "caption": {
+      "fig": "Abbildung",
+      "table": "Tabelle"
+    },
+    "taskTable": {
+      "value": "Wert",
+      "option": "Option",
+      "type": "Typ",
+      "description": "Bezeichnung"
+    },
+    "relatedLinks": {
+      "parent": "Übergeordnetes Thema",
+      "concepts": "Zugehörige Konzepte",
+      "reference": "Zugehörige Verweise",
+      "information": "Zugehörige Informationen",
+      "tasks": "Zugehörige Tasks"
+    },
+    "note": {
+      "fastpath": "Direktaufruf",
+      "important": "Wichtig",
+      "danger": "GEFAHR",
+      "caution": "VORSICHT",
+      "restriction": "Einschränkung",
+      "remember": "Merke",
+      "note": "Anmerkung",
+      "trouble": "Problem",
+      "notice": "HINWEIS",
+      "tip": "Tipp",
+      "warning": "WARNUNG",
+      "attention": "Achtung"
+    },
+    "colon": ":"
+  },
+  "de-DE": {
+    "stepImportance": {
+      "optional": "Optional",
+      "required": "Erforderlich"
+    },
+    "caption": {
+      "fig": "Abbildung",
+      "table": "Tabelle"
+    },
+    "taskTable": {
+      "value": "Wert",
+      "option": "Option",
+      "type": "Typ",
+      "description": "Bezeichnung"
+    },
+    "relatedLinks": {
+      "parent": "Übergeordnetes Thema",
+      "concepts": "Zugehörige Konzepte",
+      "reference": "Zugehörige Verweise",
+      "information": "Zugehörige Informationen",
+      "tasks": "Zugehörige Tasks"
+    },
+    "note": {
+      "fastpath": "Direktaufruf",
+      "important": "Wichtig",
+      "danger": "GEFAHR",
+      "caution": "VORSICHT",
+      "restriction": "Einschränkung",
+      "remember": "Merke",
+      "note": "Anmerkung",
+      "trouble": "Problem",
+      "notice": "HINWEIS",
+      "tip": "Tipp",
+      "warning": "WARNUNG",
+      "attention": "Achtung"
+    },
+    "colon": ":"
+  },
+  "fr": {
+    "stepImportance": {
+      "optional": "Facultatif ",
+      "required": "Obligatoire"
+    },
+    "caption": {
+      "fig": "Figure",
+      "table": "Tableau"
+    },
+    "taskTable": {
+      "value": "Valeur",
+      "option": "Option",
+      "type": "Type",
+      "description": "Description"
+    },
+    "relatedLinks": {
+      "parent": "Sujet parent",
+      "concepts": "Concepts associés",
+      "reference": "Référence associée",
+      "information": "Information associée",
+      "tasks": "Tâches associées"
+    },
+    "note": {
+      "fastpath": "Raccourci",
+      "important": "Important",
+      "danger": "DANGER",
+      "caution": "ATTENTION",
+      "restriction": "Restriction",
+      "remember": "A faire",
+      "note": "Remarque",
+      "trouble": "Incident",
+      "notice": "AVIS",
+      "tip": "Conseil",
+      "warning": "Avertissement",
+      "attention": "Avertissement"
+    },
+    "colon": " :"
+  },
+  "fr-FR": {
+    "stepImportance": {
+      "optional": "Facultatif ",
+      "required": "Obligatoire"
+    },
+    "caption": {
+      "fig": "Figure",
+      "table": "Tableau"
+    },
+    "taskTable": {
+      "value": "Valeur",
+      "option": "Option",
+      "type": "Type",
+      "description": "Description"
+    },
+    "relatedLinks": {
+      "parent": "Sujet parent",
+      "concepts": "Concepts associés",
+      "reference": "Référence associée",
+      "information": "Information associée",
+      "tasks": "Tâches associées"
+    },
+    "note": {
+      "fastpath": "Raccourci",
+      "important": "Important",
+      "danger": "DANGER",
+      "caution": "ATTENTION",
+      "restriction": "Restriction",
+      "remember": "A faire",
+      "note": "Remarque",
+      "trouble": "Incident",
+      "notice": "AVIS",
+      "tip": "Conseil",
+      "warning": "Avertissement",
+      "attention": "Avertissement"
+    },
+    "colon": " :"
+  },
+  "ja": {
+    "stepImportance": {
+      "optional": "オプション",
+      "required": "必須"
+    },
+    "caption": {
+      "fig": "図",
+      "table": "表"
+    },
+    "taskTable": {
+      "value": "値",
+      "option": "オプション",
+      "type": "タイプ",
+      "description": "説明"
+    },
+    "relatedLinks": {
+      "parent": "親トピック",
+      "concepts": "関連概念",
+      "reference": "関連資料",
+      "information": "関連情報",
+      "tasks": "関連タスク"
+    },
+    "note": {
+      "fastpath": "ファースト・パス",
+      "important": "重要",
+      "danger": "危険",
+      "caution": "注意",
+      "restriction": "制約事項",
+      "remember": "要確認",
+      "note": "注",
+      "trouble": "問題",
+      "notice": "Notice",
+      "tip": "ヒント",
+      "warning": "警告",
+      "attention": "重要"
+    },
+    "colon": ":"
+  },
+  "nl": {
+    "stepImportance": {
+      "optional": "Optioneel",
+      "required": "Vereist"
+    },
+    "caption": {
+      "fig": "Figuur",
+      "table": "Tabel"
+    },
+    "taskTable": {
+      "value": "Waarde",
+      "option": "Optie",
+      "type": "Type",
+      "description": "Beschrijving"
+    },
+    "relatedLinks": {
+      "parent": "Hoofdonderwerp",
+      "concepts": "Verwante onderwerpen",
+      "reference": "Verwante verwijzing",
+      "information": "Verwante informatie",
+      "tasks": "Verwante taken"
+    },
+    "note": {
+      "fastpath": "Versnelde keuze",
+      "important": "Belangrijk",
+      "danger": "Gevaar!",
+      "caution": "Let op!",
+      "restriction": "Beperking",
+      "remember": "Let op",
+      "note": "Opmerking",
+      "trouble": "Probleem",
+      "notice": "Notice",
+      "tip": "Tip",
+      "warning": "Attentie",
+      "attention": "Waarschuwing"
+    },
+    "colon": ":"
+  },
+  "pt-BR": {
+    "stepImportance": {
+      "optional": "Opcional",
+      "required": "Necessário"
+    },
+    "caption": {
+      "fig": "Figura",
+      "table": "Tabela"
+    },
+    "taskTable": {
+      "value": "Valor",
+      "option": "Opção",
+      "type": "Tipo",
+      "description": "Descrição"
+    },
+    "relatedLinks": {
+      "parent": "Tópico pai",
+      "concepts": "Conceitos relacionados",
+      "reference": "Referências relacionadas",
+      "information": "Informações relacionadas",
+      "tasks": "Tarefas relacionadas"
+    },
+    "note": {
+      "fastpath": "Atalho",
+      "important": "Importante",
+      "danger": "PERIGO",
+      "caution": "CUIDADO",
+      "restriction": "Restrição",
+      "remember": "Lembre-se",
+      "note": "Nota",
+      "trouble": "Problema",
+      "notice": "Notice",
+      "tip": "Dica",
+      "warning": "Aviso",
+      "attention": "Atenção"
+    },
+    "colon": ":"
+  },
+  "zh-CN": {
+    "stepImportance": {
+      "optional": "可选",
+      "required": "必需"
+    },
+    "caption": {
+      "fig": "图",
+      "table": "表"
+    },
+    "taskTable": {
+      "value": "值",
+      "option": "选项",
+      "type": "类型",
+      "description": "描述"
+    },
+    "relatedLinks": {
+      "parent": "父主题",
+      "concepts": "相关概念",
+      "reference": "相关参考",
+      "information": "相关信息",
+      "tasks": "相关任务"
+    },
+    "note": {
+      "fastpath": "捷径",
+      "important": "重要",
+      "danger": "危险",
+      "caution": "警告",
+      "restriction": "限制",
+      "remember": "切记",
+      "note": "注",
+      "trouble": "故障",
+      "notice": "Notice",
+      "tip": "提示",
+      "warning": "警告",
+      "attention": "注意"
+    },
+    "colon": "："
+  },
+  "zh-TW": {
+    "stepImportance": {
+      "optional": "選擇性的",
+      "required": "必要性的"
+    },
+    "caption": {
+      "fig": "圖",
+      "table": "表"
+    },
+    "taskTable": {
+      "value": "值",
+      "option": "選項",
+      "type": "類型",
+      "description": "敘述"
+    },
+    "relatedLinks": {
+      "parent": "上層主題",
+      "concepts": "相關概念",
+      "reference": "相關參考",
+      "information": "相關資訊",
+      "tasks": "相關工作"
+    },
+    "note": {
+      "fastpath": "捷徑",
+      "important": "重要",
+      "danger": "危險",
+      "caution": "注意",
+      "restriction": "限制",
+      "remember": "記住",
+      "note": "註",
+      "trouble": "問題描述",
+      "notice": "Notice",
+      "tip": "提示",
+      "warning": "警告",
+      "attention": "小心"
+    },
+    "colon": "："
+  },
+  "es": {
+    "stepImportance": {
+      "optional": "Opcional",
+      "required": "Necesario"
+    },
+    "caption": {
+      "fig": "Figura",
+      "table": "Tabla"
+    },
+    "taskTable": {
+      "value": "Valor",
+      "option": "Opción",
+      "type": "Tipo",
+      "description": "Descripción"
+    },
+    "relatedLinks": {
+      "parent": "Tema principal",
+      "concepts": "Conceptos relacionados",
+      "reference": "Referencia relacionada",
+      "information": "Información relacionada",
+      "tasks": "Tareas relacionadas"
+    },
+    "note": {
+      "fastpath": "Vía de acceso rápida",
+      "important": "Importante",
+      "danger": "PELIGRO",
+      "caution": "PRECAUCIÓN",
+      "restriction": "Restricción",
+      "remember": "Recuerde",
+      "note": "Nota",
+      "trouble": "Problema",
+      "notice": "Notice",
+      "tip": "Consejo",
+      "warning": "Aviso",
+      "attention": "Atención"
+    },
+    "colon": ":"
+  }
+}

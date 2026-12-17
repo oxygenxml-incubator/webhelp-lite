@@ -1,0 +1,36 @@
+/*
+ * The reading stack, as one entry file.
+ *
+ * Every distribution that renders DITA loads exactly these sheets, in this
+ * order: the Full WebHelp application, the Content Fusion package, and the
+ * written report (`docs/architecture/code-delivery.md`). Before this file each
+ * of them carried its own list, and a sheet added on one side was missing on
+ * another — `dita-annotations.css` reached the application and the Content
+ * Fusion package but never the report, so a report showed notes and hazard
+ * statements unstyled.
+ *
+ * Add a sheet here and every distribution gets it. Do not add a sheet to a
+ * consumer list; there is none any more.
+ *
+ * The file holds `@import` only. It declares no Tailwind layer, because the two
+ * consumers that run their own Tailwind pass (the Next.js application and the
+ * Storybook catalog) would then compile the layers twice. The consumers that
+ * run none get the layers from `scripts/build-reading-styles.mjs`.
+ *
+ * Order is cascade order. `design-tokens.css` must come first: every sheet
+ * after it reads the custom properties it declares.
+ */
+
+@import './design-tokens.css';
+@import './reading-scale.css';
+@import './dita-content.css';
+@import './dita-lists.css';
+@import './dita-tables.css';
+@import './dita-code.css';
+@import './dita-equations.css';
+@import './dita-figures.css';
+@import './dita-related-links.css';
+@import './dita-flags-and-print.css';
+@import './dita-topic-elements.css';
+@import './dita-annotations.css';
+@import './dita-learning.css';

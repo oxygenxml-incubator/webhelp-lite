@@ -1,0 +1,132 @@
+[
+  {
+    "name": "prefixed element uses expanded name",
+    "source": "W3C XPath 1.0 section 2.3 Name Tests",
+    "xml": "<root xmlns:p='urn:items' xmlns:q='urn:items'><q:item>A</q:item></root>",
+    "xpath": "/root/p:item",
+    "type": "nodes",
+    "result": [
+      "A"
+    ]
+  },
+  {
+    "name": "prefixed attribute uses expanded name",
+    "source": "W3C XPath 1.0 section 2.3 Name Tests",
+    "xml": "<root xmlns:p='urn:attrs' xmlns:q='urn:attrs' q:code='A'/>",
+    "xpath": "/root/@p:code",
+    "type": "nodes",
+    "result": [
+      "A"
+    ]
+  },
+  {
+    "name": "prefixed attribute equality does not use QName fast path",
+    "source": "W3C XPath 1.0 section 2.3 Name Tests",
+    "xml": "<root xmlns:p='urn:attrs' xmlns:q='urn:attrs' q:code='A'/>",
+    "xpath": "@p:code='A'",
+    "type": "boolean",
+    "result": true
+  },
+  {
+    "name": "default namespace does not apply to unprefixed expression names",
+    "source": "W3C XPath 1.0 section 2.3 Name Tests",
+    "xml": "<root xmlns='urn:default'><item>A</item></root>",
+    "xpath": "/root/item",
+    "type": "nodes",
+    "result": []
+  },
+  {
+    "name": "prefix selects elements in a default namespace",
+    "source": "W3C XPath 1.0 section 2.3 Name Tests",
+    "xml": "<root xmlns='urn:default' xmlns:p='urn:default'><item>A</item></root>",
+    "xpath": "/p:root/p:item",
+    "type": "nodes",
+    "result": [
+      "A"
+    ]
+  },
+  {
+    "name": "different namespace with same local name does not match",
+    "source": "W3C XPath 1.0 section 2.3 Name Tests",
+    "xml": "<root xmlns:p='urn:one' xmlns:q='urn:two'><q:item>A</q:item></root>",
+    "xpath": "/root/p:item",
+    "type": "nodes",
+    "result": []
+  },
+  {
+    "name": "descendant prefix rebinding preserves expanded name",
+    "source": "W3C XPath 1.0 expanded-name model",
+    "xml": "<root xmlns:p='urn:one'><group xmlns:p='urn:two'><p:item>A</p:item></group><p:item>B</p:item></root>",
+    "xpath": "/root/descendant::p:item",
+    "type": "nodes",
+    "result": [
+      "B"
+    ]
+  },
+  {
+    "name": "namespace declarations are not attributes",
+    "source": "W3C XPath 1.0 section 5.3 Attribute Nodes",
+    "xml": "<root xmlns='urn:default' xmlns:d='urn:default' xmlns:p='urn:p' id='A'/>",
+    "xpath": "count(/d:root/@*)",
+    "type": "number",
+    "result": 1
+  },
+  {
+    "name": "namespace declaration is absent from named attribute test",
+    "source": "W3C XPath 1.0 section 5.3 Attribute Nodes",
+    "xml": "<root xmlns='urn:default'/>",
+    "xpath": "boolean(@xmlns)",
+    "type": "boolean",
+    "result": false
+  },
+  {
+    "name": "namespace functions on elements and attributes",
+    "source": "W3C XPath 1.0 section 4.1 Node Set Functions",
+    "xml": "<root xmlns:p='urn:p' p:id='A'><p:item/></root>",
+    "xpath": "concat(namespace-uri(/root/p:item), '|', local-name(/root/@p:id), '|', name(/root/@p:id), '|', namespace-uri(/root/@p:id))",
+    "type": "string",
+    "result": "urn:p|id|p:id|urn:p"
+  },
+  {
+    "name": "namespace wildcard uses expanded name namespace",
+    "source": "W3C XPath 1.0 section 2.3 Name Tests, prefix:*",
+    "xml": "<root xmlns:p='urn:p' xmlns:q='urn:q'><p:a>A</p:a><p:b>B</p:b><q:a>C</q:a></root>",
+    "xpath": "/root/p:*",
+    "type": "nodes",
+    "result": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "name": "attribute namespace wildcard returns all matches",
+    "source": "W3C XPath 1.0 section 2.3 Name Tests, prefix:*",
+    "xml": "<root xmlns:p='urn:p' xmlns:q='urn:q' p:a='A' p:b='B' q:a='C'/>",
+    "xpath": "/root/@p:*",
+    "type": "nodes",
+    "result": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "name": "Unicode prefixed QName",
+    "source": "XML 1.0 Fifth Edition section 2.3 and XPath 1.0 section 2.3",
+    "xml": "<根 xmlns:名前='urn:unicode'><名前:項目>値</名前:項目></根>",
+    "xpath": "/根/名前:項目",
+    "type": "nodes",
+    "result": [
+      "値"
+    ]
+  },
+  {
+    "name": "Unicode XML names",
+    "source": "XML 1.0 Fifth Edition section 2.3 Common Syntactic Constructs",
+    "xml": "<根><項目>値</項目></根>",
+    "xpath": "/根/項目",
+    "type": "nodes",
+    "result": [
+      "値"
+    ]
+  }
+]

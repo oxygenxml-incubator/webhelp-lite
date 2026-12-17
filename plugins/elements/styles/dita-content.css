@@ -1,0 +1,407 @@
+/*
+ * Reading presentation for rendered DITA topics.
+ *
+ * The element components under `dita-rendering/` bind Tailwind utilities for
+ * structure. This sheet owns the *reading* layer — measure, vertical rhythm,
+ * heading scale, and prose — because those are cross-element decisions that
+ * no single element component can make.
+ *
+ * Lists, tables, code, equations, figures, related links, and DITAVAL flags
+ * have their own sheets (`content-bundle.css`). Admonitions, footnotes, and
+ * hazard statements live in `dita-annotations.css`.
+ *
+ * Everything is scoped under `.wh-topic`. Selectors here combine an element with
+ * that class, so they outrank the single-class Tailwind utilities the components
+ * emit without needing `!important`.
+ */
+
+/*
+ * One measure for the whole reading column.
+ *
+ * Constraining the column rather than each block keeps every element — prose,
+ * tables, notes, figures, related links, pager — on the same left AND right edge.
+ * A table that overflows the measure scrolls inside `.dita-table-scroll` instead
+ * of breaking that alignment.
+ */
+.wh-topic {
+  /* `--wh-measure` is a design token (`design-tokens.css`). */
+  max-width: var(--wh-measure);
+  /*
+   * The reading scope paints its own ground. A host page that loads the content
+   * bundle alone — the Content Fusion package — may have any background, and the
+   * design tokens resolve to the light palette by default, so without this the
+   * reading text could land dark on dark. In the Full application the value is
+   * the shell's own `bg-surface-0`, so nothing moves there.
+   */
+  background-color: var(--wh-surface-0);
+  color: var(--wh-text-primary);
+  font-size: var(--wh-read-body);
+  line-height: var(--wh-leading-normal);
+}
+
+/*
+ * The publication landing page is a section grid, not a reading column, so it
+ * opts out of the measure while keeping the rest of the reading styles.
+ */
+.wh-topic:has(> .wh-landing) {
+  --wh-measure: 100%;
+}
+
+/* ---------- Topic separation ---------- */
+
+.wh-topic-article {
+  margin: 0 0 2rem;
+}
+
+/*
+ * A rule separates two root topics (`data-topic-depth="0"`), so the title of the
+ * second topic does not read as a heading inside the first. A single-topic page
+ * never shows a leading rule. The gap above the rule is the gap above the rule
+ * of a nested topic: the title size shows the depth, not the gap.
+ */
+.wh-topic-article[data-topic-depth="0"] + .wh-topic-article[data-topic-depth="0"] {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--wh-border-subtle);
+  /* The same gap under the rule as above a nested topic title. */
+  padding-top: 1.5rem;
+}
+
+/*
+ * A root topic that opens with its title should not also carry the heading's own
+ * top margin on top of the separator padding.
+ */
+.wh-topic-article[data-topic-depth="0"] > :first-child {
+  margin-top: 0;
+}
+
+/*
+ * A nested topic opens with its title at the article's first child, which loses
+ * its own top margin, so the article carries the gap. Its title has the size of
+ * a section title at the same level, so a rule above a child of the page topic
+ * marks the topic. A deeper topic has no rule: its smaller title shows the depth.
+ */
+.wh-topic-article:not([data-topic-depth="0"]) {
+  margin-top: 2.5rem;
+}
+.wh-topic-article[data-topic-depth="1"] {
+  border-top: 1px solid var(--wh-border-subtle);
+  padding-top: 1.5rem;
+}
+
+/*
+ * One eyebrow label for the whole product: table captions, "Related information",
+ * "On this page", "Contents", "Previous"/"Next", "Start here". Two classes so it
+ * outranks the `.wh-topic h2` heading rule when the label is a real heading.
+ */
+.wh-topic .wh-eyebrow,
+.wh-eyebrow {
+  margin: 0 0 0.6rem;
+  padding: 0;
+  border: 0;
+  font-size: 0.6875rem;
+  font-weight: var(--wh-weight-strong);
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--wh-text-muted);
+}
+
+/*
+ * A TOC row draws the title of its topic with the inline markup of the title
+ * (`TocEntryTitle`). Bold, italics, and underline would read as a state of the
+ * row, such as the current topic, so the row text keeps one style.
+ */
+.wh-toc-entry-title :is(b, strong, i, em, u, .b, .i, .u, .line-through, .overline) {
+  font-weight: inherit;
+  font-style: inherit;
+  text-decoration: none;
+  background: none;
+}
+
+/* ---------- Headings ---------- */
+
+/*
+ * Headings are near-black, never link-blue: blue is reserved for things a reader
+ * can click. Weight and size carry the hierarchy instead of hue.
+ */
+.wh-topic h1,
+.wh-topic h2,
+.wh-topic h3,
+.wh-topic h4,
+.wh-topic h5,
+.wh-topic h6 {
+  color: var(--wh-text-primary);
+  font-weight: var(--wh-weight-strong);
+  letter-spacing: -0.011em;
+  line-height: var(--wh-leading-tight);
+  text-wrap: balance;
+  margin: 1.5rem 0 var(--wh-heading-gap);
+}
+
+/*
+ * One size per HTML level, whatever the source: a section title and a nested
+ * topic title at the same level look the same. The nested topic shows its
+ * boundary with a rule above it instead (see `.wh-topic-article`).
+ */
+.wh-topic h1 {
+  font-size: var(--wh-read-h1);
+  letter-spacing: -0.021em;
+  margin-top: 0;
+}
+
+.wh-topic h2 {
+  font-size: var(--wh-read-h2);
+  letter-spacing: -0.016em;
+  margin-top: 2.5rem;
+}
+
+.wh-topic h3 {
+  font-size: var(--wh-read-h3);
+  margin-top: 2rem;
+}
+
+.wh-topic h4 {
+  font-size: var(--wh-read-h4);
+}
+
+.wh-topic h5 {
+  font-size: var(--wh-read-h5);
+  letter-spacing: 0;
+}
+
+/*
+ * Below h5 the size steps would be too small to see, so each level also changes
+ * one more property: h6 takes the secondary colour, a seventh level is body size
+ * in italics, and an eighth level and deeper is body size in capitals. No level
+ * is smaller than body text. HTML stops at h6, so a deeper title is an h6 with
+ * its `aria-level` (`HeadingTag`).
+ */
+.wh-topic h6 {
+  font-size: var(--wh-read-h6);
+  letter-spacing: 0;
+  color: var(--wh-text-secondary);
+}
+
+.wh-topic h6[aria-level] {
+  font-size: var(--wh-read-body);
+}
+
+.wh-topic h6[aria-level="7"] {
+  font-style: italic;
+}
+
+.wh-topic h6[aria-level]:not([aria-level="7"]) {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The section carries the gap above its title (see `section` below). */
+.wh-topic .sectiontitle {
+  margin-top: 0;
+}
+
+/*
+ * One gap from a heading to the block after it. Tables, notes, code, and
+ * figures have their own top margins, which would collapse into a larger gap.
+ */
+.wh-topic .wh-topic-article .wh-heading + * {
+  margin-top: 0;
+}
+
+/* A captioned block that opens the body has the gap of a short description below the title. The margins collapse. */
+.wh-topic .wh-topic-article .wh-heading-1 + * > :is(.dita-table-frame, figure):first-child {
+  margin-top: 1.5rem;
+}
+
+/* A topic with no body keeps the topic gap above the rule of its first nested topic. */
+.wh-topic .wh-topic-article .wh-heading + .wh-topic-article[data-topic-depth="1"] {
+  margin-top: 2.5rem;
+}
+
+/*
+ * A section carries the gap above its title, so a section without a title keeps
+ * the same rhythm. `section` outranks the Tailwind margin utilities.
+ */
+.wh-topic .wh-topic-article section {
+  margin: 2rem 0 1rem;
+}
+
+/* An element's own heading must not add top margin at the very start of a topic. */
+.wh-topic article > :first-child,
+.wh-topic section > :first-child:not(.dita-after-text) {
+  margin-top: 0;
+}
+
+/* Deep-link affordance: a quiet anchor that appears on hover of the heading. */
+.wh-topic :is(h2, h3, h4)[id] {
+  position: relative;
+}
+.wh-topic :is(h2, h3, h4)[id] > .wh-anchor {
+  position: absolute;
+  left: -1.25rem;
+  width: 1.25rem;
+  color: var(--wh-text-muted);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+.wh-topic :is(h2, h3, h4)[id]:hover > .wh-anchor,
+.wh-topic :is(h2, h3, h4)[id] > .wh-anchor:focus-visible {
+  opacity: 1;
+}
+
+/* ---------- Prose ---------- */
+
+/*
+ * CJK text by `xml:lang`. Only the element that carries the language sets the
+ * font, and `:where` keeps the rule weaker than a code rule inside it.
+ */
+/* Proportional kana (`pkna`) give the line the density of Chinese text; punctuation stays full width. */
+.wh-topic :where([lang]:lang(ja)) { font-family: var(--wh-font-sans-ja); font-feature-settings: "pkna"; }
+/*
+ * Yu Gothic Regular is too light for body text, so the regular weight maps to
+ * its Medium face. Its glyphs are smaller in the em box than the glyphs of
+ * Microsoft YaHei and Malgun Gothic; `size-adjust` gives them the same height.
+ */
+@font-face {
+  font-family: "WH Yu Gothic";
+  src: local("Yu Gothic Medium"), local("YuGothic-Medium");
+  font-weight: 100 500;
+  size-adjust: 108%;
+}
+@font-face {
+  font-family: "WH Yu Gothic";
+  src: local("Yu Gothic Bold"), local("YuGothic-Bold");
+  font-weight: 600 900;
+  size-adjust: 108%;
+}
+.wh-topic :where([lang]:lang(zh)) { font-family: var(--wh-font-sans-zh-hans); }
+.wh-topic :where([lang]:is(:lang(zh-Hant), :lang(zh-TW), :lang(zh-HK), :lang(zh-MO))) { font-family: var(--wh-font-sans-zh-hant); }
+.wh-topic :where([lang]:lang(ko)) { font-family: var(--wh-font-sans-ko); }
+
+/* `div.p` is a DITA paragraph that holds a block, which an HTML `<p>` cannot.
+   Only the block margins: `div.p` makes this rule outrank the rule of the
+   reading area that centres each child of the column with its inline margins. */
+.wh-topic :is(p, div.p) {
+  margin-block: 0 1rem;
+}
+
+/*
+ * A host page may size `p` itself (the Content Fusion frontend sets 0.95rem).
+ * `:where` keeps this at one class, so a classed paragraph still sets its own.
+ */
+.wh-topic :where(p) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/*
+ * A block after phrasing content in the same box (`followsPhrasing`) gets the
+ * gap it gets after a paragraph: its own top margin, and at least the paragraph
+ * gap. The `:first-child` rules of a box do not remove it. In a list item and a
+ * definition a paragraph has no bottom margin, so their own rhythm applies.
+ */
+.wh-topic :not(li, dd) > :is(p, div.p, ul, ol, dl, blockquote).dita-after-text {
+  margin-top: 1rem;
+}
+.wh-topic :is(li, dd) > :is(p, div.p).dita-after-text {
+  margin-top: 0.5rem;
+}
+
+/* `<lines>` keeps the authored line breaks in the body face. */
+.wh-topic .lines {
+  white-space: pre-wrap;
+}
+/* A preformatted box owns its padding: a block in it adds no gap. */
+.wh-topic pre :is(p, div.p) {
+  margin-block: 0;
+}
+
+/*
+ * shortdesc is a summary, not an admonition: render it as a lede paragraph. A
+ * coloured bar here reads as "warning" and misleads the reader.
+ */
+.wh-topic .shortdesc,
+.wh-topic .glossdef,
+.wh-topic .abstract {
+  font-size: var(--wh-read-lede);
+  line-height: 1.55;
+  color: var(--wh-text-secondary);
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+
+/* An abstract is the introduction of the topic, so all of it reads as the lede: its paragraphs and its short description. */
+.wh-topic .abstract > .shortdesc {
+  margin-bottom: 1rem;
+}
+.wh-topic .abstract > :last-child {
+  margin-bottom: 0;
+}
+
+/*
+ * Content links only.
+ *
+ * `.wh-topic a` would also capture chrome rendered inside the reading column —
+ * landing cards, the pager, the related-links rows — and beat the Tailwind colour
+ * those components set, because an element+class selector outranks a bare class.
+ * Matching unclassed anchors plus the renderer's own `.dita-xref` keeps this rule
+ * to the links DITA content actually produces.
+ *
+ * The link colour is close to the text colour (about 2:1), so a link also has
+ * an underline (WCAG 1.4.1). At 70% of the link colour the underline keeps at
+ * least 3:1 against the page. On hover it is full colour and twice as thick.
+ * A row of related links is a list of links, not running text, so it sets its
+ * own decoration.
+ */
+.wh-topic :is(a:not([class]), a.dita-xref) {
+  color: var(--wh-link);
+  text-decoration: underline 1px color-mix(in srgb, var(--wh-link) 70%, transparent);
+  text-underline-offset: 0.2em;
+}
+.wh-topic :is(a:not([class]), a.dita-xref):not(.dita-xref--broken):hover {
+  color: var(--wh-link-hover);
+  text-decoration-color: currentcolor;
+  text-decoration-thickness: 2px;
+}
+
+.wh-topic strong,
+.wh-topic b {
+  font-weight: var(--wh-weight-strong);
+  color: var(--wh-text-primary);
+}
+
+
+/*
+ * Scroll bars of the boxes that scroll inside the reading column. The bar sits
+ * inside the frame and takes its background. The chrome `.wh-scroll` rule is in
+ * `app-shell.css`, which a host of the reading stack does not load, so this rule
+ * repeats its look, as the live preview frame of the frontend does. Chromium
+ * drops every `::-webkit-scrollbar` rule, and draws arrow buttons, once a box
+ * sets `scrollbar-width` or `scrollbar-color`, so only a browser with no such
+ * pseudo-element gets the standard properties.
+ */
+@supports not selector(::-webkit-scrollbar) {
+  .wh-topic :is(pre, .dita-table-scroll, .equation-block__body) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--wh-scroll-thumb, var(--wh-border-strong)) transparent;
+  }
+}
+.wh-topic :is(pre, .dita-table-scroll, .equation-block__body)::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.wh-topic :is(pre, .dita-table-scroll, .equation-block__body)::-webkit-scrollbar-thumb {
+  background-clip: content-box;
+  border: 3px solid transparent;
+  border-radius: var(--wh-radius-pill);
+  background-color: var(--wh-scroll-thumb, var(--wh-border-strong));
+}
+.wh-topic :is(pre, .dita-table-scroll, .equation-block__body)::-webkit-scrollbar-track,
+.wh-topic :is(pre, .dita-table-scroll, .equation-block__body)::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.wh-topic :is(pre, .dita-table-scroll, .equation-block__body)::-webkit-scrollbar-button {
+  display: none;
+}

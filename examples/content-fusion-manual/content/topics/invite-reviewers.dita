@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="invite-reviewers">
+  <title>Invite reviewers</title>
+  <shortdesc>Share a review task with the people who must read it.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>Open the review task.</cmd>
+      </step>
+      <step>
+        <cmd>In the task header, click <uicontrol>Share</uicontrol>.</cmd>
+      </step>
+      <step>
+        <cmd>Copy the link of the task and send it to the reviewers.</cmd>
+        <info>
+          <note type="caution">Anyone who receives the link can ask for access. Send it only to
+            the people who must review the content.</note>
+        </info>
+      </step>
+      <step>
+        <cmd>Optional: click the <uicontrol>Owners</uicontrol> widget to add a second owner.</cmd>
+        <info>
+          <p>A second owner can close the review and integrate the changes when you are not
+            available.</p>
+        </info>
+      </step>
+    </steps>
+    <postreq>
+      <p>Click the reviewer status in the header to see who has finalized the review.</p>
+    </postreq>
+  </taskbody>
+</task>

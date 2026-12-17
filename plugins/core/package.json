@@ -1,0 +1,34 @@
+{
+  "name": "@oxygenxml/webhelp-lite-core",
+  "version": "0.1.1",
+  "description": "Render core: a fully resolved DITA topic tree to React, and the DITA-OT steps that write resolved DITA.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "dita",
+    "react",
+    "dita-ot"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oxygenxml-incubator/webhelp-lite.git",
+    "directory": "plugins/core"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.js",
+    "./topic-tree": "./src/topic-tree.js",
+    "./types": "./src/types.js"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}

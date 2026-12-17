@@ -1,0 +1,313 @@
+/* Latency chart. The colours come from the design tokens of the site, so the
+   chart follows the light and the dark themes. The selectors have two classes
+   so that they win over the `.wh-topic thead th` rules of the site. */
+
+.lat {
+  --lat-gap: 0.75rem;
+  margin: 1.25rem 0;
+  max-width: 100%;
+}
+
+.lat .lat-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Controls and readout. */
+
+.lat .lat-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: var(--lat-gap);
+}
+
+.lat .lat-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  font-size: var(--wh-text-sm);
+  font-weight: 600;
+  color: var(--wh-text-primary);
+  cursor: pointer;
+}
+
+.lat .lat-switch input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 2.25rem;
+  height: 1.25rem;
+  margin: 0;
+  border: 1px solid var(--wh-border-strong);
+  border-radius: var(--wh-radius-pill);
+  background: var(--wh-surface-2);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.lat .lat-switch input::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: calc(1.25rem - 4px);
+  height: calc(1.25rem - 4px);
+  border-radius: 50%;
+  background: var(--wh-text-muted);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.lat .lat-switch input:checked {
+  border-color: var(--wh-control-solid-bg);
+  background: var(--wh-control-solid-bg);
+}
+
+.lat .lat-switch input:checked::before {
+  background: var(--wh-control-solid-text);
+  transform: translateX(1rem);
+}
+
+.lat .lat-switch input:focus-visible {
+  outline: 2px solid var(--wh-focus-ring);
+  outline-offset: 2px;
+}
+
+.lat .lat-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0;
+  min-height: 2.5rem;
+  box-sizing: border-box;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--wh-border-default);
+  border-left: 3px solid var(--wh-accent-bar);
+  border-radius: var(--wh-radius-sm);
+  background: var(--wh-surface-1);
+  color: var(--wh-text-secondary);
+  font-size: var(--wh-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.lat .lat-readout strong {
+  color: var(--wh-text-primary);
+}
+
+.lat .lat-readout > * + *::before {
+  content: "·";
+  padding: 0 0.5rem;
+  color: var(--wh-text-muted);
+}
+
+.lat .lat-readout .lat-hint::before {
+  content: none;
+}
+
+/* Colour key. */
+
+.lat .lat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--wh-text-secondary);
+  font-size: var(--wh-text-xs);
+  font-weight: 400;
+}
+
+.lat .lat-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.lat .lat-swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+}
+
+/* The three bands use steps of the brand ramp. The ramp inverts in the dark
+   themes, so each step keeps its contrast with the page. */
+.lat .lat-band-ns { background: var(--wh-brand-400); }
+.lat .lat-band-us { background: var(--wh-brand-600); }
+.lat .lat-band-ms { background: var(--wh-brand-800); }
+
+/* Table. */
+
+.lat .lat-scroll {
+  max-width: 100%;
+}
+
+.lat .lat-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--wh-table-border);
+  border-radius: var(--wh-radius-md);
+  font-size: var(--wh-text-sm);
+  line-height: 1.35;
+}
+
+.lat .lat-table caption {
+  caption-side: top;
+  padding: 0 0 0.6rem;
+  text-align: start;
+}
+
+.lat .lat-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+}
+
+.lat .lat-title {
+  color: var(--wh-text-primary);
+  font-weight: 600;
+}
+
+.lat .lat-table th,
+.lat .lat-table td {
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--wh-border-subtle);
+  background: transparent;
+  vertical-align: middle;
+  text-align: start;
+}
+
+.lat .lat-table thead th {
+  border-bottom: 1px solid var(--wh-table-border);
+  background: var(--wh-table-head-bg);
+  color: var(--wh-table-head-text);
+  font-size: var(--wh-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: bottom;
+}
+
+.lat .lat-table thead th:first-child { border-top-left-radius: var(--wh-radius-md); }
+.lat .lat-table thead th:last-child { border-top-right-radius: var(--wh-radius-md); }
+.lat .lat-table tbody tr:last-child td { border-bottom: 0; }
+
+.lat .lat-table .lat-ns,
+.lat .lat-table .lat-time {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.lat .lat-table td.lat-ns { color: var(--wh-text-muted); }
+.lat .lat-table td.lat-time { color: var(--wh-text-primary); font-weight: 600; }
+.lat .lat-table .lat-bar { width: 42%; min-width: 9rem; }
+
+.lat .lat-table tbody tr { transition: background-color 120ms ease; }
+.lat .lat-table tbody tr.lat-active { background: var(--wh-mark-bg); }
+.lat .lat-table tbody tr:focus-visible {
+  outline: 2px solid var(--wh-focus-ring);
+  outline-offset: -2px;
+}
+
+/* Bars on a log scale: one grid line for each power of ten. The lines start
+   at the content box, so they align with the axis labels. The repeat puts the
+   tile before the first line into the left padding, where it is not visible. */
+
+.lat .lat-table .lat-bar {
+  background-image:
+    linear-gradient(to right, var(--wh-border-subtle) 1px, transparent 1px),
+    linear-gradient(to left, var(--wh-border-subtle) 1px, transparent 1px);
+  background-size: calc(100% / var(--lat-decades)) 100%, 100% 100%;
+  background-origin: content-box;
+  background-clip: border-box;
+  background-repeat: repeat-x, no-repeat;
+}
+
+.lat .lat-table thead th.lat-bar { background-color: var(--wh-table-head-bg); }
+
+.lat .lat-fill {
+  display: block;
+  width: var(--lat-width);
+  height: 0.7rem;
+  border-radius: 0 3px 3px 0;
+}
+
+.lat .lat-axis {
+  position: relative;
+  display: block;
+  height: 1rem;
+  margin-top: 0.2rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--wh-text-muted);
+  letter-spacing: 0;
+}
+
+.lat .lat-tick {
+  position: absolute;
+  bottom: 0;
+  left: var(--lat-at);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.lat .lat-tick:last-child { transform: translateX(-100%); }
+
+/* Narrow screens: each row is two lines. The operation and the nanoseconds
+   are on the first line. The bar and the readable time are on the second. */
+@media (max-width: 40rem) {
+  .lat .lat-table,
+  .lat .lat-table thead,
+  .lat .lat-table tbody {
+    display: block;
+  }
+
+  .lat .lat-table caption { display: block; }
+
+  .lat .lat-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "op ns" "bar time";
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--wh-border-subtle);
+  }
+
+  .lat .lat-table tbody tr:last-child { border-bottom: 0; }
+  .lat .lat-table thead tr { border-bottom-color: var(--wh-table-border); background: var(--wh-table-head-bg); border-radius: var(--wh-radius-md) var(--wh-radius-md) 0 0; }
+
+  .lat .lat-table th,
+  .lat .lat-table td,
+  .lat .lat-table thead th {
+    padding: 0.1rem 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .lat .lat-table .lat-op { grid-area: op; }
+  .lat .lat-table .lat-ns { grid-area: ns; }
+  .lat .lat-table .lat-bar { grid-area: bar; width: auto; min-width: 0; }
+  .lat .lat-table .lat-time { grid-area: time; min-width: 4.5rem; }
+  .lat .lat-table .lat-extra { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lat .lat-switch input,
+  .lat .lat-switch input::before,
+  .lat .lat-table tbody tr {
+    transition: none;
+  }
+}

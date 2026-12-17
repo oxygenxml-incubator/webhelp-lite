@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The contributions of the installed plugins. `dita install` writes
+  contributions.xml from this template: it inserts the catalog entries of each
+  `com.oxygenxml.webhelp.lite.contribution` feature, with an `xml:base` that
+  locates the files of the contributing plugin. The render step reads the
+  result and gives the text of the files to `renderSite`.
+-->
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" xmlns:dita="http://dita-ot.sourceforge.net">
+  <dita:extension id="com.oxygenxml.webhelp.lite.contribution" behavior="org.dita.dost.platform.InsertCatalogActionRelative"/>
+</catalog>

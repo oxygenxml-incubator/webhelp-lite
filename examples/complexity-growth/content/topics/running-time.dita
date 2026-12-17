@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="running-time">
+  <title>How running time grows</title>
+  <shortdesc>The complexity class of an algorithm tells how its number of steps grows with the
+    size of the input. For a large input, the class decides the running time more than a fast
+    computer or a careful implementation.</shortdesc>
+  <body>
+    <p>The table gives the time complexity of some common operations. The letter <i>n</i> is the
+      size of the input, for example the number of items in a list. A logarithm in this table
+      has base 2.</p>
+    <table id="complexity-classes" outputclass="complexity" frame="all">
+      <title>Time complexity of common operations</title>
+      <tgroup cols="3">
+        <colspec colname="operation" colwidth="3*"/>
+        <colspec colname="example" colwidth="4*"/>
+        <colspec colname="complexity" colwidth="2*"/>
+        <thead>
+          <row>
+            <entry>Operation</entry>
+            <entry>Example</entry>
+            <entry>Complexity</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row><entry>Hash map lookup</entry><entry>Find a user by id in a hash map</entry><entry>O(1)</entry></row>
+          <row><entry>Binary search</entry><entry>Find a word in a sorted dictionary</entry><entry>O(log n)</entry></row>
+          <row><entry>Linear scan</entry><entry>Find the largest value in an unsorted list</entry><entry>O(n)</entry></row>
+          <row><entry>Merge sort</entry><entry>Sort a list of names</entry><entry>O(n log n)</entry></row>
+          <row><entry>Nested-loop compare</entry><entry>Compare each pair of items to find duplicates</entry><entry>O(n²)</entry></row>
+          <row><entry>Floyd–Warshall</entry><entry>Find the shortest paths between all pairs of nodes in a graph</entry><entry>O(n³)</entry></row>
+          <row><entry>Subset enumeration</entry><entry>Try each subset of items to solve a knapsack problem</entry><entry>O(2ⁿ)</entry></row>
+          <row><entry>Permutations</entry><entry>Try each order of cities to solve the travelling salesman problem</entry><entry>O(n!)</entry></row>
+        </tbody>
+      </tgroup>
+    </table>
+    <section id="conclusion">
+      <title>What the numbers show</title>
+      <p>A computer that is ten times faster divides the time by ten. A better complexity class
+        divides the time by a factor that grows with <i>n</i>. For a small input, all classes
+        finish fast. For a large input, an exponential or a factorial algorithm does not finish,
+        on any computer.</p>
+      <p>Before you make a slow operation faster, find its complexity class. Then look for an
+        algorithm with a lower class.</p>
+    </section>
+  </body>
+</topic>

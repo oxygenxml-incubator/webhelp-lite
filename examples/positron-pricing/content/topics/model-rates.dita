@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="model-rates">
+  <title>Model rates of the AI Positron Service</title>
+  <shortdesc>The AI Positron Service charges credits for each token that a model reads or writes.
+    The rate depends on the model and on the token kind.</shortdesc>
+  <body>
+    <note type="important">Sample rates for this example. The real rates show in the AI Positron
+      Service after sign-in.</note>
+    <p>The model names and the providers come from the public changelog of the service. The rates
+      are not real.</p>
+    <table id="rates" outputclass="pricing" frame="all">
+      <title>Sample rates in credits per 1M tokens</title>
+      <tgroup cols="6">
+        <colspec colname="provider"/>
+        <colspec colname="model"/>
+        <colspec colname="input" align="right"/>
+        <colspec colname="cached" align="right"/>
+        <colspec colname="write" align="right"/>
+        <colspec colname="output" align="right"/>
+        <thead>
+          <row>
+            <entry>Provider</entry>
+            <entry>Model</entry>
+            <entry>Input (credits per 1M tokens)</entry>
+            <entry>Cached input (credits per 1M tokens)</entry>
+            <entry>Cache write (credits per 1M tokens)</entry>
+            <entry>Output (credits per 1M tokens)</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row><entry>OpenAI</entry><entry>GPT-6.2 Astra</entry><entry>250,000</entry><entry>25,000</entry><entry>250,000</entry><entry>2,000,000</entry></row>
+          <row><entry>OpenAI</entry><entry>GPT-6.1 Terra Thinking</entry><entry>150,000</entry><entry>15,000</entry><entry>150,000</entry><entry>1,200,000</entry></row>
+          <row><entry>OpenAI</entry><entry>GPT-6.1 Terra</entry><entry>125,000</entry><entry>12,500</entry><entry>125,000</entry><entry>1,000,000</entry></row>
+          <row><entry>OpenAI</entry><entry>GPT-6.1 Sol</entry><entry>40,000</entry><entry>4,000</entry><entry>40,000</entry><entry>320,000</entry></row>
+          <row><entry>OpenAI</entry><entry>GPT-6 Luna</entry><entry>10,000</entry><entry>1,000</entry><entry>10,000</entry><entry>80,000</entry></row>
+          <row><entry>Anthropic</entry><entry>Fable 5.2</entry><entry>500,000</entry><entry>50,000</entry><entry>625,000</entry><entry>2,500,000</entry></row>
+          <row><entry>Anthropic</entry><entry>Claude Opus 5.5</entry><entry>300,000</entry><entry>30,000</entry><entry>375,000</entry><entry>1,500,000</entry></row>
+          <row><entry>Anthropic</entry><entry>Claude Sonnet 5.5</entry><entry>180,000</entry><entry>18,000</entry><entry>225,000</entry><entry>900,000</entry></row>
+          <row><entry>Anthropic</entry><entry>Claude Haiku 5.5</entry><entry>60,000</entry><entry>6,000</entry><entry>75,000</entry><entry>300,000</entry></row>
+          <row><entry>Google</entry><entry>Gemini 4 Hydrogen</entry><entry>200,000</entry><entry>20,000</entry><entry>250,000</entry><entry>1,600,000</entry></row>
+          <row><entry>Google</entry><entry>Gemini 4 Carbon</entry><entry>80,000</entry><entry>8,000</entry><entry>100,000</entry><entry>600,000</entry></row>
+          <row><entry>Google</entry><entry>Gemini 4 Neon</entry><entry>20,000</entry><entry>2,000</entry><entry>25,000</entry><entry>150,000</entry></row>
+          <row><entry>Google</entry><entry>Gemini 3.8 Flash</entry><entry>15,000</entry><entry>1,500</entry><entry>18,750</entry><entry>120,000</entry></row>
+          <row><entry>xAI</entry><entry>Grok 4.7</entry><entry>150,000</entry><entry>37,500</entry><entry>150,000</entry><entry>750,000</entry></row>
+        </tbody>
+      </tgroup>
+    </table>
+    <section id="plans">
+      <title>Subscription plans</title>
+      <p>A plan gives a number of credits each month. These prices are real.</p>
+      <simpletable id="plan-table" relcolwidth="2* 1* 2*">
+        <sthead><stentry>Plan</stentry><stentry>Price per month</stentry><stentry>Credits per month</stentry></sthead>
+        <strow><stentry>Trial (1 month)</stentry><stentry>0€</stentry><stentry>750,000</stentry></strow>
+        <strow><stentry>Explorer</stentry><stentry>19€</stentry><stentry>2,000,000</stentry></strow>
+        <strow><stentry>Professional</stentry><stentry>49€</stentry><stentry>10,000,000</stentry></strow>
+        <strow><stentry>Expert</stentry><stentry>99€</stentry><stentry>25,000,000</stentry></strow>
+      </simpletable>
+      <p>Prices exclude taxes. An annual plan costs twelve times the monthly price and gives all
+        credits of the year at the start.</p>
+    </section>
+    <section id="sources">
+      <title>Sources</title>
+      <ul>
+        <li>Model names: <xref href="https://www.oxygenxml.com/ai_positron_service/changelog.html"
+            format="html" scope="external">AI Positron Service changelog</xref>, read on
+          2026-12-11.</li>
+        <li>Plan prices: <xref href="https://www.oxygenxml.com/ai_positron_service/buy.html"
+            format="html" scope="external">AI Positron Service subscription plans</xref>, read on
+          2026-12-11.</li>
+        <li>Token kinds: the token kinds that the AI Positron Service web application names.</li>
+      </ul>
+    </section>
+  </body>
+</topic>

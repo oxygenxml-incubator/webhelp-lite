@@ -1,0 +1,56 @@
+/*
+ * Reading scale for large displays.
+ *
+ * Every reading dimension in this package is stated in `rem`: the reading
+ * measure (`dita-content.css`), the type steps and the layout metrics
+ * (`design-tokens.css`), and the Tailwind spacing the chrome binds. Against a
+ * fixed 16px root they all keep one physical size no matter how many CSS pixels
+ * the display offers. A 4K panel reports 3840 CSS pixels at 100% operating-system
+ * scaling and 3072 at 125%, so a 46rem column of 17px text covers less than a
+ * fifth of the width and the reader gets a small document in the middle of an
+ * empty page.
+ *
+ * Stepping the root font size is the one change that fixes that. The measure,
+ * the type, the rails, the shell cap, and the diff flow all grow by the same
+ * factor, so a line still holds the same number of characters and no proportion
+ * in the layout moves. Tailwind breakpoints are declared in `px`, so no
+ * responsive rule changes with a step either.
+ *
+ * The steps restore the physical size that 16px has on a 96 DPI display:
+ *
+ *   2100px  112.5% (18px)  a 2560-wide 27" panel is about 109 DPI
+ *   2800px  125%   (20px)  a 4K panel at 125% scaling is about 110 DPI
+ *   3500px  137.5% (22px)  a 4K 32" panel at 100% scaling is about 137 DPI
+ *
+ * Viewport width is the right signal, not `resolution`: a 4K panel driven at
+ * 200% scaling reports 1920 CSS pixels and already reads correctly, and it is
+ * the CSS pixel count that decides how small the column looks.
+ *
+ * The first step starts above 2100px, which no 1080p or 1440p desktop and no
+ * scaled-down 4K desktop reaches, so those keep today's design exactly.
+ *
+ * The steps are percentages, not pixel sizes, so a reader who raised the
+ * browser's default font size keeps that choice multiplied by the step.
+ *
+ * The 2100px value is also the `wide` Tailwind screen in `tailwind-preset.cjs`,
+ * which is where the chrome holds the topic-outline gutter open. Change both
+ * together.
+ */
+
+@media (min-width: 2100px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 2800px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+@media (min-width: 3500px) {
+  html {
+    font-size: 137.5%;
+  }
+}

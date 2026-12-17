@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="oxygen-editor-connector">
+  <title>Work from Oxygen XML Editor</title>
+  <shortdesc>The Content Fusion Connector add-on lets you start a review without leaving Oxygen
+    XML Editor or Oxygen XML Author.</shortdesc>
+  <conbody>
+    <p>Writers often keep their content on a local disk or in a repository that is not a
+      Content Fusion project. The connector sends the files that you select to a new independent
+      review task. When the review is done, you open the task again from the editor and bring
+      the changes back to your local files.</p>
+    <section id="install">
+      <title>Install the add-on</title>
+      <ol>
+        <li>In Oxygen XML Editor, open <menucascade>
+            <uicontrol>Help</uicontrol>
+            <uicontrol>Install new add-ons</uicontrol>
+          </menucascade>.</li>
+        <li>Select the Oxygen add-ons update site and install <b>Content Fusion
+          Connector</b>.</li>
+        <li>Restart the editor.</li>
+      </ol>
+    </section>
+    <section id="when">
+      <title>When to use it</title>
+      <p>Use the connector for content outside a project. For content that is already in a
+        project, create a project review task in the browser.</p>
+      <note type="note">The connector creates independent review tasks only.</note>
+    </section>
+  </conbody>
+</concept>

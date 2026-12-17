@@ -1,0 +1,156 @@
+/* All colours come from the design tokens of WebHelp Lite, so the table follows the light and the dark theme. */
+.pp { margin: 1.5rem 0; max-width: 100%; font-size: var(--wh-text-sm); }
+
+/* The estimator card. */
+.pp-estimator { margin: 0 0 1.5rem; }
+.pp-card {
+  margin: 0;
+  padding: 1.25rem 1.25rem 1rem;
+  min-width: 0;
+  border: 1px solid var(--wh-border-default);
+  border-radius: var(--wh-radius-lg);
+  background: var(--wh-surface-1);
+  box-shadow: var(--wh-shadow-1);
+}
+.pp-title {
+  float: left;
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 0;
+  font-size: var(--wh-text-base);
+  font-weight: 600;
+  color: var(--wh-text-primary);
+}
+.pp-title + * { clear: both; }
+.pp-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: var(--wh-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--wh-text-muted);
+}
+
+/* The provider filter: radio buttons that look like pills. */
+.pp-providers { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0 0 1rem; padding: 0; border: 0; min-width: 0; }
+.pp-providers legend { float: left; width: 100%; padding: 0; }
+.pp-pill { position: relative; cursor: pointer; }
+.pp-pill input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.pp-pill span {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--wh-border-default);
+  border-radius: var(--wh-radius-pill);
+  background: var(--wh-surface-0);
+  color: var(--wh-text-secondary);
+  font-weight: 500;
+  transition: background-color 120ms, border-color 120ms, color 120ms;
+}
+.pp-pill:hover span { border-color: var(--wh-border-strong); color: var(--wh-text-primary); }
+.pp-pill input:checked + span { border-color: var(--wh-control-solid-bg); background: var(--wh-control-solid-bg); color: var(--wh-control-solid-text); }
+.pp-pill input:focus-visible + span { outline: 2px solid var(--wh-focus-ring); outline-offset: 2px; }
+
+/* The model list and the token fields. */
+.pp-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.75rem; }
+.pp-field { min-width: 0; }
+.pp-field-model { grid-column: 1 / -1; }
+.pp-field select, .pp-field input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 2.25rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--wh-border-default);
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-surface-0);
+  color: var(--wh-text-primary);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.pp-field select { max-width: 20rem; }
+.pp-field select:hover, .pp-field input:hover { border-color: var(--wh-border-strong); }
+.pp-field select:focus-visible, .pp-field input:focus-visible { outline: 2px solid var(--wh-focus-ring); outline-offset: 1px; border-color: var(--wh-focus-ring); }
+.pp-field option { background: var(--wh-surface-overlay); color: var(--wh-text-primary); }
+
+/* The total. */
+.pp-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: 1rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--wh-border-subtle);
+  color: var(--wh-text-secondary);
+}
+.pp-total-label { font-weight: 500; }
+.pp-total-value { color: var(--wh-text-muted); }
+.pp-total-value strong {
+  font-size: var(--wh-text-2xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--wh-text-primary);
+}
+
+/* The rate table. */
+.pp-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--wh-border-default);
+  border-radius: var(--wh-radius-lg);
+  background: var(--wh-surface-0);
+}
+.pp-scroll:focus-visible { outline: 2px solid var(--wh-focus-ring); outline-offset: 2px; }
+.pp-table { width: 100%; margin: 0; border-collapse: collapse; line-height: 1.35; }
+.pp .pp-table caption {
+  caption-side: top;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--wh-border-default);
+  text-align: start;
+  font-weight: 600;
+  color: var(--wh-text-primary);
+}
+.pp-table th, .pp-table td { padding: 0.55rem 0.75rem; border: 0; border-bottom: 1px solid var(--wh-border-subtle); text-align: start; vertical-align: middle; }
+.pp-table thead th {
+  background: var(--wh-table-head-bg);
+  border-bottom-color: var(--wh-border-default);
+  color: var(--wh-table-head-text);
+  font-size: var(--wh-text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.pp-table tbody tr:last-child td { border-bottom: 0; }
+.pp-table .pp-number { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pp-per { display: block; font-weight: 400; color: var(--wh-text-muted); }
+.pp-model { font-weight: 600; color: var(--wh-text-primary); white-space: nowrap; }
+.pp-provider { color: var(--wh-text-muted); white-space: nowrap; }
+
+/* After the hydration a click on a row selects its model. */
+.pp-table tbody tr[data-model] { transition: background-color 120ms; }
+.pp-table tbody tr:hover td { background: var(--wh-table-stripe); }
+.pp-estimator ~ .pp-scroll tbody tr { cursor: pointer; }
+.pp-table tbody tr.pp-selected td { background: var(--wh-mark-bg); }
+.pp-table tbody tr.pp-selected td:first-child { box-shadow: inset 3px 0 0 var(--wh-accent-bar); }
+
+/* The cost column. */
+.pp-table .pp-cost { min-width: 6.5rem; font-weight: 600; color: var(--wh-text-primary); }
+.pp-table thead .pp-cost { color: var(--wh-table-head-text); }
+.pp-cost-value { display: inline-flex; align-items: center; gap: 0.375rem; }
+.pp-bar { display: block; height: 3px; margin-top: 0.3rem; border-radius: var(--wh-radius-pill); background: var(--wh-border-subtle); overflow: hidden; }
+.pp-bar span { display: block; height: 100%; margin-left: auto; border-radius: inherit; background: var(--wh-brand-500); transition: width 160ms ease-out; }
+.pp-badge {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--wh-tip-border);
+  border-radius: var(--wh-radius-pill);
+  background: var(--wh-tip-bg);
+  color: var(--wh-tip-accent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-pill span, .pp-bar span, .pp-table tbody tr[data-model] { transition: none; }
+}

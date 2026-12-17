@@ -1,0 +1,93 @@
+/*
+ * DITA topic inline element presentation aligned with Oxygen WebHelp / DITA-OT html5.
+ * See tests/fixtures/blog/html/commonltr.css and
+ * tests/fixtures/blog/sources/resources/open-api-webhelp/oxygen-webhelp/app/topic/elements.css.
+ *
+ * Every rule here is written under `.wh-topic`, the reading scope the render
+ * components put on the topic wrapper. The selectors address plain HTML element
+ * names (`article`, `img`, `li`, `dt`), so unscoped they would restyle a host
+ * page that embeds the content bundle. No build step adds the scope: what is
+ * written here is what ships (`docs/architecture/code-delivery.md`).
+ */
+
+/* Long URLs and unbroken strings should wrap inside the content column (Oxygen wh-topic-content.css). */
+.wh-topic,
+.wh-topic article {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/*
+ * WH-1485: wide tables scroll inside the content column instead of widening the page
+ * (Oxygen wh-toc.css .tablenoborder / .simpletable-container).
+ */
+.wh-topic .dita-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Base image sizing (Oxygen wh-responsive-images.css). */
+.wh-topic img.image {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+/* ui-d/uicontrol and ui-d/wintitle — window titles and UI controls are bold (Oxygen EXM-31508). */
+.wh-topic .uicontrol,
+.wh-topic .wintitle {
+  font-weight: var(--wh-weight-strong);
+}
+
+/*
+ * menucascade separators are rendered as <abbr title="and then"> (DITA-OT ui-d.xsl).
+ * Browsers underline <abbr> by default; suppress that decoration in menu cascades.
+ */
+.wh-topic .menucascade > abbr,
+.wh-topic .menucascade > abbr[title] {
+  text-decoration: none;
+  border-bottom: none;
+}
+
+/* Toolbar icon + label in uicontrol (Oxygen EXM-18138). */
+.wh-topic .uicontrol > img.image {
+  margin: 0;
+  padding-right: 0.35em;
+  vertical-align: middle;
+}
+
+/* Inline images in running text. */
+.wh-topic img.image.inline {
+  vertical-align: middle;
+}
+
+/* Inline images inside phrasing / UI contexts rely on uicontrol padding, not margins. */
+.wh-topic .uicontrol img.image.inline,
+.wh-topic .menucascade img.image.inline,
+.wh-topic li img.image.inline,
+.wh-topic dt img.image.inline,
+.wh-topic dd img.image.inline,
+.wh-topic span.ph img.image.inline {
+  margin: 0;
+}
+
+/* An inline image in a paragraph has the same small space on both sides, so it does not lean toward the text before it.
+   A large one is a block at the column edge (`dita-figures.css`). */
+.wh-topic .p img.image.inline:not(.image-large) {
+  margin-inline: 0.15em;
+  margin-bottom: 0;
+}
+
+/* Standalone inline images in block flow (between paragraphs/sections). */
+.wh-topic section > img.image.inline,
+.wh-topic article > img.image.inline {
+  display: inline-block;
+  margin: 0.75em 0 1em;
+}
+
+/* Figure images get side padding (Oxygen EXM-17248). */
+.wh-topic figure img.image {
+  margin-top: 0.25em;
+  padding-left: 10px;
+  padding-right: 10px;
+}

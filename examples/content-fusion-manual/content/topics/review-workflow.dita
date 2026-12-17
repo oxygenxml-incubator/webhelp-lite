@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="review-workflow">
+  <title>How a review works</title>
+  <shortdesc>A review task moves through a fixed set of statuses. Each reviewer also has a
+    status of their own.</shortdesc>
+  <conbody>
+    <section id="types">
+      <title>Two types of review task</title>
+      <p>A <term>project review task</term> reviews content of a Content Fusion project. Its
+        workflow ends when an owner integrates the accepted changes into the project. An
+          <term>independent review task</term> reviews content that is not in a project, for
+        example a file that you upload or send from Oxygen XML Editor.</p>
+    </section>
+    <section id="task-status">
+      <title>Status of a project review task</title>
+      <codeblock outputclass="language-text">In review ◀───────────────┐
+    │ Close review        │ Reopen review
+    ▼                     │
+Review closed ────────────┘
+    │ Start integration
+    ▼
+Integrating
+    │ Mark as integrated
+    ▼
+Integrated</codeblock>
+      <dl>
+        <dlentry>
+          <dt>In review</dt>
+          <dd>The first status. Owners and reviewers can edit the files of the task.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Review closed</dt>
+          <dd>Only owners can edit. The files are read-only for reviewers.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Integrating</dt>
+          <dd>An owner accepts or rejects changes and copies the result to the project.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Integrated</dt>
+          <dd>The changes are in the project. The task is complete.</dd>
+        </dlentry>
+      </dl>
+      <note>Reviewers see only <i>In review</i> and <i>Review closed</i>. For a reviewer, the
+        later statuses look like <i>Review closed</i>.</note>
+    </section>
+    <section id="reviewer-status">
+      <title>Status of a reviewer</title>
+      <p>A reviewer starts as <i>Pending</i>. The status changes to <i>In progress</i> when the
+        reviewer opens the task, and to <i>Finalized</i> after the reviewer clicks
+          <uicontrol>Finalize my review</uicontrol>. A new edit sets the status back to <i>In
+          progress</i>.</p>
+      <note type="important">When an owner clicks <uicontrol>Request re-review</uicontrol>, the
+        status of every reviewer goes back to the start of a new review cycle.</note>
+    </section>
+  </conbody>
+</concept>

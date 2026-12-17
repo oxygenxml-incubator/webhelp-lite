@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map>
+  <title>Latency numbers every programmer should know</title>
+  <topicref href="topics/latency-numbers.dita"/>
+</map>

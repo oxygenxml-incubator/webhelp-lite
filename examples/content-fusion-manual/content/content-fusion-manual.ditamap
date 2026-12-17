@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map xml:lang="en-US">
+  <title>Oxygen Content Fusion Manual</title>
+  <topichead navtitle="Getting started">
+    <topicref href="topics/overview.dita"/>
+    <topicref href="topics/quickstart.dita"/>
+    <topicref href="topics/roles.dita"/>
+  </topichead>
+  <topichead navtitle="Reviews">
+    <topicref href="topics/review-workflow.dita"/>
+    <topicref href="topics/create-review-task.dita"/>
+    <topicref href="topics/invite-reviewers.dita"/>
+    <topicref href="topics/comments-and-changes.dita"/>
+    <topicref href="topics/integrate-changes.dita"/>
+  </topichead>
+  <topichead navtitle="Integrations">
+    <topicref href="topics/git-repositories.dita"/>
+    <topicref href="topics/oxygen-editor-connector.dita"/>
+  </topichead>
+  <topichead navtitle="Administration">
+    <topicref href="topics/enterprise-server.dita"/>
+    <topicref href="topics/git-token-reference.dita"/>
+  </topichead>
+</map>

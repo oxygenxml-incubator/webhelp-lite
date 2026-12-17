@@ -1,0 +1,240 @@
+/*
+ * WebHelp design tokens.
+ *
+ * Every color, radius, shadow, and type step used by the publication chrome and
+ * by DITA content styling resolves through these custom properties. Components
+ * must not hardcode color literals; add a token here instead.
+ *
+ * Themes:
+ *   - `:root` carries the Daylight palette, so a document with no `data-theme`
+ *     still resolves every token.
+ *   - The four alternate palettes live in `styles/themes.css`, keyed by
+ *     `:root[data-theme="<id>"]`. `publication-chrome/lib/themes.js` is the
+ *     registry both that file and the theme picker follow.
+ *
+ * `pages/_document.jsx` stamps `data-theme` before first paint, so the theme
+ * never flashes, and it stamps the resolved id explicitly — including a light
+ * one — so a reader's choice wins over the operating-system preference.
+ */
+
+:root {
+  /* ---- Brand ramp (azure) ---- */
+  --wh-brand-50: #eef5fc;
+  --wh-brand-100: #d7e8f8;
+  --wh-brand-200: #b0d0f0;
+  --wh-brand-300: #7fb2e5;
+  --wh-brand-400: #4a8fd4;
+  --wh-brand-500: #1f6fbd;
+  --wh-brand-600: #145a9e;
+  --wh-brand-700: #10497f;
+  --wh-brand-800: #0f3c68;
+  --wh-brand-900: #0e3253;
+
+  /* ---- Surfaces ---- */
+  --wh-surface-0: #ffffff;
+  --wh-surface-1: #f6f8fb;
+  --wh-surface-2: #eaeff5;
+  --wh-surface-inset: #f2f5f9;
+  --wh-surface-chrome: #0e1a29;
+  --wh-surface-chrome-hover: #1b2b40;
+  --wh-surface-overlay: #ffffff;
+  /* Blocks that must read as lifted off the page: tables, cards, code, dialogs. */
+  --wh-surface-raised: #ffffff;
+  --wh-backdrop: rgb(9 16 26 / 55%);
+
+  /* ---- Text ---- */
+  --wh-text-primary: #101823;
+  --wh-text-secondary: #3c4757;
+  --wh-text-muted: #566275;
+  --wh-text-inverse: #ffffff;
+  --wh-text-on-chrome: #e9eef6;
+  --wh-text-on-chrome-muted: #9fb0c6;
+
+  /* ---- Borders ---- */
+  --wh-border-subtle: #e7ecf3;
+  --wh-border-default: #d4dce7;
+  --wh-border-strong: #b2bfd0;
+  --wh-border-chrome: #22344c;
+
+  /* ---- Interactive ---- */
+  --wh-link: #10497f;
+  --wh-link-hover: #145a9e;
+  --wh-link-visited: #5b4a91;
+  --wh-focus-ring: #1f6fbd;
+  --wh-selection-bg: #cfe4f8;
+  --wh-selection-text: #0e3253;
+  --wh-accent-bar: #145a9e;
+
+  /* ---- Search term highlight ---- */
+  --wh-mark-bg: rgb(31 111 189 / 15%);
+  --wh-mark-text: inherit;
+
+  /* ---- Code ---- */
+  --wh-code-surface: #f4f6fa;
+  --wh-code-border: #e0e6ef;
+  --wh-code-text: #16324f;
+  --wh-code-inline-surface: #eef2f8;
+
+  /* ---- Tables ---- */
+  --wh-table-head-bg: #eef3f9;
+  --wh-table-head-text: #0f3c68;
+  --wh-table-stripe: #f8fafc;
+  --wh-table-border: #d9e1ec;
+
+  /* ---- Admonitions: background / border / accent text ---- */
+  --wh-note-bg: #eff6fd;
+  --wh-note-border: #9cc7ee;
+  --wh-note-accent: #10497f;
+
+  --wh-tip-bg: #eefaf1;
+  --wh-tip-border: #8fd6a8;
+  --wh-tip-accent: #146c38;
+
+  --wh-important-bg: #f4f0fe;
+  --wh-important-border: #bfaef2;
+  --wh-important-accent: #4c2f9e;
+
+  --wh-caution-bg: #fffaeb;
+  --wh-caution-border: #edc457;
+  --wh-caution-accent: #7a5c04;
+
+  --wh-warning-bg: #fdefeb;
+  --wh-warning-border: #eb9878;
+  --wh-warning-accent: #a3330d;
+
+  --wh-danger-bg: #fdeef0;
+  --wh-danger-border: #f0a3ad;
+  --wh-danger-accent: #97182b;
+
+  --wh-neutral-note-bg: #f4f6f9;
+  --wh-neutral-note-border: #cfd8e4;
+  --wh-neutral-note-accent: #3c4757;
+
+  /* ---- Loading placeholders ----
+     The bar a skeleton paints while content loads. It must read as "text is
+     coming here", so it stays one step away from the surface under it in both
+     directions: darker than a light surface, lighter than a dark one. A fixed
+     grey stays near-white under a dark theme and reads as a broken page. */
+  --wh-skeleton: #dde4ee;
+
+  /* ---- Filled controls ----
+     A primary button, an active segment, the brand mark: anything that paints a
+     brand fill and puts text on it. These cannot be `bg-brand-600 text-white`,
+     because the brand ramp inverts under a dark theme — `--wh-brand-600` is a
+     light blue in Midnight, and white text on it fails contrast. The pair below
+     is defined per theme so the fill stays dark enough for its own text. */
+  --wh-control-solid-bg: #145a9e;
+  --wh-control-solid-hover: #10497f;
+  --wh-control-solid-text: #ffffff;
+
+  /* ---- Publication diff markers ----
+     Inserted, deleted, and attribute-changed content in the diff view. Each
+     marker sets its own text colour as well as its tint: the surrounding topic
+     colour is dimmed on unchanged slots and inverted under a dark theme, so
+     inheriting it leaves changed text unreadable on the tint. */
+  --wh-diff-insert-bg: #e6ffec;
+  --wh-diff-insert-border: #1a7f37;
+  --wh-diff-insert-text: #04260f;
+
+  --wh-diff-delete-bg: #ffebe9;
+  --wh-diff-delete-border: #cf222e;
+  --wh-diff-delete-text: #2d0709;
+
+  --wh-diff-attr-bg: #fff8e6;
+  --wh-diff-attr-accent: #9a6700;
+  --wh-diff-attr-text: #24292f;
+
+  --wh-diff-flash: 15 76 129;
+
+  /* ---- Elevation ---- */
+  --wh-shadow-1: 0 1px 2px rgb(16 24 35 / 6%), 0 1px 3px rgb(16 24 35 / 8%);
+  --wh-shadow-2: 0 4px 10px -2px rgb(16 24 35 / 10%), 0 2px 6px -2px rgb(16 24 35 / 8%);
+  --wh-shadow-3: 0 18px 40px -12px rgb(16 24 35 / 28%), 0 8px 16px -8px rgb(16 24 35 / 16%);
+
+  /* ---- Radii ---- */
+  --wh-radius-xs: 3px;
+  --wh-radius-sm: 5px;
+  --wh-radius-md: 8px;
+  --wh-radius-lg: 12px;
+  --wh-radius-pill: 999px;
+
+  /* ---- Layout metrics ---- */
+  --wh-header-height: 3.5rem;
+  --wh-toolbar-height: 2.75rem;
+  --wh-sticky-offset: calc(var(--wh-header-height) + var(--wh-toolbar-height));
+  --wh-toc-width: 19rem;
+  --wh-minitoc-width: 16rem;
+  /* Reading measure: the widest line of the reading column (`dita-content.css`).
+     Set it here or on `.wh-topic`. */
+  --wh-measure: 46rem;
+  --wh-shell-max: 108rem;
+  /* Reading measure of a diff reading flow. Wider than a topic column, because a
+     changed block is read by comparison rather than line by line. The compare
+     strip above the flow takes the same measure, so a wide display does not
+     stretch it across the whole view. */
+  --wh-diff-measure: 62rem;
+
+  /* ---- Type ---- */
+  --wh-font-sans: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wh-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono",
+    Menlo, monospace;
+  /*
+   * Inter has no CJK glyphs. Without a named font, Windows picks Yu Gothic
+   * Regular for Japanese, which is lighter than Microsoft YaHei for Chinese.
+   * `WH Yu Gothic` is defined in `dita-content.css`.
+   */
+  --wh-font-sans-ja: "Inter var", "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    Meiryo, "WH Yu Gothic", "Noto Sans JP", sans-serif;
+  --wh-font-sans-zh-hans: "Inter var", "Inter", "PingFang SC", "Microsoft YaHei",
+    "Noto Sans SC", sans-serif;
+  --wh-font-sans-zh-hant: "Inter var", "Inter", "PingFang TC", "Microsoft JhengHei",
+    "Noto Sans TC", sans-serif;
+  --wh-font-sans-ko: "Inter var", "Inter", "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans KR", sans-serif;
+
+  --wh-text-xs: 0.75rem;
+  --wh-text-sm: 0.8125rem;
+  --wh-text-base: 1rem;
+  --wh-text-lg: 1.125rem;
+  --wh-text-xl: 1.375rem;
+  --wh-text-2xl: 1.625rem;
+  --wh-text-3xl: 2.125rem;
+
+  /*
+   * Reading type scale. Prose, notes, and table text share one body size. Each
+   * HTML heading level has one size, and the sizes decrease strictly from h1 to
+   * h5, by at least 10% a step. h6 is between h5 and body size, in the secondary colour; a seventh
+   * level is body size in italics, and a deeper level is body size in capitals (`dita-content.css`).
+   * No heading is smaller than body text. The lede differs from h5 by weight and colour. `em` steps follow the
+   * text around them, so code in a note or a heading keeps the same ratio.
+   */
+  --wh-read-body: 1.0625rem;
+  --wh-read-lede: 1.125rem;
+  --wh-read-h1: clamp(2rem, 1.75rem + 0.6vw, 2.25rem);
+  --wh-read-h2: 1.75rem;
+  --wh-read-h3: 1.4375rem;
+  --wh-read-h4: 1.3125rem;
+  --wh-read-h5: 1.1875rem;
+  --wh-read-h6: 1.125rem;
+  /* The one bold weight for headings, labels, and strong text in the reading column. */
+  --wh-weight-strong: 650;
+  --wh-heading-gap: 0.875rem;
+  /* From the outer edge of a box (note, code block, flagged block, link card) to its text.
+     A box subtracts its start border, so every boxed text starts at the same x. */
+  --wh-box-inset: calc(1rem + 3px);
+  --wh-read-code: 0.9em;
+  --wh-read-caption: 0.9375em;
+
+  --wh-leading-tight: 1.25;
+  --wh-leading-snug: 1.4;
+  --wh-leading-normal: 1.65;
+
+  /* ---- Z-index scale ---- */
+  --wh-z-content: 0;
+  --wh-z-sticky: 20;
+  --wh-z-header: 40;
+  --wh-z-backdrop: 50;
+  --wh-z-drawer: 60;
+  --wh-z-dialog: 70;
+}

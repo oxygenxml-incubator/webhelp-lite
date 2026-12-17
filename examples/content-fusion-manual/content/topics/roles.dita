@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="roles">
+  <title>Roles and permissions</title>
+  <shortdesc>Content Fusion has three kinds of roles: platform user roles, project roles, and
+    review task roles.</shortdesc>
+  <refbody>
+    <section id="platform-roles">
+      <title>Platform user roles</title>
+      <p>The platform user role is also the license of the user.</p>
+      <table frame="all" rowsep="1" colsep="1">
+        <title>Platform user roles</title>
+        <tgroup cols="3">
+          <colspec colname="role" colwidth="1*"/>
+          <colspec colname="can" colwidth="2*"/>
+          <colspec colname="cannot" colwidth="2*"/>
+          <thead>
+            <row>
+              <entry>Role</entry>
+              <entry>Can</entry>
+              <entry>Cannot</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>Author</entry>
+              <entry>Create projects, commit changes, create project review tasks, integrate
+                changes, and publish deliverables.</entry>
+              <entry>-</entry>
+            </row>
+            <row>
+              <entry>Contributor</entry>
+              <entry>Read project content, edit files in a personal workspace, and suggest
+                changes through a review task.</entry>
+              <entry>Commit to the project, integrate a review task, or publish.</entry>
+            </row>
+            <row>
+              <entry>Subject-Matter Expert</entry>
+              <entry>Review tasks that others share, and create independent review
+                tasks.</entry>
+              <entry>Open projects.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+    <section id="project-roles">
+      <title>Project roles</title>
+      <p>An owner of a project gives each member one of these roles:
+          <parml>
+          <plentry>
+            <pt>Owner</pt>
+            <pd>Manages the settings, the members, and the roles of the project.</pd>
+          </plentry>
+          <plentry>
+            <pt>Maintainer</pt>
+            <pd>Commits changes, integrates review tasks, and manages branches and
+              publications.</pd>
+          </plentry>
+          <plentry>
+            <pt>Collaborator</pt>
+            <pd>Reads the content and suggests changes. A Contributor can only have this
+              role.</pd>
+          </plentry>
+        </parml></p>
+    </section>
+    <section id="task-roles">
+      <title>Review task roles</title>
+      <p>In a review task, the <b>owner</b> manages access and moves the task through its
+        statuses. A <b>reviewer</b> reads, comments, and suggests changes.</p>
+    </section>
+  </refbody>
+</reference>

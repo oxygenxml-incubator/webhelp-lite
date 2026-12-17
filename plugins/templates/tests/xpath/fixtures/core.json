@@ -1,0 +1,271 @@
+[
+  {
+    "name": "absolute child path",
+    "xml": "<catalog><book id='b1' price='10'><title>One</title></book><book id='b2' price='20'><title>Two</title></book></catalog>",
+    "xpath": "/catalog/book/title/text()",
+    "type": "nodes",
+    "result": [
+      "One",
+      "Two"
+    ]
+  },
+  {
+    "name": "descendant abbreviation",
+    "xml": "<root><group><item>A</item></group><item>B</item></root>",
+    "xpath": "//item",
+    "type": "nodes",
+    "result": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "name": "attribute equality predicate",
+    "xml": "<root><item kind='x'>A</item><item kind='y'>B</item></root>",
+    "xpath": "/root/item[@kind='y']",
+    "type": "nodes",
+    "result": [
+      "B"
+    ]
+  },
+  {
+    "name": "numeric position predicate",
+    "xml": "<root><item>A</item><item>B</item><item>C</item></root>",
+    "xpath": "/root/item[2]",
+    "type": "nodes",
+    "result": [
+      "B"
+    ]
+  },
+  {
+    "name": "first descendant per parent",
+    "xml": "<root><group><item>A</item><item>B</item></group><group><item>C</item><item>D</item></group></root>",
+    "xpath": "//item[1]",
+    "type": "nodes",
+    "result": [
+      "A",
+      "C"
+    ]
+  },
+  {
+    "name": "first descendant in document",
+    "xml": "<root><group><item>A</item><item>B</item></group><group><item>C</item></group></root>",
+    "xpath": "(//item)[1]",
+    "type": "nodes",
+    "result": [
+      "A"
+    ]
+  },
+  {
+    "name": "filter expression path",
+    "xml": "<root><group><item>A</item></group><group><item>B</item></group></root>",
+    "xpath": "(//group)[2]/item",
+    "type": "nodes",
+    "result": [
+      "B"
+    ]
+  },
+  {
+    "name": "last position",
+    "xml": "<root><item>A</item><item>B</item></root>",
+    "xpath": "/root/item[position()=last()]",
+    "type": "nodes",
+    "result": [
+      "B"
+    ]
+  },
+  {
+    "name": "parent axis",
+    "xml": "<root><group id='g'><item>A</item></group></root>",
+    "xpath": "//item/parent::group/@id",
+    "type": "nodes",
+    "result": [
+      "g"
+    ]
+  },
+  {
+    "name": "ancestor axis",
+    "xml": "<root id='r'><group><item>A</item></group></root>",
+    "xpath": "//item/ancestor::root/@id",
+    "type": "nodes",
+    "result": [
+      "r"
+    ]
+  },
+  {
+    "name": "following sibling",
+    "xml": "<root><item>A</item><item>B</item><item>C</item></root>",
+    "xpath": "/root/item[1]/following-sibling::item",
+    "type": "nodes",
+    "result": [
+      "B",
+      "C"
+    ]
+  },
+  {
+    "name": "preceding sibling reverse-axis position",
+    "xml": "<root><item>A</item><item>B</item><item>C</item></root>",
+    "xpath": "/root/item[3]/preceding-sibling::item[1]",
+    "type": "nodes",
+    "result": [
+      "B"
+    ]
+  },
+  {
+    "name": "union document order",
+    "xml": "<root><a>A</a><b>B</b></root>",
+    "xpath": "/root/b | /root/a",
+    "type": "nodes",
+    "result": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "name": "count function",
+    "xml": "<root><item/><item/></root>",
+    "xpath": "count(/root/item)",
+    "type": "number",
+    "result": 2
+  },
+  {
+    "name": "string functions",
+    "xml": "<root value='  A   B  '/>",
+    "xpath": "concat(normalize-space(/root/@value), '-', substring('abcd', 2, 2))",
+    "type": "string",
+    "result": "A B-bc"
+  },
+  {
+    "name": "translate function",
+    "xml": "<root/>",
+    "xpath": "translate('bar','abc','ABC')",
+    "type": "string",
+    "result": "BAr"
+  },
+  {
+    "name": "translate Unicode code points",
+    "xml": "<root/>",
+    "xpath": "translate('A😀B','😀','X')",
+    "type": "string",
+    "result": "AXB"
+  },
+  {
+    "name": "boolean operators",
+    "xml": "<root enabled='yes'/>",
+    "xpath": "boolean(/root/@enabled) and not(false())",
+    "type": "boolean",
+    "result": true
+  },
+  {
+    "name": "arithmetic",
+    "xml": "<root/>",
+    "xpath": "(10 + 2) div 3 + 5 mod 2",
+    "type": "number",
+    "result": 5
+  },
+  {
+    "name": "node set numeric comparison",
+    "xml": "<root><n>2</n><n>10</n></root>",
+    "xpath": "/root/n > 9",
+    "type": "boolean",
+    "result": true
+  },
+  {
+    "name": "node set inequality uses an existential pair",
+    "xml": "<root><n>A</n><n>B</n></root>",
+    "xpath": "/root/n != 'A'",
+    "type": "boolean",
+    "result": true
+  },
+  {
+    "name": "union binds tighter than equality",
+    "xml": "<root><a>A</a><b>B</b></root>",
+    "xpath": "/root/a | /root/b = /root/b",
+    "type": "boolean",
+    "result": true
+  },
+  {
+    "name": "node set compares to Boolean by existence",
+    "xml": "<root><item>not-true</item></root>",
+    "xpath": "/root/item = true()",
+    "type": "boolean",
+    "result": true
+  },
+  {
+    "name": "node set compares to number numerically",
+    "xml": "<root><n>02</n></root>",
+    "xpath": "/root/n = 2",
+    "type": "boolean",
+    "result": true
+  },
+  {
+    "name": "strict XPath number conversion",
+    "xml": "<root/>",
+    "xpath": "number('0x10') = 16",
+    "type": "boolean",
+    "result": false
+  },
+  {
+    "name": "strict node set relational conversion",
+    "xml": "<root><n>0x10</n></root>",
+    "xpath": "/root/n > 15",
+    "type": "boolean",
+    "result": false
+  },
+  {
+    "name": "name functions",
+    "xml": "<root xmlns:p='urn:item'><p:item/></root>",
+    "xpath": "concat(name(/root/p:item), ':', local-name(/root/p:item))",
+    "type": "string",
+    "result": "p:item:item"
+  },
+  {
+    "name": "numeric functions",
+    "xml": "<root/>",
+    "xpath": "floor(2.9) + ceiling(2.1) + round(2.5)",
+    "type": "number",
+    "result": 8
+  },
+  {
+    "name": "string search functions",
+    "xml": "<root/>",
+    "xpath": "starts-with('oxygen','oxy') and contains('oxygen','yge')",
+    "type": "boolean",
+    "result": true
+  },
+  {
+    "name": "string boundary functions",
+    "xml": "<root/>",
+    "xpath": "concat(substring-before('a:b', ':'), substring-after('a:b', ':'))",
+    "type": "string",
+    "result": "ab"
+  },
+  {
+    "name": "Unicode string length",
+    "xml": "<root/>",
+    "xpath": "string-length('A😀B')",
+    "type": "number",
+    "result": 3
+  },
+  {
+    "name": "sum function",
+    "xml": "<root><n>2</n><n>3</n></root>",
+    "xpath": "sum(/root/n)",
+    "type": "number",
+    "result": 5
+  },
+  {
+    "name": "sum invalid number returns NaN",
+    "xml": "<root><n>0x10</n></root>",
+    "xpath": "sum(/root/n) = sum(/root/n)",
+    "type": "boolean",
+    "result": false
+  },
+  {
+    "name": "comment omission and processing instruction test",
+    "xml": "<root><!--note--><?go now?><x/></root>",
+    "xpath": "count(/root/comment()) + count(/root/processing-instruction('go'))",
+    "type": "number",
+    "result": 1
+  }
+]

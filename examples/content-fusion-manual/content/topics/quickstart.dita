@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="quickstart">
+  <title>Quickstart: your first review</title>
+  <shortdesc>Create an independent review task, add one file, and send the link to a
+    colleague.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>You need a Content Fusion account with the Author or the Subject-Matter Expert
+        platform user role. Both roles can create an independent review task.</p>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Sign in to Content Fusion and open the <uicontrol>Review Tasks</uicontrol>
+          page.</cmd>
+      </step>
+      <step>
+        <cmd>Create a new independent review task and give it a short, clear name.</cmd>
+        <info>
+          <p>A good name tells the reviewer what to check, for example <q>Install guide, release
+              5.2</q>.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Upload the DITA topic or map that you want reviewed.</cmd>
+      </step>
+      <step>
+        <cmd>Click <uicontrol>Share</uicontrol> and copy the link of the task.</cmd>
+      </step>
+      <step>
+        <cmd>Send the link to your reviewer.</cmd>
+        <stepresult>
+          <p>The reviewer opens the task in a browser. The status of the reviewer changes from
+              <i>Pending</i> to <i>In progress</i>.</p>
+        </stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>You have a review task with one reviewer. Continue with <xref
+          href="comments-and-changes.dita"/>.</p>
+    </result>
+  </taskbody>
+</task>

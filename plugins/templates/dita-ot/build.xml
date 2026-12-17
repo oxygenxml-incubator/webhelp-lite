@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Ant targets of the element rendering templates. The build copies this
+  directory into the plugin com.oxygenxml.webhelp.lite as `templates/`.
+
+  `webhelp-lite.templates.configure` turns on the templates when the
+  publication gives the `webhelp.lite.element-rendering` parameter:
+
+  1. It writes the file of the parameter as the library
+     `templates/element-rendering-configuration.cjs` (`write-configuration.xsl`)
+     into a copy of the plugin directory in the temporary directory. The
+     render names a contributed file by the directory that holds `plugin.xml`,
+     so the copy gets `plugin.xml` too, and the library gets the id that the
+     customization module imports.
+  2. It writes a contribution catalog: the catalog of WebHelp Lite, then the
+     customization module, the style sheet, and the library of the templates.
+  3. It sets `webhelp.lite.contributions`, the catalog that the render reads.
+
+  With no parameter, the render reads the installed catalog, and the pages
+  load nothing of the templates.
+-->
+<project name="com.oxygenxml.webhelp.lite.templates">
+
+  <target name="webhelp-lite.templates.check">
+    <condition property="webhelp.lite.templates.configure">
+      <and>
+        <equals arg1="${transtype}" arg2="webhelp-lite"/>
+        <isset property="webhelp.lite.element-rendering"/>
+        <not><equals arg1="${webhelp.lite.element-rendering}" arg2=""/></not>
+      </and>
+    </condition>
+  </target>
+
+  <target name="webhelp-lite.templates.configure" depends="webhelp-lite.templates.check" if="webhelp.lite.templates.configure">
+    <property name="webhelp.lite.templates.plugin.dir" location="${dita.plugin.com.oxygenxml.webhelp.lite.dir}"/>
+    <property name="webhelp.lite.templates.installed.dir" location="${webhelp.lite.templates.plugin.dir}/templates"/>
+    <basename property="webhelp.lite.templates.plugin.name" file="${webhelp.lite.templates.plugin.dir}"/>
+    <property name="webhelp.lite.templates.copy.dir" location="${dita.temp.dir}/webhelp-lite-templates/${webhelp.lite.templates.plugin.name}"/>
+    <property name="webhelp.lite.templates.library" location="${webhelp.lite.templates.copy.dir}/templates/element-rendering-configuration.cjs"/>
+    <property name="webhelp.lite.templates.catalog" location="${dita.temp.dir}/webhelp-lite-contributions.xml"/>
+    <copy file="${webhelp.lite.templates.plugin.dir}/plugin.xml" todir="${webhelp.lite.templates.copy.dir}"/>
+    <makeurl property="webhelp.lite.templates.configuration.url" file="${webhelp.lite.element-rendering}"/>
+    <xslt in="${webhelp.lite.templates.installed.dir}/write-configuration.xsl" out="${webhelp.lite.templates.library}"
+          style="${webhelp.lite.templates.installed.dir}/write-configuration.xsl" force="true">
+      <param name="configuration" expression="${webhelp.lite.templates.configuration.url}"/>
+    </xslt>
+    <xslt in="${webhelp.lite.templates.plugin.dir}/contributions.xml" out="${webhelp.lite.templates.catalog}" force="true"
+          style="${webhelp.lite.templates.installed.dir}/add-templates.xsl">
+      <param name="webhelp-lite-dir" expression="${webhelp.lite.templates.plugin.dir}"/>
+      <param name="customization" expression="${webhelp.lite.templates.installed.dir}${file.separator}element-rendering.cjs"/>
+      <param name="style" expression="${webhelp.lite.templates.installed.dir}${file.separator}element-rendering.css"/>
+      <param name="library" expression="${webhelp.lite.templates.library}"/>
+    </xslt>
+    <property name="webhelp.lite.contributions" location="${webhelp.lite.templates.catalog}"/>
+  </target>
+
+</project>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="utf8-encoding">
+  <title>How UTF-8 encodes a character</title>
+  <shortdesc>UTF-8 writes each Unicode code point as a sequence of one to four bytes. The code
+    point range sets the number of bytes and the fixed bits of each byte.</shortdesc>
+  <body>
+    <p>RFC 3629 defines UTF-8, and section 3.9 of the Unicode Standard defines the same encoding
+      form. Each byte has fixed prefix bits and free slots, marked <codeph>x</codeph>. To encode a
+      code point, write the code point in binary, and put its bits into the <codeph>x</codeph>
+      slots from left to right. Add zeros on the left to fill all slots.</p>
+    <table id="scheme" outputclass="utf8" frame="all">
+      <title>The UTF-8 bit layout (RFC 3629, section 3)</title>
+      <tgroup cols="6">
+        <colspec colname="range"/>
+        <colspec colname="bytes" align="center"/>
+        <colspec colname="byte1"/>
+        <colspec colname="byte2"/>
+        <colspec colname="byte3"/>
+        <colspec colname="byte4"/>
+        <thead>
+          <row>
+            <entry>Code point range</entry>
+            <entry>Bytes</entry>
+            <entry>Byte 1</entry>
+            <entry>Byte 2</entry>
+            <entry>Byte 3</entry>
+            <entry>Byte 4</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>U+0000–U+007F</entry>
+            <entry>1</entry>
+            <entry>0xxxxxxx</entry>
+            <entry/>
+            <entry/>
+            <entry/>
+          </row>
+          <row>
+            <entry>U+0080–U+07FF</entry>
+            <entry>2</entry>
+            <entry>110xxxxx</entry>
+            <entry>10xxxxxx</entry>
+            <entry/>
+            <entry/>
+          </row>
+          <row>
+            <entry>U+0800–U+FFFF</entry>
+            <entry>3</entry>
+            <entry>1110xxxx</entry>
+            <entry>10xxxxxx</entry>
+            <entry>10xxxxxx</entry>
+            <entry/>
+          </row>
+          <row>
+            <entry>U+10000–U+10FFFF</entry>
+            <entry>4</entry>
+            <entry>11110xxx</entry>
+            <entry>10xxxxxx</entry>
+            <entry>10xxxxxx</entry>
+            <entry>10xxxxxx</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <p>Example: the euro sign € is U+20AC. This code point is in the third row, so it uses three
+      bytes. In binary, U+20AC is <codeph>0010 0000 1010 1100</codeph>. The three bytes are
+      <codeph>11100010 10000010 10101100</codeph>, or <codeph>E2 82 AC</codeph> in hexadecimal.</p>
+    <section id="why">
+      <title>Why the layout works</title>
+      <ul>
+        <li><b>ASCII stays ASCII.</b> The first row has the same bits as the code point. Each ASCII
+          file is also a correct UTF-8 file, and each ASCII byte in UTF-8 text is an ASCII
+          character.</li>
+        <li><b>The first byte gives the length.</b> The number of 1 bits before the first 0 bit of
+          a lead byte is the number of bytes of the character.</li>
+        <li><b>The bytes are self-synchronizing.</b> Each continuation byte starts with
+            <codeph>10</codeph>, and no lead byte starts with <codeph>10</codeph>. A program that
+          starts to read in the middle of a character skips at most three bytes to find the start
+          of the next character.</li>
+        <li><b>Some values are not allowed.</b> The code points U+D800–U+DFFF are UTF-16 surrogates,
+          and UTF-8 does not encode them. An encoder must use the shortest sequence, so the bytes
+            <codeph>C0</codeph>, <codeph>C1</codeph>, and <codeph>F5</codeph>–<codeph>FF</codeph>
+          never occur.</li>
+      </ul>
+    </section>
+    <section id="sources">
+      <title>Sources</title>
+      <ul>
+        <li><xref href="https://www.rfc-editor.org/rfc/rfc3629#section-3" format="html"
+            scope="external">RFC 3629, UTF-8, a transformation format of ISO 10646, section
+            3</xref>.</li>
+        <li><xref href="https://www.unicode.org/versions/latest/core-spec/chapter-3/#G27288"
+            format="html" scope="external">The Unicode Standard, section 3.9, Unicode Encoding
+            Forms, table 3-6, UTF-8 Bit Distribution</xref>.</li>
+      </ul>
+    </section>
+  </body>
+</topic>

@@ -1,0 +1,304 @@
+/*
+ * The style sheet of the rendering primitives. The Tailwind utilities that the
+ * primitives and the built-in configuration files use come first.
+ *
+ * Tailwind Preflight of the WebHelp Lite style sheet removes the browser list
+ * and table defaults. These rules restore readable structure from the
+ * `data-template-component` hooks of the primitives only. Do not add selectors
+ * for authored `kind` or `role` tokens here: those belong to one
+ * configuration file, not to this style sheet.
+ */
+
+@tailwind utilities;
+
+[data-template-component="Article"],
+[data-template-component="Block"],
+[data-template-component="Section"] {
+  display: block;
+}
+
+[data-template-component="CardGroup"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+[data-template-component="Card"] {
+  display: block;
+  padding: 1rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 0.5rem;
+}
+
+[data-template-component="Quote"] {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 4px solid #a1a1aa;
+}
+
+[data-template-component="LinkList"] > ul {
+  padding-left: 1.5rem;
+  list-style-type: disc;
+}
+
+[data-template-component="Section"] {
+  margin: 1rem 0 1.25rem;
+}
+
+[data-template-component="Paragraph"] {
+  display: block;
+  margin: 0.5rem 0 0.75rem;
+}
+
+[data-template-component="List"] {
+  display: block;
+  margin: 0.5rem 0 0.75rem;
+  padding-left: 1.5rem;
+}
+
+ul[data-template-component="List"] {
+  list-style-type: disc;
+}
+
+ol[data-template-component="List"] {
+  list-style-type: decimal;
+}
+
+[data-template-component="ListItem"] {
+  display: list-item;
+  margin: 0.25rem 0;
+}
+
+[data-template-component="Table"] {
+  display: table;
+  width: 100%;
+  margin: 0.75rem 0 1rem;
+  border-collapse: collapse;
+}
+
+[data-template-component="TableCell"] {
+  border: 1px solid #d4d4d8;
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th[data-template-component="TableCell"] {
+  background: #f4f4f5;
+  font-weight: 600;
+}
+
+[data-template-component="Callout"] {
+  display: block;
+  margin: 0.75rem 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.25rem;
+  border-left: 4px solid #0f4c81;
+  background: #eff6ff;
+}
+
+[data-template-component="Callout"][aria-label]::before {
+  content: attr(aria-label) ": ";
+  font-weight: 600;
+}
+
+[data-template-component="Callout"][data-template-callout="tip"],
+[data-template-component="Callout"][data-template-callout="fastpath"] {
+  border-left-color: #16a34a;
+  background: #f0fdf4;
+}
+
+[data-template-component="Callout"][data-template-callout="attention"],
+[data-template-component="Callout"][data-template-callout="caution"],
+[data-template-component="Callout"][data-template-callout="warning"] {
+  border-left-color: #d97706;
+  background: #fffbeb;
+}
+
+[data-template-component="Callout"][data-template-callout="danger"],
+[data-template-component="Callout"][data-template-callout="restriction"],
+[data-template-component="Callout"][data-template-callout="trouble"] {
+  border-left-color: #dc2626;
+  background: #fef2f2;
+}
+
+[data-template-component="Callout"][data-template-callout="important"],
+[data-template-component="Callout"][data-template-callout="remember"] {
+  border-left-color: #1d4ed8;
+  background: #dbeafe;
+}
+
+[data-template-component="Foldable"] {
+  display: block;
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 0.25rem;
+  background: #fafafa;
+}
+
+[data-template-component="Foldable"] > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+[data-template-component="Image"] {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+[data-template-component="Image"][data-template-placement="break"] {
+  display: block;
+  margin: 0.75rem 0 1rem;
+}
+
+/*
+ * HTML image-map coordinates are absolute pixels. Keep the painted size equal
+ * to the authored width/height so hotspot hit areas stay aligned.
+ */
+[data-template-component="Image"][usemap] {
+  max-width: none;
+}
+
+[data-template-component="DefinitionTerm"] {
+  font-weight: 600;
+}
+
+[data-template-component="DefinitionDescription"] {
+  margin: 0 0 0.5rem 1rem;
+}
+
+[data-template-component="Pre"],
+[data-template-component="CodeBlock"] {
+  display: block;
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  overflow-x: auto;
+  border-radius: 0.25rem;
+  background: #f4f4f5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+[data-template-component="Figure"] {
+  display: block;
+  margin: 0.75rem 0 1rem;
+}
+
+[data-template-component="Caption"] {
+  display: block;
+  margin-top: 0.35rem;
+  color: #52525b;
+  font-size: 0.9rem;
+}
+
+[data-template-component="Avatar"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: #3f3f46;
+  color: #fafafa;
+  font-weight: 600;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+[data-template-component="Avatar"][data-template-size="sm"] {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.7rem;
+}
+
+[data-template-component="Avatar"][data-template-size="md"],
+[data-template-component="Avatar"]:not([data-template-size]) {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 0.85rem;
+}
+
+[data-template-component="Avatar"][data-template-size="lg"] {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1rem;
+}
+
+[data-template-component="Avatar"] img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-template-component="Rating"] {
+  display: inline-flex;
+  gap: 0.15rem;
+  color: #854d0e;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+}
+
+[data-template-component="Rating"] [data-template-star="empty"] {
+  color: #52525b;
+}
+
+[data-template-component="DataTable"] {
+  display: block;
+  margin: 0.75rem 0 1rem;
+}
+
+[data-template-component="DataTable"] input[data-template-table-filter] {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #d4d4d8;
+  border-radius: 0.25rem;
+}
+
+[data-template-component="DataTable"] table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+[data-template-component="DataTable"] th,
+[data-template-component="DataTable"] td {
+  border: 1px solid #d4d4d8;
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+[data-template-component="DataTable"] th {
+  background: #f4f4f5;
+  font-weight: 600;
+}
+
+[data-template-component="DataTable"] th button {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font: inherit;
+  font-weight: 600;
+}
+
+[data-template-component="DataTable"] th button::after {
+  content: "↕";
+  color: #71717a;
+  font-size: 0.8em;
+}
+
+[data-template-component="DataTable"] th[aria-sort="ascending"] button::after {
+  content: "↑";
+  color: #0f4c81;
+}
+
+[data-template-component="DataTable"] th[aria-sort="descending"] button::after {
+  content: "↓";
+  color: #0f4c81;
+}

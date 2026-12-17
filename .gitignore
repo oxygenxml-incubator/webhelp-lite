@@ -1,0 +1,9 @@
+node_modules/
+dist/
+target/
+/dita-ot/
+coverage/
+tmp/
+test-results/
+examples/*/out/
+examples/*/build/

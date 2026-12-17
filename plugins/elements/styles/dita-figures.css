@@ -1,0 +1,386 @@
+/*
+ * Figures and images.
+ *
+ * Every rule is scoped to `.wh-topic`. The import order in
+ * `content-bundle.css` is cascade order, so keep this sheet in its place there.
+ */
+
+/* ---------- Figures ---------- */
+
+/*
+ * A figure is one object: a framed image with its caption attached underneath.
+ * DITA puts `<title>` first in document order, so the caption is ordered back
+ * below the image with flex rather than by reordering the markup.
+ */
+.wh-topic figure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 1.5rem 0;
+  padding: 0;
+}
+
+/*
+ * A figure inside a figure (a figgroup, an image map, a nested fig) is one part
+ * of the outer object. It takes a small gap, so the margins do not add up.
+ */
+.wh-topic figure :is(figure, .figgroup) {
+  margin: 0;
+}
+
+/*
+ * `@frame` draws its lines around the whole figure, the caption included (the
+ * `figborder` of DITA-OT). The pictures in it then have no frame of their own.
+ */
+.wh-topic figure[data-frame] {
+  /* The frame wraps the picture and its caption, as the frame of a figure image does. */
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.75rem;
+  border: 0 solid var(--wh-border-subtle);
+}
+.wh-topic figure[data-frame="all"] {
+  border-width: 1px;
+  border-radius: var(--wh-radius-md);
+}
+.wh-topic figure:is([data-frame="top"], [data-frame="topbot"]) {
+  border-top-width: 1px;
+}
+.wh-topic figure:is([data-frame="bottom"], [data-frame="topbot"]) {
+  border-bottom-width: 1px;
+}
+.wh-topic figure:is([data-frame="top"], [data-frame="bottom"], [data-frame="topbot"]) {
+  padding-inline: 0;
+}
+.wh-topic figure[data-frame="sides"] {
+  border-inline-width: 1px;
+}
+.wh-topic figure[data-frame] img.image {
+  border: 0;
+  padding: 0;
+  background: none;
+  max-width: 100%;
+}
+.wh-topic figure :is(figure, .figgroup) + :is(figure, .figgroup) {
+  margin-top: 0.5rem;
+}
+
+/*
+ * A figure group title names a part of a figure. It stands above the part, and
+ * it has the caption style, so it is not weaker than the captions it groups.
+ * A nested group is indented under its parent.
+ */
+.wh-topic .figgroup > .dita-fig-caption {
+  order: 0;
+  margin: 0 0 0.375rem;
+}
+.wh-topic .figgroup .figgroup {
+  margin-top: 0.5rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--wh-border-subtle);
+}
+
+/*
+ * A picture on its own line, a break image or a large inline image, has the
+ * block gap of a code block or a note above and below it. DITA-OT puts a `<br>` on each side of a break image, and each one would add
+ * an empty line.
+ */
+.wh-topic img.image.break {
+  display: block;
+}
+.wh-topic img.image.break,
+.wh-topic img.image.inline.image-large:not(figure img),
+.wh-topic .image-placeholder.break {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+/* A heading keeps its own gap to the image under it, and a box has no gap at its start edge. */
+.wh-topic :is(.wh-heading + br, br:first-child) + .image.break {
+  margin-top: 0;
+}
+/* A table cell has no gap at its edges. */
+.wh-topic :is(th, td) > :is(p, div.p):first-child > .image:first-child {
+  margin-top: 0;
+}
+.wh-topic :is(th, td) > :is(p, div.p):last-child > .image:last-child {
+  margin-bottom: 0;
+}
+/* `.image.break` also matches the placeholder of a missing or blocked image. */
+.wh-topic :is(br:has(+ .image.break), .image.break + br) {
+  display: none;
+}
+
+/*
+ * Inside a figure the figure owns the gaps. The title comes first in the
+ * markup but shows below, so the first shown block follows it.
+ */
+.wh-topic figure > :last-child {
+  margin-bottom: 0;
+}
+.wh-topic figure > :first-child:not(figcaption),
+.wh-topic figure > figcaption:first-child + * {
+  margin-top: 0;
+}
+.wh-topic figure .image.break {
+  margin: 0;
+}
+/* Each picture of a figure has its own frame, so stacked pictures keep the paragraph gap between the frames. */
+.wh-topic figure > .image ~ .image {
+  margin-top: 1rem;
+}
+
+/*
+ * One caption style for figures and tables: caption size, the title in the
+ * strong weight and the primary colour, the description in the secondary colour.
+ */
+.wh-topic .dita-fig-caption,
+.wh-topic figcaption {
+  order: 2;
+  color: var(--wh-text-primary);
+  font-size: var(--wh-read-caption);
+  font-weight: var(--wh-weight-strong);
+  line-height: var(--wh-leading-snug);
+  text-align: start;
+  margin: 0.5rem 0 0;
+  max-width: 100%;
+}
+
+/*
+ * The description of a figure continues its caption, under the title, as the
+ * `figdesc` of the html5 output. With no title, the description is the caption.
+ */
+.wh-topic figcaption .figdesc {
+  display: block;
+  margin-top: 0.25rem;
+}
+.wh-topic figcaption .figdesc,
+.wh-topic figcaption.figdesc {
+  color: var(--wh-text-secondary);
+  font-weight: normal;
+}
+
+/*
+ * Cap block images so a large source asset does not dominate the reading column.
+ * A screenshot is an illustration, not the subject of the page; anything taller
+ * than about two thirds of the viewport pushes the following prose off-screen.
+ */
+.wh-topic img.image {
+  /* `LoadingImage` reads it to fit an image of known size. */
+  --wh-image-max-height: 60vh;
+  max-width: 100%;
+  max-height: var(--wh-image-max-height);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/*
+ * A break image of unknown size keeps a column-width box while it loads
+ * (`LoadingImage`), so the text under it does not move twice.
+ */
+.wh-topic img.image.break[data-pending] {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--wh-surface-raised);
+}
+
+/* Only a figure is framed. A bare image in running text is not a figure. */
+.wh-topic figure img.image {
+  order: 1;
+  border: 1px solid var(--wh-border-subtle);
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-surface-1);
+  padding: 0.75rem;
+  margin: 0;
+  /* The frame goes around the reserved size of the image, not inside it. */
+  box-sizing: content-box;
+  max-width: calc(100% - 1.5rem - 2px);
+}
+
+/* An icon in a figure gets no frame: the frame would be larger than the picture (`LoadingImage`). */
+.wh-topic figure img.image.image-small {
+  border: 0;
+  padding: 0;
+  background: none;
+  max-width: 100%;
+}
+
+/* Every image shows the same fill until it loads. */
+.wh-topic img.image[data-loading] {
+  background: var(--wh-surface-1);
+}
+
+/*
+ * An image authored inline sits on a text baseline, so it must be capped to the
+ * line box. Anything taller than about two lines is not really inline content and
+ * is promoted to its own block instead of stretching the line.
+ */
+.wh-topic p img.image.inline,
+.wh-topic .cmd img.image.inline,
+.wh-topic .uicontrol img.image.inline,
+.wh-topic .menucascade img.image.inline,
+.wh-topic li img.image.inline {
+  max-height: 1.3em;
+  width: auto;
+  vertical-align: -0.2em;
+}
+
+/*
+ * An inline image taller than a line of text is a picture (`LoadingImage`).
+ * It gets its own line at its size, as a break image does. A figure owns its gaps.
+ */
+.wh-topic img.image.inline.image-large {
+  display: block;
+  max-height: var(--wh-image-max-height);
+  vertical-align: baseline;
+}
+
+/*
+ * A figure carries its own title and stands on its own line, so the baseline cap
+ * above must not reach inside one. An authored inline-placement image in a figure
+ * is still a picture: capped to 1.3em a 400-pixel screenshot renders as an icon.
+ */
+.wh-topic figure img.image.inline {
+  max-height: none;
+  vertical-align: baseline;
+}
+
+/*
+ * An authored `@width`, `@height`, or `@scale` sets the size, so the caps
+ * above do not apply. The image still never widens the column.
+ */
+.wh-topic img.image.image-sized,
+.wh-topic img.image.inline.image-large.image-sized,
+.wh-topic :is(p, li, .cmd, .uicontrol, .menucascade) img.image.image-sized {
+  max-height: none;
+}
+
+/* `scalefit="yes"` fits the image to the column width. */
+.wh-topic img.image.image-scalefit {
+  width: 100%;
+}
+
+/* `@align` of a break image (`RImage`). */
+.wh-topic .image.break.image-align-left {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.wh-topic .image.break.image-align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wh-topic .image.break.image-align-right {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/*
+ * An image the reader cannot see: blocked, with no target, or failed to load.
+ * The box shows the alternate text, so the reader knows what is missing.
+ */
+/* One placeholder for every resource that cannot show: an image, a video, an audio file. */
+.wh-topic :is(.image-placeholder, .dita-media--unavailable) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  max-width: 100%;
+  padding: 0.125em 0.5em;
+  border: 1px dashed var(--wh-border-strong);
+  border-radius: var(--wh-radius-sm);
+  background: var(--wh-surface-1);
+  color: var(--wh-text-secondary);
+  font-size: 0.875em;
+  line-height: var(--wh-leading-snug);
+  vertical-align: middle;
+}
+
+/* A broken picture: a frame with a mountain and a slash. A plain frame reads as a checkbox. */
+.wh-topic :is(.image-placeholder, .dita-media--unavailable)::before {
+  content: "";
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 3h10a2 2 0 0 1 2 2v10M21 21H5a2 2 0 0 1-2-2V3'/><path d='M3 17l5-5 3 3'/><circle cx='16' cy='8' r='1.5'/><path d='M2 2l20 20'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 3h10a2 2 0 0 1 2 2v10M21 21H5a2 2 0 0 1-2-2V3'/><path d='M3 17l5-5 3 3'/><circle cx='16' cy='8' r='1.5'/><path d='M2 2l20 20'/></svg>") center / contain no-repeat;
+  opacity: 0.7;
+}
+
+.wh-topic :is(.image-placeholder.break, .dita-media--unavailable) {
+  display: flex;
+  /* One width for every placeholder; a longer text wraps in the box. */
+  width: min(20rem, 100%);
+  min-height: 5rem;
+  justify-content: center;
+  padding: 1rem 1.25rem;
+  text-align: center;
+}
+
+.wh-topic figure .image-placeholder {
+  order: 1;
+}
+
+/* A video or audio player, and the fallback of media that cannot play. */
+.wh-topic .dita-media {
+  margin: 1rem 0;
+}
+.wh-topic .dita-media__player {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+/*
+ * A player keeps its box while the media loads: a video takes a 16:9 box, and
+ * an unsized one the column width. An audio player has the height of its controls.
+ */
+.wh-topic :is(video, iframe).dita-media__player {
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  /* The frame of a figure image (`figure img.image`), so every picture box has one outline. */
+  border: 1px solid var(--wh-border-subtle);
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-surface-1);
+}
+.wh-topic :is(video, iframe).dita-media__player--unsized {
+  width: 100%;
+}
+/* A player that would end less than 1.5rem before the column edge takes the column: a smaller gap looks like an error. The factor 1000 turns the gap into a step. */
+.wh-topic .dita-media__player--sized {
+  width: max(var(--wh-media-width), min(100%, var(--wh-media-width) + max(0px, 1.5rem - (100% - var(--wh-media-width))) * 1000));
+}
+.wh-topic audio.dita-media__player {
+  width: min(100%, 32rem);
+  height: 3.375rem;
+}
+.wh-topic .dita-media--unavailable > :is(.dita-media__fallback, p):last-child,
+.wh-topic .dita-media__fallback > :last-child {
+  margin-bottom: 0;
+}
+
+.wh-topic blockquote,
+.wh-topic .lq {
+  border-inline-start: 3px solid var(--wh-border-default);
+  color: var(--wh-text-secondary);
+  margin: 1.5rem 0;
+  padding-inline-start: 1rem;
+  font-style: italic;
+}
+
+/* The source of a long quotation (`lq/@reftitle`), under the quoted text. */
+.wh-topic .lq__source {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: var(--wh-read-caption);
+  font-style: normal;
+}
+.wh-topic .lq__source::before {
+  content: "\2014\00a0";
+}
+
+.wh-topic hr {
+  border: 0;
+  border-top: 1px solid var(--wh-border-subtle);
+  margin: 2rem 0;
+}

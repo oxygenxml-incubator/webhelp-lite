@@ -1,0 +1,39 @@
+{
+  "name": "@oxygenxml/webhelp-lite-elements",
+  "version": "0.1.1",
+  "description": "The default React component of each DITA element type.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "dita",
+    "react",
+    "components"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oxygenxml-incubator/webhelp-lite.git",
+    "directory": "plugins/elements"
+  },
+  "files": [
+    "src",
+    "styles",
+    "tailwind-preset.cjs",
+    "README.md",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.js",
+    "./styles/*": "./styles/*",
+    "./tailwind-preset": "./tailwind-preset.cjs"
+  },
+  "dependencies": {
+    "@oxygenxml/webhelp-lite-core": "0.1.1"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}

@@ -1,0 +1,189 @@
+/*
+ * Related links.
+ *
+ * Every rule is scoped to `.wh-topic`. The import order in
+ * `content-bundle.css` is cascade order, so keep this sheet in its place there.
+ */
+
+/* ---------- Related links ---------- */
+
+/*
+ * Related links are the primary onward navigation of a topic, so each group is
+ * a card with real weight instead of a run of bare anchors under a hairline.
+ */
+.wh-topic .related-links {
+  /* 32px on top of the preceding block's own 24px bottom margin = the 56px
+     section gap; a full 56px here would double up to 80px. */
+  margin-top: 2rem;
+  /* 3.5rem matches the h2 section gap. Nested full-page titles have no top margin. */
+  margin-bottom: 3.5rem;
+  padding-top: 0;
+  border: 0;
+}
+
+/*
+ * The area heading is a section title (`h2.sectiontitle`), so it takes the size
+ * of a section heading from the heading rules. Only the space changes here.
+ * Under it, each group has a small label (`wh-eyebrow`).
+ */
+.wh-topic .related-links .related-links__title {
+  margin: 0 0 var(--wh-heading-gap);
+}
+
+.wh-topic .related-links__group + .related-links__group {
+  margin-top: 1.5rem;
+}
+
+/* A link renders nothing when it joins topics of this page (`RLink`), so its group can be empty. */
+.wh-topic .related-links__group:has(> ul:empty),
+.wh-topic .related-links:not(:has(li)) {
+  display: none;
+}
+
+.wh-topic .related-links__group > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--wh-border-subtle);
+  border-radius: var(--wh-radius-md);
+  overflow: hidden;
+  background: var(--wh-surface-raised);
+}
+
+.wh-topic .related-links .linklist__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wh-topic .related-links__group > ul > li,
+.wh-topic .related-links .linklist__links > li {
+  margin: 0;
+}
+
+/* A rule between rows, not around them, so nested groups keep one grid. */
+.wh-topic .related-links__group > ul > li + li,
+.wh-topic .related-links .linklist__links > li + li {
+  border-top: 1px solid var(--wh-border-subtle);
+}
+
+/*
+ * One row: the link, or the text of a link with no target, and the description
+ * under it. Both kinds of row have the same size and space.
+ */
+.wh-topic .related-links__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  /* The 1px is the border of the list of rows. */
+  padding: 0.5rem calc(var(--wh-box-inset) - 1px);
+  line-height: var(--wh-leading-snug);
+  transition: background-color 120ms ease-out;
+}
+
+.wh-topic .related-links__row > :is(a, .related-links__text) {
+  font-weight: var(--wh-weight-strong);
+  text-decoration: none;
+}
+
+.wh-topic .related-links__row > .related-links__text {
+  color: var(--wh-text-primary);
+}
+
+/*
+ * No trailing chevron here. The same glyph already means "expand" in the side TOC
+ * and "next topic" in the pager; a third meaning on a plain internal link removes
+ * the signal from all three. Link colour is the affordance.
+ */
+.wh-topic .related-links__row:has(> a:hover) {
+  background: var(--wh-brand-50);
+}
+
+.wh-topic .related-links__row > a:hover {
+  color: var(--wh-link-hover);
+}
+
+.wh-topic .related-links__desc {
+  color: var(--wh-text-secondary);
+  font-size: 0.9375em;
+}
+
+/*
+ * A link whose target does not exist, in a sentence or in a related-links row.
+ * It has the colour of the text around it, so it does not look like a link; the
+ * dashed rule and the mark tell it from text. A link with no target, such as a
+ * key with link text and no resource, is plain text (`RXref`, `RLink`).
+ */
+.wh-topic :is(a, span).dita-xref--broken,
+.wh-topic .related-links__row > .dita-xref--broken {
+  color: var(--wh-text-primary);
+  text-decoration: underline dashed var(--wh-danger-border);
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
+.wh-topic :is(a, span).dita-xref--broken::after {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-inline-start: 0.35em;
+  border-radius: 50%;
+  background: var(--wh-danger-accent);
+  vertical-align: middle;
+}
+
+/*
+ * A linklist is a titled group of rows inside the card. It is one <li> of the
+ * outer list, so its own label, description, and linkinfo prose sit beside the
+ * inner <ul> rather than inside it.
+ */
+/* The title of a nested group is a label (`wh-eyebrow`), as the label of a group under the area title. */
+.wh-topic .related-links .linklist__title {
+  margin: 0;
+  /* The inline padding of a row (`.related-links__row`), so a label starts at its links. */
+  padding: 0.75rem calc(var(--wh-box-inset) - 1px) 0.25rem;
+}
+
+/* The eyebrow size of the chrome is too small for a label of the reading column. */
+.wh-topic .related-links :is(.related-links__group-label, .linklist__title) {
+  font-size: 0.8125rem;
+}
+
+/*
+ * The description of a group is its header and the linkinfo its footer: muted
+ * bands with the padding of a row, and a rule to the rows, so neither reads as
+ * the description of a link.
+ */
+.wh-topic .related-links .linklist__desc,
+.wh-topic .related-links .linklist__info {
+  margin: 0;
+  padding: 0.5rem calc(var(--wh-box-inset) - 1px);
+  font-size: 0.9375em;
+  line-height: var(--wh-leading-snug);
+  color: var(--wh-text-secondary);
+  background: var(--wh-surface-1);
+}
+
+.wh-topic .related-links .linklist__desc:not(:last-child) {
+  border-bottom: 1px solid var(--wh-border-subtle);
+}
+
+.wh-topic .related-links .linklist__info:not(:first-child) {
+  border-top: 1px solid var(--wh-border-subtle);
+}
+
+/* Under a group title the header band starts below the title. */
+.wh-topic .related-links .linklist__title + .linklist__desc {
+  margin-top: 0.25rem;
+}
+
+.wh-topic .related-links .linklist__desc > *,
+.wh-topic .related-links .linklist__info > * {
+  margin: 0;
+}
+
+/* A nested group indents so its rows read as part of the group above them. */
+.wh-topic .related-links .linklist .linklist {
+  padding-inline-start: 0.75rem;
+}

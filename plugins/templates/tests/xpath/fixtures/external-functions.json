@@ -1,0 +1,6 @@
+[
+  {"name":"QT3 substring rounding","source":"W3C QT3 fn-substring-3","xml":"<root/>","xpath":"substring('12345', 1.5, 2.6)","type":"string","result":"234"},
+  {"name":"QT3 substring zero start","source":"W3C QT3 fn-substring-4","xml":"<root/>","xpath":"substring('12345', 0, 3)","type":"string","result":"12"},
+  {"name":"libxml2 XPath strings line 16","source":"libxml2 test/XPath/expr/strings, MIT license","xml":"<root/>","xpath":"substring('12345', 2, 3)","type":"string","result":"234"},
+  {"name":"libxml2 XPath strings normalize space case","source":"libxml2 test/XPath/expr/strings, MIT license","xml":"<root/>","xpath":"normalize-space('  abc  def  ')","type":"string","result":"abc def"}
+]

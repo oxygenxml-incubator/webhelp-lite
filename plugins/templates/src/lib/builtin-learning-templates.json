@@ -1,0 +1,1096 @@
+{
+  "templates": [
+    {
+      "match": "class('learningAssessment/learningAssessment')",
+      "template": {
+        "component": "Article",
+        "attrs": {
+          "id": "@id",
+          "kind": {
+            "literal": "learning-assessment"
+          },
+          "class": {
+            "literal": "space-y-2"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learningAssessment/learningAssessmentbody')",
+      "template": {
+        "component": "Block",
+        "attrs": {
+          "kind": {
+            "literal": "assessment-body"
+          },
+          "class": {
+            "literal": "space-y-4"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learningBase/lcIntro')",
+      "template": {
+        "component": "Section",
+        "attrs": {
+          "id": "@id",
+          "kind": {
+            "literal": "intro"
+          },
+          "class": {
+            "literal": "rounded-lg border border-line-subtle bg-surface-1 p-4 text-fg"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learningBase/lcObjectives')",
+      "template": {
+        "component": "Section",
+        "attrs": {
+          "id": "@id",
+          "kind": {
+            "literal": "objectives"
+          },
+          "class": {
+            "literal": "rounded-lg border border-line-subtle bg-surface-0 p-4"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learningBase/lcObjectivesStem')",
+      "template": {
+        "component": "Paragraph",
+        "attrs": {
+          "role": {
+            "literal": "objectives-stem"
+          },
+          "class": {
+            "literal": "mb-2 font-semibold text-fg"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learningBase/lcObjectivesGroup')",
+      "template": {
+        "component": "List",
+        "attrs": {
+          "role": {
+            "literal": "objectives"
+          },
+          "class": {
+            "literal": "my-0 list-disc pl-6 text-fg"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learningBase/lcObjective')",
+      "template": {
+        "component": "ListItem",
+        "attrs": {
+          "class": {
+            "literal": "mb-1"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learningBase/lcDuration')",
+      "template": {
+        "component": "Section",
+        "attrs": {
+          "kind": {
+            "literal": "duration"
+          },
+          "class": {
+            "literal": "text-sm text-fg-muted"
+          }
+        },
+        "children": [
+          {
+            "component": "Paragraph",
+            "attrs": {
+              "role": {
+                "literal": "duration"
+              },
+              "class": {
+                "literal": "my-0 font-medium"
+              }
+            },
+            "children": [
+              {
+                "component": "ValueOf",
+                "attrs": {
+                  "select": "Time needed: "
+                }
+              },
+              {
+                "component": "ValueOf",
+                "attrs": {
+                  "select": {
+                    "xpath": "normalize-space(descendant::*[contains(@class,' learningBase/lcTime ')]/@value)"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learningBase/lcInteraction')",
+      "template": {
+        "component": "Section",
+        "attrs": {
+          "id": "@id",
+          "kind": {
+            "literal": "questions"
+          },
+          "class": {
+            "literal": "space-y-2"
+          }
+        },
+        "children": [
+          {
+            "component": "If",
+            "attrs": {
+              "test": {
+                "xpath": "normalize-space(@spectitle) != ''"
+              }
+            },
+            "children": [
+              {
+                "component": "Heading",
+                "attrs": {
+                  "level": 2,
+                  "class": {
+                    "literal": "mb-4 mt-2 text-xl font-bold tracking-tight text-fg"
+                  }
+                },
+                "children": [
+                  {
+                    "component": "ValueOf",
+                    "attrs": {
+                      "select": "@spectitle"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learningBase/lcSummary')",
+      "template": {
+        "component": "Section",
+        "attrs": {
+          "kind": {
+            "literal": "summary"
+          },
+          "class": {
+            "literal": "mt-6 rounded-lg border border-dashed border-line bg-surface-1 p-4 text-fg-secondary"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learningInteractionBase-d/lcInteractionBase')",
+      "template": {
+        "component": "Section",
+        "attrs": {
+          "id": "@id",
+          "kind": {
+            "literal": "question"
+          },
+          "role": {
+            "literal": "unknown-interaction"
+          },
+          "class": {
+            "literal": "my-6 rounded-lg border border-line-subtle bg-surface-0 p-4 shadow-sm"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcSingleSelect')",
+      "priority": 1,
+      "template": {
+        "component": "Section",
+        "attrs": {
+          "id": "@id",
+          "kind": {
+            "literal": "question"
+          },
+          "role": {
+            "literal": "single-select"
+          },
+          "class": {
+            "literal": "my-6 rounded-lg border border-line-subtle bg-surface-0 p-4 shadow-sm"
+          }
+        },
+        "children": [
+          {
+            "component": "Block",
+            "attrs": {
+              "kind": {
+                "literal": "question-type"
+              },
+              "class": {
+                "literal": "mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-fg-muted"
+              }
+            },
+            "children": [
+              {
+                "component": "Phrase",
+                "attrs": {
+                  "kind": {
+                    "literal": "question-type"
+                  }
+                },
+                "children": [
+                  {
+                    "component": "ValueOf",
+                    "attrs": {
+                      "select": "Single select"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcMultipleSelect')",
+      "priority": 1,
+      "template": {
+        "component": "Section",
+        "attrs": {
+          "id": "@id",
+          "kind": {
+            "literal": "question"
+          },
+          "role": {
+            "literal": "multiple-select"
+          },
+          "class": {
+            "literal": "my-6 rounded-lg border border-line-subtle bg-surface-0 p-4 shadow-sm"
+          }
+        },
+        "children": [
+          {
+            "component": "Block",
+            "attrs": {
+              "kind": {
+                "literal": "question-type"
+              },
+              "class": {
+                "literal": "mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-fg-muted"
+              }
+            },
+            "children": [
+              {
+                "component": "Phrase",
+                "attrs": {
+                  "kind": {
+                    "literal": "question-type"
+                  }
+                },
+                "children": [
+                  {
+                    "component": "ValueOf",
+                    "attrs": {
+                      "select": "Multiple select"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcTrueFalse')",
+      "priority": 1,
+      "template": {
+        "component": "Section",
+        "attrs": {
+          "id": "@id",
+          "kind": {
+            "literal": "question"
+          },
+          "role": {
+            "literal": "true-false"
+          },
+          "class": {
+            "literal": "my-6 rounded-lg border border-line-subtle bg-surface-0 p-4 shadow-sm"
+          }
+        },
+        "children": [
+          {
+            "component": "Block",
+            "attrs": {
+              "kind": {
+                "literal": "question-type"
+              },
+              "class": {
+                "literal": "mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-fg-muted"
+              }
+            },
+            "children": [
+              {
+                "component": "Phrase",
+                "attrs": {
+                  "kind": {
+                    "literal": "question-type"
+                  }
+                },
+                "children": [
+                  {
+                    "component": "ValueOf",
+                    "attrs": {
+                      "select": "True or false"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcSequencing')",
+      "priority": 1,
+      "template": {
+        "component": "Section",
+        "attrs": {
+          "id": "@id",
+          "kind": {
+            "literal": "question"
+          },
+          "role": {
+            "literal": "sequencing"
+          },
+          "class": {
+            "literal": "my-6 rounded-lg border border-line-subtle bg-surface-0 p-4 shadow-sm"
+          }
+        },
+        "children": [
+          {
+            "component": "Block",
+            "attrs": {
+              "kind": {
+                "literal": "question-type"
+              },
+              "class": {
+                "literal": "mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-fg-muted"
+              }
+            },
+            "children": [
+              {
+                "component": "Phrase",
+                "attrs": {
+                  "kind": {
+                    "literal": "question-type"
+                  }
+                },
+                "children": [
+                  {
+                    "component": "ValueOf",
+                    "attrs": {
+                      "select": "Sequencing"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcMatching')",
+      "priority": 1,
+      "template": {
+        "component": "Section",
+        "attrs": {
+          "id": "@id",
+          "kind": {
+            "literal": "question"
+          },
+          "role": {
+            "literal": "matching"
+          },
+          "class": {
+            "literal": "my-6 rounded-lg border border-line-subtle bg-surface-0 p-4 shadow-sm"
+          }
+        },
+        "children": [
+          {
+            "component": "Block",
+            "attrs": {
+              "kind": {
+                "literal": "question-type"
+              },
+              "class": {
+                "literal": "mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-fg-muted"
+              }
+            },
+            "children": [
+              {
+                "component": "Phrase",
+                "attrs": {
+                  "kind": {
+                    "literal": "question-type"
+                  }
+                },
+                "children": [
+                  {
+                    "component": "ValueOf",
+                    "attrs": {
+                      "select": "Matching"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcHotspot')",
+      "priority": 1,
+      "template": {
+        "component": "Section",
+        "attrs": {
+          "id": "@id",
+          "kind": {
+            "literal": "question"
+          },
+          "role": {
+            "literal": "hotspot"
+          },
+          "class": {
+            "literal": "my-6 rounded-lg border border-line-subtle bg-surface-0 p-4 shadow-sm"
+          }
+        },
+        "children": [
+          {
+            "component": "Block",
+            "attrs": {
+              "kind": {
+                "literal": "question-type"
+              },
+              "class": {
+                "literal": "mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-fg-muted"
+              }
+            },
+            "children": [
+              {
+                "component": "Phrase",
+                "attrs": {
+                  "kind": {
+                    "literal": "question-type"
+                  }
+                },
+                "children": [
+                  {
+                    "component": "ValueOf",
+                    "attrs": {
+                      "select": "Hotspot"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcOpenQuestion')",
+      "priority": 1,
+      "template": {
+        "component": "Section",
+        "attrs": {
+          "id": "@id",
+          "kind": {
+            "literal": "question"
+          },
+          "role": {
+            "literal": "open-question"
+          },
+          "class": {
+            "literal": "my-6 rounded-lg border border-line-subtle bg-surface-0 p-4 shadow-sm"
+          }
+        },
+        "children": [
+          {
+            "component": "Block",
+            "attrs": {
+              "kind": {
+                "literal": "question-type"
+              },
+              "class": {
+                "literal": "mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-fg-muted"
+              }
+            },
+            "children": [
+              {
+                "component": "Phrase",
+                "attrs": {
+                  "kind": {
+                    "literal": "question-type"
+                  }
+                },
+                "children": [
+                  {
+                    "component": "ValueOf",
+                    "attrs": {
+                      "select": "Open question"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('topic/title')[parent::*[contains(@class,' learningInteractionBase-d/lcInteractionBase ')]]",
+      "template": {
+        "component": "Heading",
+        "attrs": {
+          "level": 3,
+          "class": {
+            "literal": "mb-2 mt-1 text-lg font-semibold text-fg"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learningInteractionBase-d/lcQuestionBase')",
+      "template": {
+        "component": "Paragraph",
+        "attrs": {
+          "id": "@id",
+          "role": {
+            "literal": "question-prompt"
+          },
+          "class": {
+            "literal": "mb-3 text-base text-fg"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcAnswerOptionGroup')",
+      "template": {
+        "component": "List",
+        "attrs": {
+          "id": "@id",
+          "role": {
+            "literal": "answer-options"
+          },
+          "class": {
+            "literal": "my-2 list-disc space-y-1 pl-6 text-fg"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcAnswerOption')",
+      "template": {
+        "component": "ListItem",
+        "attrs": {
+          "id": "@id",
+          "role": {
+            "literal": "answer-option"
+          },
+          "class": {
+            "literal": "leading-relaxed"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcAnswerOption')[child::*[contains(@class,' learning-d/lcCorrectResponse ')]/@value = 'true']",
+      "priority": 1,
+      "template": {
+        "component": "ListItem",
+        "attrs": {
+          "id": "@id",
+          "role": {
+            "literal": "answer-option correct"
+          },
+          "class": {
+            "literal": "font-semibold text-[var(--wh-tip-accent)]"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcAnswerContent')",
+      "template": {
+        "component": "Inline",
+        "attrs": {
+          "kind": {
+            "literal": "answer"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcCorrectResponse')",
+      "template": {
+        "component": "Fragment"
+      }
+    },
+    {
+      "match": "class('learning-d/lcSequenceOptionGroup')",
+      "template": {
+        "component": "List",
+        "attrs": {
+          "id": "@id",
+          "ordered": true,
+          "role": {
+            "literal": "sequence-options"
+          },
+          "class": {
+            "literal": "my-2 list-decimal space-y-1 pl-6 text-fg"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcSequenceOption')",
+      "template": {
+        "component": "ListItem",
+        "attrs": {
+          "id": "@id",
+          "role": {
+            "literal": "sequence-option"
+          },
+          "title": {
+            "xpath": "normalize-space(child::*[contains(@class,' learning-d/lcSequence ')]/@value)"
+          },
+          "class": {
+            "literal": "leading-relaxed"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcSequence')",
+      "template": {
+        "component": "Fragment"
+      }
+    },
+    {
+      "match": "class('learning-d/lcOpenAnswer')",
+      "template": {
+        "component": "Foldable",
+        "attrs": {
+          "summary": {
+            "literal": "Sample answer"
+          },
+          "class": {
+            "literal": "mt-3 rounded-md border border-line-subtle bg-surface-1 px-3 py-2"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcMatchTable')",
+      "template": {
+        "component": "Table",
+        "attrs": {
+          "id": "@id",
+          "role": {
+            "literal": "matching"
+          },
+          "class": {
+            "literal": "my-3 w-full border-collapse text-sm"
+          }
+        },
+        "children": [
+          {
+            "component": "TableHead",
+            "children": [
+              {
+                "component": "ForEach",
+                "attrs": {
+                  "select": {
+                    "xpath": "child::*[contains(@class,' learning-d/lcMatchingHeader ')]"
+                  }
+                },
+                "children": [
+                  {
+                    "component": "TableRow",
+                    "children": [
+                      {
+                        "component": "ForEach",
+                        "attrs": {
+                          "select": {
+                            "xpath": "child::*"
+                          }
+                        },
+                        "children": [
+                          {
+                            "component": "TableCell",
+                            "attrs": {
+                              "header": true,
+                              "scope": {
+                                "literal": "col"
+                              },
+                              "class": {
+                                "literal": "border border-line bg-surface-2 px-3 py-2 text-left font-semibold"
+                              }
+                            },
+                            "children": [
+                              {
+                                "component": "Children"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "component": "TableBody",
+            "children": [
+              {
+                "component": "ForEach",
+                "attrs": {
+                  "select": {
+                    "xpath": "child::*[contains(@class,' learning-d/lcMatchingPair ')]"
+                  }
+                },
+                "children": [
+                  {
+                    "component": "TableRow",
+                    "attrs": {
+                      "id": "@id"
+                    },
+                    "children": [
+                      {
+                        "component": "Children"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learningInteractionBase-d/stentry')",
+      "template": {
+        "component": "TableCell",
+        "attrs": {
+          "id": "@id",
+          "class": {
+            "literal": "border border-line px-3 py-2"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcHotspotMap')",
+      "template": {
+        "component": "Fragment",
+        "children": [
+          {
+            "component": "Image",
+            "attrs": {
+              "src": {
+                "xpath": "normalize-space(child::*[contains(@class,' topic/image ')]/@href)"
+              },
+              "alt": {
+                "literal": "Hotspot image"
+              },
+              "placement": {
+                "literal": "break"
+              },
+              "width": {
+                "literal": "480"
+              },
+              "height": {
+                "literal": "220"
+              },
+              "usemap": {
+                "xpath": "concat('#map-', @id)"
+              },
+              "class": {
+                "literal": "mt-3 rounded-md border border-line-subtle"
+              }
+            }
+          },
+          {
+            "component": "ImageMap",
+            "attrs": {
+              "name": {
+                "xpath": "concat('map-', @id)"
+              }
+            },
+            "children": [
+              {
+                "component": "ForEach",
+                "attrs": {
+                  "select": {
+                    "xpath": "child::*[contains(@class,' learning-d/lcArea ')]"
+                  }
+                },
+                "children": [
+                  {
+                    "component": "Area",
+                    "attrs": {
+                      "shape": {
+                        "xpath": "normalize-space(child::*[contains(@class,' learning-d/lcAreaShape ')])"
+                      },
+                      "coords": {
+                        "xpath": "normalize-space(child::*[contains(@class,' learning-d/lcAreaCoords ')])"
+                      },
+                      "alt": {
+                        "xpath": "normalize-space(child::*[contains(@class,' learning-d/lcFeedback ')])"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcFeedbackCorrect')",
+      "template": {
+        "component": "Foldable",
+        "attrs": {
+          "summary": {
+            "literal": "Correct feedback"
+          },
+          "class": {
+            "literal": "mt-3 rounded-md border border-[var(--wh-tip-border)] bg-[var(--wh-tip-bg)] px-3 py-2"
+          }
+        },
+        "children": [
+          {
+            "component": "Callout",
+            "attrs": {
+              "type": {
+                "literal": "tip"
+              },
+              "label": {
+                "literal": "Correct"
+              },
+              "class": {
+                "literal": "mt-2"
+              }
+            },
+            "children": [
+              {
+                "component": "Children"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcFeedbackIncorrect')",
+      "template": {
+        "component": "Foldable",
+        "attrs": {
+          "summary": {
+            "literal": "Incorrect feedback"
+          },
+          "class": {
+            "literal": "mt-3 rounded-md border border-[var(--wh-caution-border)] bg-[var(--wh-caution-bg)] px-3 py-2"
+          }
+        },
+        "children": [
+          {
+            "component": "Callout",
+            "attrs": {
+              "type": {
+                "literal": "attention"
+              },
+              "label": {
+                "literal": "Incorrect"
+              },
+              "class": {
+                "literal": "mt-2"
+              }
+            },
+            "children": [
+              {
+                "component": "Children"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "match": "class('learning-d/lcFeedback')",
+      "template": {
+        "component": "Callout",
+        "attrs": {
+          "type": {
+            "literal": "note"
+          },
+          "label": {
+            "literal": "Feedback"
+          },
+          "class": {
+            "literal": "mt-2"
+          }
+        },
+        "children": [
+          {
+            "component": "Children"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+/*
+ * Shell rules of the static site: the resets, the focus treatment, the skip
+ * link, and the frosted bar the skin draws around the reading column.
+ *
+ * These rules address the document (`html`, `body`, `::selection`) or a chrome
+ * class, never a DITA element, so they belong to the chrome bundle and not to
+ * the content bundle of `@oxygenxml/webhelp-lite-elements`. A host that embeds only the
+ * topic content must not get them: the host page has its own reset and its own
+ * typography.
+ *
+ * The static site has no search and no dialog, so the rules of the search
+ * marks and of the native dialog of the web application are not here.
+ *
+ * The `@layer` blocks resolve through the Tailwind layers that
+ * `chrome-bundle.css` declares, which is the only file that loads this one.
+ */
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    /* The off-canvas TOC panel uses a translate-x transform. Clip stray
+       horizontal scroll without hiding intentional in-column scrollers. */
+    overflow-x: clip;
+    /* Anchor jumps and mini-TOC scroll-spy must clear the sticky header + toolbar. */
+    scroll-padding-top: calc(var(--wh-sticky-offset) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply m-0 bg-surface-0 text-base text-fg;
+    font-family: var(--wh-font-sans);
+    line-height: var(--wh-leading-normal);
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--wh-selection-bg);
+    color: var(--wh-selection-text);
+  }
+
+  /* One focus treatment for the whole app: a visible two-tone ring that reads on
+     every surface, shown only for keyboard focus. */
+  :focus-visible {
+    outline: 2px solid var(--wh-focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--wh-radius-xs);
+  }
+
+  /* Scrollbars inside chrome panels should not draw attention. */
+  .wh-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--wh-border-strong) transparent;
+  }
+  .wh-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+  .wh-scroll::-webkit-scrollbar-thumb {
+    background-clip: content-box;
+    border: 3px solid transparent;
+    border-radius: var(--wh-radius-pill);
+    background-color: var(--wh-border-strong);
+  }
+  .wh-scroll::-webkit-scrollbar-track { background: transparent; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @media print {
+    .wh-print-hidden { display: none !important; }
+  }
+}
+
+@layer components {
+  /*
+   * Sticky chrome that must stay opaque on every theme. Tailwind alpha on a
+   * semantic token (`bg-surface-1/95`) compiles to nothing, so the bar would
+   * be transparent. `color-mix` keeps the frost without pinning a palette.
+   */
+  .wh-frosted-bar {
+    background-color: var(--wh-surface-1);
+    background-color: color-mix(in srgb, var(--wh-surface-1) 92%, transparent);
+  }
+
+  /* Skip link: visually hidden until focused. */
+  .wh-skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: var(--wh-z-dialog);
+    transform: translateY(-200%);
+    transition: transform 120ms ease-out;
+    background: var(--wh-surface-overlay);
+    color: var(--wh-text-primary);
+    border: 1px solid var(--wh-border-default);
+    border-radius: var(--wh-radius-md);
+    box-shadow: var(--wh-shadow-2);
+    padding: 0.5rem 0.875rem;
+    font-size: var(--wh-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .wh-skip-link:focus {
+    transform: translateY(0);
+  }
+
+  /*
+   * The reading area: the reading column and the free space beside it. A wide
+   * table or a figure with `@expanse="page"` grows into that space
+   * (`dita-tables.css` of `@oxygenxml/webhelp-lite-elements`). The area is an
+   * inline-size container, and `--wh-column-start` is the distance from its
+   * left edge to the column. The column keeps the reading measure: each child
+   * of the area has the measure as its maximum width.
+   */
+  .wh-reading-area {
+    container-type: inline-size;
+    --wh-column-start: 0px;
+  }
+  .wh-reading-area.wh-topic {
+    max-width: none;
+  }
+  .wh-reading-area > * {
+    max-width: var(--wh-measure);
+  }
+  /*
+   * From `xl` up, the column is in the middle of the area. The selector has two
+   * classes, so it outranks the `margin` of the reading stack rules on an
+   * element, such as `.wh-topic ul`, which come later. A list that a template
+   * puts in `beforeTopic` then stays in the middle too.
+   *
+   * The margin is the computed gap, not `auto`: in a flex column, such as the
+   * landing page, an `auto` margin would shrink the child to its content.
+   */
+  @media screen(xl) {
+    .wh-reading-area {
+      --wh-column-start: calc((100cqi - min(var(--wh-measure), 100cqi)) / 2);
+    }
+    .wh-reading-area.wh-topic > * {
+      margin-inline: var(--wh-column-start);
+    }
+  }
+
+  /*
+   * The landing cards are links, not a DITA list. The anatomy attributes
+   * outrank the list rules of the reading stack (`.wh-topic ul`, `.wh-topic
+   * li`), which come later and would add bullets, an indent, and item gaps.
+   */
+  .wh-topic [data-scope="publication"][data-part="cards"] {
+    margin-block: 0;
+    padding-inline-start: 0;
+    list-style: none;
+  }
+  .wh-topic [data-scope="publication"][data-part="cards"] > li {
+    margin: 0;
+  }
+}

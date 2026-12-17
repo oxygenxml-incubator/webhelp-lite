@@ -1,0 +1,181 @@
+/* All colours come from the design tokens of the site, so each theme, dark ones included, keeps its contrast. */
+
+.u8 { --u8-bit: 1.1rem; margin: 1.25rem 0; max-width: 100%; }
+/* Spans, not <code>: the inline code tint of the site has a higher specificity and would paint every bit. */
+.u8 .u8-mono { font-family: var(--wh-font-mono); }
+
+/* ---- Bits ---- */
+.u8 .u8-bit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--u8-bit);
+  height: 1.6rem;
+  font-size: 0.95rem;
+  border-radius: var(--wh-radius-xs);
+  font-family: var(--wh-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.u8 .u8-bit-prefix { background: var(--wh-surface-2); color: var(--wh-text-muted); }
+.u8 .u8-bit-payload {
+  background: var(--wh-brand-50);
+  color: var(--wh-brand-800);
+  font-weight: var(--wh-weight-strong);
+  text-decoration: underline 2px var(--wh-brand-500);
+  text-underline-offset: 0.2em;
+}
+
+/* ---- Table ---- */
+.u8-scroll { max-width: 100%; overflow-x: auto; border-radius: var(--wh-radius-md); }
+.u8-scroll:focus-visible { outline: 2px solid var(--wh-focus-ring); outline-offset: 2px; }
+.u8 .u8-table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 34rem; font-size: var(--wh-text-sm); }
+.u8 .u8-table caption { caption-side: top; text-align: start; font-weight: var(--wh-weight-strong); padding: 0 0 0.5rem; color: var(--wh-text-primary); }
+.u8 .u8-table th,
+.u8 .u8-table td {
+  border: 0;
+  border-bottom: 1px solid var(--wh-table-border);
+  padding: 0.55rem 0.75rem;
+  text-align: start;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.u8 .u8-table thead th { background: var(--wh-table-head-bg); color: var(--wh-table-head-text); font-weight: var(--wh-weight-strong); }
+.u8 .u8-table tbody tr:hover td { background: var(--wh-table-stripe); }
+.u8 .u8-table tbody tr.u8-active td { background: var(--wh-selection-bg); color: var(--wh-selection-text); }
+.u8 .u8-table tbody tr.u8-active td:first-child { box-shadow: inset 4px 0 0 var(--wh-accent-bar); }
+.u8 .u8-table td:first-child { font-family: var(--wh-font-mono); }
+.u8 .u8-pattern { letter-spacing: 0.08em; }
+.u8 .u8-fixed { color: var(--wh-text-primary); font-weight: var(--wh-weight-strong); }
+.u8 .u8-slots { color: var(--wh-brand-600); text-decoration: underline 1px dotted; text-underline-offset: 0.2em; }
+.u8 .u8-badge {
+  display: inline-block;
+  margin-inline-start: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: var(--wh-radius-pill);
+  background: var(--wh-control-solid-bg);
+  color: var(--wh-control-solid-text);
+  font-family: var(--wh-font-sans);
+  font-size: var(--wh-text-xs);
+  font-weight: var(--wh-weight-strong);
+}
+
+/* ---- Encoder ---- */
+.u8 .u8-encoder {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border: 1px solid var(--wh-border-default);
+  border-radius: var(--wh-radius-lg);
+  background: var(--wh-surface-raised);
+  box-shadow: var(--wh-shadow-1);
+  font-size: var(--wh-text-base);
+}
+.u8 .u8-encoder p { margin: 0; }
+.u8 .u8-heading { font-size: var(--wh-text-lg); font-weight: var(--wh-weight-strong); color: var(--wh-text-primary); }
+.u8 .u8-label,
+.u8 .u8-field label { display: block; font-size: var(--wh-text-sm); font-weight: var(--wh-weight-strong); color: var(--wh-text-secondary); margin-bottom: 0.35rem; }
+.u8 .u8-field { margin-top: 0.75rem; }
+.u8 .u8-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--wh-border-strong);
+  border-radius: var(--wh-radius-sm);
+  background: var(--wh-surface-0);
+  color: var(--wh-text-primary);
+  font: inherit;
+  font-size: var(--wh-text-lg);
+}
+.u8 .u8-field input:focus-visible { outline: 2px solid var(--wh-focus-ring); outline-offset: 1px; }
+
+.u8 .u8-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0.75rem 0 0; }
+.u8 .u8-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-surface-1);
+  border: 1px solid var(--wh-border-subtle);
+}
+.u8 .u8-stat dt { order: 2; margin: 0; font-size: var(--wh-text-xs); color: var(--wh-text-muted); font-weight: 400; }
+.u8 .u8-stat dd { order: 1; margin: 0; font-size: var(--wh-text-xl); font-weight: var(--wh-weight-strong); color: var(--wh-text-primary); font-variant-numeric: tabular-nums; line-height: var(--wh-leading-tight); }
+
+.u8 .u8-strip-wrap { margin-top: 1rem; }
+.u8 .u8-strip { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.u8 .u8-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3.75rem;
+  padding: 0.35rem 0.5rem 0.3rem;
+  border: 1px solid var(--wh-border-default);
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-surface-0);
+  color: var(--wh-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.u8 .u8-chip:hover { border-color: var(--wh-border-strong); background: var(--wh-surface-1); }
+.u8 .u8-chip:focus-visible { outline: 2px solid var(--wh-focus-ring); outline-offset: 2px; }
+.u8 .u8-chip[aria-checked='true'] {
+  border-color: var(--wh-accent-bar);
+  background: var(--wh-selection-bg);
+  color: var(--wh-selection-text);
+  box-shadow: inset 0 -3px 0 var(--wh-accent-bar);
+}
+.u8 .u8-chip-glyph { font-size: 1.5rem; line-height: 1.2; }
+.u8 .u8-chip-code { font-family: var(--wh-font-mono); font-size: var(--wh-text-xs); color: inherit; opacity: 0.85; }
+
+.u8 .u8-detail { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--wh-border-subtle); }
+.u8 .u8-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, max-content)); gap: 0.75rem 2.5rem; margin: 0 0 1rem; }
+.u8 .u8-facts dt { margin: 0; font-size: var(--wh-text-xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--wh-text-muted); font-weight: var(--wh-weight-strong); }
+.u8 .u8-facts dd { margin: 0.15rem 0 0; color: var(--wh-text-primary); }
+.u8 .u8-hex { font-weight: var(--wh-weight-strong); letter-spacing: 0.05em; }
+.u8 .u8-muted { color: var(--wh-text-muted); font-size: var(--wh-text-sm); }
+
+.u8 .u8-step { margin: 0.75rem 0 0.5rem; color: var(--wh-text-secondary); font-size: var(--wh-text-sm); }
+.u8 .u8-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: 0.4rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: var(--wh-radius-pill);
+  background: var(--wh-surface-2);
+  color: var(--wh-text-primary);
+  font-size: var(--wh-text-xs);
+  font-weight: var(--wh-weight-strong);
+}
+
+.u8 .u8-groups { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.u8 .u8-group { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+.u8 .u8-group-bits { display: inline-flex; gap: 1px; }
+.u8 .u8-group-label { font-size: var(--wh-text-xs); color: var(--wh-text-muted); }
+
+.u8 .u8-bytes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.u8 .u8-byte {
+  padding: 0.45rem;
+  border: 1px solid var(--wh-border-default);
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-surface-1);
+}
+.u8 .u8-byte-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.35rem; font-size: var(--wh-text-xs); font-weight: var(--wh-weight-strong); color: var(--wh-text-secondary); }
+.u8 .u8-byte-hex { font-size: var(--wh-text-lg); color: var(--wh-text-primary); }
+.u8 .u8-byte-bits { display: flex; gap: 1px; }
+.u8 .u8-byte-pattern { display: flex; gap: 1px; margin-top: 0.2rem; font-size: var(--wh-text-xs); color: var(--wh-text-muted); }
+.u8 .u8-byte-pattern span { width: var(--u8-bit); text-align: center; }
+
+.u8 .u8-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1rem 0 0; padding: 0; list-style: none; font-size: var(--wh-text-sm); color: var(--wh-text-secondary); }
+.u8 .u8-legend li { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+.u8 .u8-note, .u8 .u8-empty { margin-top: 0.75rem; font-size: var(--wh-text-sm); color: var(--wh-text-muted); }
+
+@media (max-width: 30rem) {
+  /* Two byte cards fit side by side on a 390 px screen. */
+  .u8 { --u8-bit: 1rem; }
+  .u8 .u8-bit { font-size: 0.85rem; }
+  .u8 .u8-encoder { padding: 0.85rem 0.85rem 1rem; }
+  .u8 .u8-stat dd { font-size: var(--wh-text-lg); }
+  .u8 .u8-facts { grid-template-columns: 1fr; gap: 0.5rem; }
+  .u8 .u8-facts > div { display: flex; align-items: baseline; gap: 0.75rem; }
+  .u8 .u8-facts dt { flex: none; width: 6.5rem; }
+}

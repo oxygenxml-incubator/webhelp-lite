@@ -1,0 +1,443 @@
+/*
+ * Tables (`table-frame.jsx`, `REntry` of `components/tables.jsx`).
+ *
+ * Every rule is scoped to `.wh-topic`. The import order in
+ * `content-bundle.css` is cascade order, so keep this sheet in its place there.
+ */
+
+/* ---------- Tables ---------- */
+
+/*
+ * The cell floors, in `em` of the table text. `TableFrame` reads the same
+ * properties (`cellFloors` in `table-frame.jsx`).
+ */
+.wh-topic {
+  /* The reading width of a column. */
+  --wh-cell-floor: 10;
+  /* The floor in a table whose floors do not fit. */
+  --wh-cell-narrow-floor: 7.5;
+  /* The floor of running text in a table that scrolls anyway. */
+  --wh-cell-scroll-floor: 20;
+}
+
+/*
+ * The frame holds the scroll container of one table. It carries the vertical
+ * space and the edge shadows, so the table itself has no margin.
+ */
+.wh-topic .dita-table-frame {
+  position: relative;
+  /* The top margin separates the caption from text before the table in the
+     same block, as in a `p`. After a block it collapses with that block's
+     bottom margin. */
+  margin: 1rem 0 1.5rem;
+}
+
+/* A box such as a cell or a note starts with the table. A `p` may hold text before it. */
+.wh-topic :not(.p, p) > .dita-table-frame:first-child:not(.dita-after-text) {
+  margin-top: 0;
+}
+
+.wh-topic .dita-table-frame > .dita-table-scroll {
+  overflow-x: auto;
+}
+
+/*
+ * The header rows of a table stay on screen while the reader scrolls its rows.
+ * A scroll box holds its sticky children, so a table that fits (`data-fits`)
+ * drops the scroll box and its header sticks to the top of the page. A table
+ * that scrolls sideways (`data-overflow`) scrolls in both directions inside
+ * its frame, at most 80% of the viewport high, and its header sticks to the top
+ * of the frame. The whole `thead` sticks as one box: with sticky cells, a
+ * header cell that spans two rows would stick at its full height beside the
+ * cells of one row, and the edge under the header would not be straight.
+ *
+ * A sticky `thead` stays on screen until the end of its `table`. A table in a
+ * cell would cover the header of the outer table, so its header does not stick.
+ * The `tgroup` elements of one table share one `table`, so the header of the
+ * first group would stay on screen over the rows of the next group. A table
+ * with several `thead` elements has no sticky header.
+ */
+.wh-topic .dita-table-frame[data-fits] > .dita-table-scroll {
+  overflow-x: visible;
+}
+
+.wh-topic .dita-table-frame[data-overflow] > .dita-table-scroll {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* A frame that hides rows below closes its bottom edge, so the cut row does not end the table in the open. */
+.wh-topic .dita-table-frame[data-overflow~="bottom"] > .dita-table-scroll {
+  border-bottom: 1px solid var(--wh-table-border);
+  border-radius: 0 0 var(--wh-radius-md) var(--wh-radius-md);
+  box-shadow: 0 0.5rem 0.75rem -0.75rem color-mix(in srgb, var(--wh-text-primary) 40%, transparent);
+}
+
+.wh-topic .dita-table-frame:is([data-fits], [data-overflow]):not(:is(td, th) *) > .dita-table-scroll > table:not(:has(> thead ~ thead)) > thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/*
+ * A shadow on the side that hides columns. `TableFrame` and `REquationBlock`
+ * set `data-overflow` from the scroll position; with no script the box still
+ * scrolls.
+ */
+.wh-topic :is(.dita-table-frame, .equation-block__frame)::before,
+.wh-topic :is(.dita-table-frame, .equation-block__frame)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.75rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+  z-index: 1;
+}
+
+.wh-topic :is(.dita-table-frame, .equation-block__frame)::before {
+  left: 0;
+  background: linear-gradient(to right, color-mix(in srgb, var(--wh-text-primary) 16%, transparent), transparent);
+}
+
+.wh-topic :is(.dita-table-frame, .equation-block__frame)::after {
+  right: 0;
+  background: linear-gradient(to left, color-mix(in srgb, var(--wh-text-primary) 16%, transparent), transparent);
+}
+
+.wh-topic :is(.dita-table-frame, .equation-block__frame)[data-overflow~="left"]::before,
+.wh-topic :is(.dita-table-frame, .equation-block__frame)[data-overflow~="right"]::after {
+  opacity: 1;
+}
+
+/* Inside a note or a list item the frame ends with its box. */
+.wh-topic .dita-table-frame:last-child {
+  margin-bottom: 0;
+}
+
+/* A paragraph or a `div` adds no space of its own, so text after it needs the gap of the table. */
+.wh-topic :is(p, div.p, div:not([class])):has(+ *) > .dita-table-frame:last-child {
+  margin-bottom: 1.5rem;
+}
+
+/*
+ * `TableFrame` sets `data-breakout` on a table that the width rule breaks out
+ * of the column, and `--wh-table-width` to its width. The table and its caption
+ * always start at the left edge of the column, as the text does, and grow to
+ * the right only, up to 1.5rem before the right edge of the reading area
+ * (`--wh-table-area`, which `TableFrame` also reads). A wider table scrolls.
+ *
+ * The host makes the reading area an inline-size container and sets
+ * `--wh-column-start` on it: the distance from its left edge to the left edge
+ * of the column. `100cqi - --wh-column-start` is then the space from the
+ * column edge to the right edge of the area. A host that sets no variable gets
+ * the column width, and the table scrolls inside the column.
+ *
+ * When the area ends less than 1.5rem past the column, the area is the column:
+ * a smaller step past the column looks like an error. The factor 1000 turns the
+ * excess over 1.5rem into a step from 0 to the full room.
+ */
+@container (min-width: 0px) {
+  .wh-topic :is(.dita-table-frame, figure[data-expanse="page"]) {
+    --wh-table-room: calc(100cqi - var(--wh-column-start, 100cqi) - 1.5rem - 100%);
+    --wh-table-area: calc(100% + min(max(var(--wh-table-room), 0px), max(0px, (var(--wh-table-room) - 1.5rem) * 1000)));
+  }
+
+  .wh-topic .dita-table-frame[data-breakout] {
+    width: min(var(--wh-table-width, 100%), var(--wh-table-area));
+  }
+
+  /* A figure with `@expanse="page"` takes the whole breakout width, whatever its
+     content needs. Inside a box it stays in the box. A `@pgwide` table follows
+     the width rule of `TableFrame`. */
+  .wh-topic figure[data-expanse="page"]:not(:is(li, td, th, dd, blockquote, aside, .note) *) {
+    width: var(--wh-table-area);
+  }
+}
+
+.wh-topic table {
+  width: 100%;
+  background: var(--wh-surface-raised);
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+  /* Table text has the body size of the prose around it. */
+  font-size: inherit;
+  border: 1px solid var(--wh-table-border);
+  border-radius: var(--wh-radius-md);
+  /* `clip` and not `hidden`: a hidden overflow is a scroll container and would
+     hold the sticky caption in place against the table. */
+  overflow: clip;
+}
+
+/* `TableFrame` sets the authored `@scale` of the table. */
+.wh-topic table > :is(thead, tbody) {
+  font-size: calc(var(--wh-table-scale, 1) * 1em);
+}
+
+/* `@frame` (commonAttributes.md lines 189-213) selects the sides of the border. */
+.wh-topic table.frame-topbot {
+  border-inline-width: 0;
+  border-radius: 0;
+}
+
+.wh-topic table.frame-top {
+  border-inline-width: 0;
+  border-bottom-width: 0;
+  border-radius: 0;
+}
+
+.wh-topic table.frame-bottom {
+  border-inline-width: 0;
+  border-top-width: 0;
+  border-radius: 0;
+}
+
+.wh-topic table.frame-sides {
+  border-block-width: 0;
+  border-radius: 0;
+}
+
+.wh-topic table.frame-none {
+  border-width: 0;
+  border-radius: 0;
+}
+
+/* The figure caption style (`figcaption` below): the title and its `Table N.` label strong and primary. */
+.wh-topic .dita-table-caption,
+.wh-topic table caption {
+  caption-side: top;
+  text-align: start;
+  font-size: var(--wh-read-caption);
+  font-weight: var(--wh-weight-strong);
+  line-height: var(--wh-leading-snug);
+  color: var(--wh-text-primary);
+  padding: 0 0 0.5rem;
+  margin: 0;
+}
+
+/* The caption text stays at the start edge while the table scrolls. */
+.wh-topic .dita-table-caption__text {
+  position: sticky;
+  left: 0;
+  right: 0;
+  display: inline-block;
+  max-width: min(var(--wh-measure), 100vw - 2rem);
+}
+
+.wh-topic .dita-table-desc {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 400;
+  color: var(--wh-text-secondary);
+}
+
+.wh-topic th,
+.wh-topic td {
+  /* Horizontal rules only: vertical rules turn a table into a spreadsheet grid. */
+  border: 0;
+  border-bottom: 1px solid var(--wh-border-subtle);
+  padding: 0.6rem 1rem;
+  text-align: start;
+  vertical-align: top;
+  /* The longest word is the narrowest a column gets. `anywhere` on the cell
+     would let a column shrink to one letter per line. */
+  overflow-wrap: break-word;
+}
+
+/* A table wider than its frame shrinks to the narrowest layout; without a
+   floor a cell there wraps after every word or hyphen. The floor includes
+   the padding. The width rule of `TableFrame` reads the floor, so only a table
+   in a frame gets it: the table of an element component that draws its own
+   `<table>` keeps the widths of the browser. `:where` keeps the specificity of
+   `.wh-topic td`, so the floor rules below still replace this one. */
+.wh-topic :where(.dita-table-frame) :is(th, td) {
+  min-width: calc(var(--wh-cell-floor) * 1em);
+}
+
+/* A long token, such as `${ask('OS', radio, ('win':'Windows'))}`, breaks inside
+   its cell. With `break-word` it would set the min-content width and push the
+   table out of a list item. */
+.wh-topic :is(th, td) :is(code, kbd, samp, var, em, i, a, .wh-code-inline) {
+  overflow-wrap: anywhere;
+}
+
+/* A code block in a cell scrolls in its own box: it adds nothing to the min-content
+   width of the column, so only `TableFrame` decides its width. */
+.wh-topic :is(td, th) pre {
+  width: 0;
+  min-width: 100%;
+}
+
+/* The width rule of `TableFrame`: a table with room for its need (`comfort`)
+   shows each code line in full and each shortcut on one line. The frame also
+   measures the table in these modes (`data-measure`). */
+.wh-topic :is(.dita-table-frame[data-fit="comfort"], table[data-measure~="code"]) :is(td, th) pre {
+  width: auto;
+  min-width: 0;
+}
+
+.wh-topic :is(.dita-table-frame[data-fit="comfort"], table[data-measure~="chord"]) :is(td, th) :is(.wh-kbd, .wh-kbd__key) {
+  white-space: nowrap;
+}
+
+.wh-topic table[data-measure~="name"] :is(td, th).dita-cell--name {
+  white-space: nowrap;
+}
+
+/* A `<wbr>` breaks a line also where `white-space` is `nowrap` (`table-cells.jsx`). */
+.wh-topic table[data-measure~="name"] :is(td, th).dita-cell--name wbr {
+  display: none;
+}
+
+/* A table whose floors do not fit gives each cell the narrow floor. */
+.wh-topic :is(.dita-table-frame[data-fit="tight"], table[data-measure~="tight"]) :is(td, th) {
+  min-width: calc(var(--wh-cell-narrow-floor) * 1em);
+}
+
+/* In a table that scrolls anyway, running text gets the scroll floor, so a long cell does not grow very tall. */
+.wh-topic .dita-table-frame[data-fit="scroll"] :is(td, th).dita-cell--prose {
+  min-width: calc(var(--wh-cell-scroll-floor) * 1em);
+}
+
+/* A cell with a few characters stays on one line, so a floor would only widen its column (`cellContentClasses`). */
+.wh-topic .dita-table-frame :is(td, th).dita-cell--short {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* A row of empty cells keeps the height of one line of text. */
+.wh-topic :is(td, th):empty::before {
+  content: "\00a0";
+}
+
+/* Authored `@colwidth` values decide the column widths, down to the longest word. */
+.wh-topic table:has(> colgroup) :is(th, td) {
+  min-width: 0;
+}
+
+/* `TableFrame` sets the floor of a column with an authored share, also in a table that scrolls. */
+.wh-topic .dita-table-frame table:has(> colgroup > col[data-share]) :is(th, td) {
+  min-width: 0;
+}
+
+/* The cell padding is the only space at the cell edges. A cell is a block
+   formatting context, so the margin of a block inside a paragraph, such as a
+   note, stays in the cell. */
+.wh-topic :is(th, td) > :first-child:not(.dita-after-text),
+.wh-topic :is(th, td) > :first-child > :first-child:not(.dita-after-text) {
+  margin-top: 0;
+}
+
+.wh-topic :is(th, td) > :last-child,
+.wh-topic :is(th, td) > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+
+/* A header cell has the size of a body cell; weight and the band mark it. */
+.wh-topic thead th,
+.wh-topic thead td,
+.wh-topic tr.sthead > td,
+.wh-topic th {
+  background: var(--wh-table-head-bg);
+  color: var(--wh-table-head-text);
+  font-weight: var(--wh-weight-strong);
+  font-size: inherit;
+  border-bottom: 1px solid var(--wh-table-border);
+}
+
+/* A row header labels its row: bold text on the row's own ground. */
+.wh-topic tbody th[scope="row"] {
+  background: transparent;
+  color: var(--wh-text-primary);
+  border-bottom-color: var(--wh-border-subtle);
+}
+
+/* A key column with running text, such as an authored `@keycol` on a description column, reads as text: a bold paragraph is hard to read. A table has one key column, so all its row headers take one weight. */
+.wh-topic table:has(> tbody > tr > th[scope="row"].dita-cell--prose) > tbody > tr > th[scope="row"] {
+  font-weight: 400;
+}
+
+/* A code phrase that wraps in a narrow column reads as one phrase: one tint across the lines, not a chip on each line. */
+.wh-topic :is(td, th) :not(pre) > :is(.wh-code-inline, code, samp, .codeph, .filepath, .userinput, .systemoutput, .varname, .parmname, .apiname, .cmdname, .msgph, .option) {
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+
+/* The table border draws the bottom edge. A row span that ends in the last row ends there too (`REntry`). */
+.wh-topic tbody tr:last-child > *,
+.wh-topic tbody :is(td, th).dita-cell--last-row {
+  border-bottom: 0;
+}
+
+/*
+ * A table with no header row has no aligned column labels to guide the eye, so
+ * it needs a column rule; a table with a header does not, and gets none. An
+ * authored `@colsep` decides for itself.
+ */
+.wh-topic table:not(:has(thead)):not(:has(.sthead)) :is(td, th):not(.colsep-0, .colsep-1) + :is(td, th) {
+  border-inline-start: 1px solid var(--wh-border-subtle);
+}
+
+.wh-topic tbody tr:hover {
+  background: var(--wh-table-stripe);
+}
+
+/* CALS cell attributes (`REntry`). */
+.wh-topic :is(td, th).align-left { text-align: left; }
+.wh-topic :is(td, th).align-right { text-align: right; }
+.wh-topic :is(td, th).align-center { text-align: center; }
+.wh-topic :is(td, th).align-justify { text-align: justify; }
+
+/*
+ * `REntry` splits a character-aligned entry at the character into two boxes
+ * sized in `ch`; with digits of equal width the characters stand in one line.
+ */
+.wh-topic :is(td, th).align-char {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wh-topic .char-align__before,
+.wh-topic .char-align__after {
+  display: inline-block;
+}
+
+.wh-topic .char-align__before {
+  text-align: end;
+}
+
+.wh-topic .char-align__after {
+  text-align: start;
+}
+
+.wh-topic :is(td, th).valign-top { vertical-align: top; }
+.wh-topic :is(td, th).valign-middle { vertical-align: middle; }
+.wh-topic :is(td, th).valign-bottom { vertical-align: bottom; }
+
+.wh-topic :is(td, th).colsep-1 {
+  border-inline-end: 1px solid var(--wh-border-default);
+}
+
+.wh-topic :is(td, th).rowsep-1 {
+  border-bottom: 1px solid var(--wh-border-default);
+}
+
+.wh-topic :is(td, th).rowsep-0 {
+  border-bottom: 0;
+}
+
+/* A narrower tgroup is padded to the table width; the pad has no rules. */
+.wh-topic .dita-cell-filler {
+  border-inline: 0;
+}
+
+/* CALS/simpletable frames that the transform emits as attributes. */
+.wh-topic .tablenoborder,
+.wh-topic .simpletable-container {
+  margin-bottom: 1.5rem;
+}

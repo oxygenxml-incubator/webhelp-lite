@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A WebHelp Lite customization: the pages of the Oxygen Content Fusion manual
+  look like a developer documentation site, in the colours of oxygenxml.com.
+-->
+<plugin id="com.oxygenxml.example.contentfusion.manual">
+  <require plugin="com.oxygenxml.webhelp.lite"/>
+  <feature extension="com.oxygenxml.webhelp.lite.contribution" file="webhelp-lite/contribution.xml"/>
+</plugin>

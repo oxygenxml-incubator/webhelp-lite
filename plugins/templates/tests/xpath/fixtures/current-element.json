@@ -1,0 +1,7 @@
+[
+  {"name":"fast attribute equality","xml":"<root role='admin'><child/></root>","xpath":"@role='admin'","type":"boolean","result":true,"fast":true},
+  {"name":"fast missing attribute inequality","xml":"<root/>","xpath":"@role!='admin'","type":"boolean","result":false,"fast":true},
+  {"name":"fast attribute Boolean","xml":"<root active='false'/>","xpath":"boolean(@active)","type":"boolean","result":true,"fast":true},
+  {"name":"fast attribute string","xml":"<root label='value'/>","xpath":"string(@label)","type":"string","result":"value","fast":true},
+  {"name":"context child expression","xml":"<root><child>A</child></root>","xpath":"child","type":"nodes","result":["A"]}
+]

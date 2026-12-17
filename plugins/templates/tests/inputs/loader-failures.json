@@ -1,0 +1,47 @@
+[
+  {
+    "name": "unknown attribute",
+    "descriptor": { "templates": [{ "match": "root", "template": { "component": "Article", "attrs": { "onClick": "x" } } }] },
+    "reason": "Unknown attribute onClick"
+  },
+  {
+    "name": "unknown component",
+    "descriptor": { "templates": [{ "match": "root", "template": { "component": "constructor" } }] },
+    "reason": "Unknown template component"
+  },
+  {
+    "name": "prototype attribute",
+    "descriptor": { "templates": [{ "match": "root", "template": { "component": "Article", "attrs": { "__proto__": "x" } } }] },
+    "reason": "Unknown attribute __proto__"
+  },
+  {
+    "name": "ancestor axis",
+    "descriptor": { "templates": [{ "match": "root", "template": { "component": "ForEach", "attrs": { "select": { "xpath": "ancestor::*", "as": "nodes" } } } }] },
+    "reason": "forbidden ancestor axis"
+  },
+  {
+    "name": "absolute path",
+    "descriptor": { "templates": [{ "match": "root", "template": { "component": "ForEach", "attrs": { "select": { "xpath": "//root", "as": "nodes" } } } }] },
+    "reason": "forbidden absolute path"
+  },
+  {
+    "name": "duplicate Children",
+    "descriptor": { "templates": [{ "match": "root", "template": { "component": "Block", "children": [{ "component": "Children" }, { "component": "Children" }] } }] },
+    "reason": "Children or Default at most once"
+  },
+  {
+    "name": "Children and Default",
+    "descriptor": { "templates": [{ "match": "root", "template": { "component": "Block", "children": [{ "component": "Default" }, { "component": "Children" }] } }] },
+    "reason": "Children or Default at most once"
+  },
+  {
+    "name": "missing template node",
+    "descriptor": { "templates": [{ "match": "root" }] },
+    "reason": "must contain a template node"
+  },
+  {
+    "name": "missing selection key",
+    "descriptor": { "templates": [{ "match": "*", "template": { "component": "Block" } }] },
+    "reason": "no selection key"
+  }
+]

@@ -1,0 +1,92 @@
+webhelp-lite
+Copyright 2026 Syncro Soft SRL
+
+This product is licensed under the Apache License, Version 2.0. See the LICENSE
+file.
+
+=========================================================================
+Third-party software in the DITA-OT plugin zip com.oxygenxml.webhelp.lite
+=========================================================================
+
+GraalJS polyglot jars of GraalVM 25.0.5 (org.graalvm.polyglot, org.graalvm.js,
+org.graalvm.truffle, org.graalvm.regex, org.graalvm.sdk, org.graalvm.shadowed)
+Site: https://www.graalvm.org/
+License: Universal Permissive License 1.0 (https://oss.oracle.com/licenses/upl/),
+all jars; MIT License, also for js-language; Unicode/ICU License
+(https://www.unicode.org/copyright.html), for the shadowed icu4j.
+Copyright (c) Oracle and/or its affiliates, and the authors of the shadowed
+libraries.
+
+The render bundle and the page script of the plugin hold these npm packages:
+
+React and react-dom 18.3.1
+Site: https://react.dev/
+License: MIT License
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+saxes 6.0.0
+Site: https://github.com/lddubeau/saxes
+License: ISC License
+
+xmlchars 2.2.0
+Site: https://github.com/lddubeau/xmlchars
+License: MIT License
+Copyright Louis-Dominique Dubeau and contributors to xmlchars
+
+sucrase 3.35.1
+Site: https://github.com/alangpierce/sucrase
+License: MIT License
+Copyright (c) 2012-2018 various contributors
+
+ts-interface-checker 0.1.13
+Site: https://github.com/gristlabs/ts-interface-checker
+License: Apache License 2.0
+Copyright Dmitry S, Grist Labs
+
+lines-and-columns 1.2.4
+Site: https://github.com/eventualbuddha/lines-and-columns
+License: MIT License
+Copyright (c) 2015 Brian Donovan
+
+@jridgewell/gen-mapping, @jridgewell/resolve-uri, @jridgewell/sourcemap-codec,
+@jridgewell/trace-mapping
+Site: https://github.com/jridgewell
+License: MIT License
+Copyright 2019-2024 Justin Ridgewell
+
+tailwind-merge 2.6.1
+Site: https://github.com/dcastillo/tailwind-merge
+License: MIT License
+Copyright (c) 2021 Dany Castillo
+
+whatwg-url 14.2.0 and tr46 5.1.1
+Site: https://github.com/jsdom/whatwg-url, https://github.com/jsdom/tr46
+License: MIT License
+Copyright (c) Sebastian Mayr
+
+webidl-conversions 7.0.0
+Site: https://github.com/jsdom/webidl-conversions
+License: BSD 2-Clause License
+Copyright (c) 2014, Domenic Denicola
+
+punycode 2.3.1
+Site: https://github.com/mathiasbynens/punycode.js
+License: MIT License
+Copyright Mathias Bynens
+
+=========================================================================
+Third-party content in the source repository
+=========================================================================
+
+The test publication plugins/webhelp/tests/inputs/flowers-webhelp-lite is the
+Oxygen XML "flowers" sample project. Most of its text comes from Wikipedia,
+as its topic topics/copyright.dita states.
+
+plugins/elements/tests/generated-text-dita-ot.json holds the generated text
+strings of DITA-OT 4.2.4 (https://www.dita-ot.org/), Apache License 2.0,
+Copyright (c) the DITA Open Toolkit project. The plugin does not hold a copy:
+it reads the strings from the DITA-OT installation at publish time.
+
+Code comments quote short passages of the OASIS DITA 2.0 specification
+(https://dita-lang.org/2.0/dita/resources/oasis-cover).
+Copyright (c) OASIS Open.

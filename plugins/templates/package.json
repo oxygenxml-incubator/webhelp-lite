@@ -1,0 +1,41 @@
+{
+  "name": "@oxygenxml/webhelp-lite-templates",
+  "version": "0.1.1",
+  "description": "Element rendering templates: JSON trees of rendering primitives that render a DITA element.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "dita",
+    "react",
+    "xpath",
+    "templates"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oxygenxml-incubator/webhelp-lite.git",
+    "directory": "plugins/templates"
+  },
+  "files": [
+    "src",
+    "styles",
+    "README.md",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.js",
+    "./styles/*": "./styles/*"
+  },
+  "dependencies": {
+    "@oxygenxml/webhelp-lite-core": "0.1.1"
+  },
+  "devDependencies": {
+    "@oxygenxml/webhelp-lite-elements": "0.1.1"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}

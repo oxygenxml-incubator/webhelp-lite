@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="enterprise-server">
+  <title>Administer a Content Fusion Enterprise server</title>
+  <shortdesc>Content Fusion Enterprise runs on a Linux server inside your network. An
+    administrator installs it, configures it, and keeps it up to date.</shortdesc>
+  <conbody>
+    <section id="platforms">
+      <title>Supported operating systems</title>
+      <p>The installation kit supports Ubuntu 22.04 and 24.04, Red Hat Enterprise Linux 9, and
+        CentOS 9.</p>
+    </section>
+    <section id="admin-page">
+      <title>The administration page</title>
+      <p>The <uicontrol>Content Fusion Enterprise Administration Page</uicontrol> holds the
+        options of the server. Only the administrator user can open it.</p>
+      <note type="important">Change the password of the administrator user right after the
+        installation. The server stores a hashed password, and it reads the new value after a
+        restart.</note>
+    </section>
+    <section id="tasks">
+      <title>Regular tasks</title>
+      <ul>
+        <li>Back up the data of the server before each upgrade.</li>
+        <li>Check the free disk space. Each review task and each publication uses space.</li>
+        <li>Open the firewall for the Git servers that your projects use. Configure a proxy when
+          the server cannot reach them directly.</li>
+        <li>Add the custom frameworks and plugins that your content needs.</li>
+      </ul>
+    </section>
+    <section id="sign-in">
+      <title>Sign-in options</title>
+      <p>Users can sign in with an account of the server, or with Google or GitHub
+        authentication. After too many failed sign-in attempts, the server locks the
+        account for a period of time.</p>
+    </section>
+  </conbody>
+</concept>

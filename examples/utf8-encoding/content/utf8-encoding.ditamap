@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map>
+  <title>UTF-8 explained</title>
+  <topicref href="topics/utf8-encoding.dita"/>
+</map>

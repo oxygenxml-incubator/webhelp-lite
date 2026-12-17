@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="overview">
+  <title>What is Oxygen Content Fusion</title>
+  <shortdesc>Oxygen Content Fusion is a web platform where a documentation team manages,
+    reviews, and publishes structured content such as DITA.</shortdesc>
+  <conbody>
+    <p>Technical writers keep their sources in a Git repository. Subject-matter experts, who
+      often do not use Git or an XML editor, must still read and correct that content. Content
+      Fusion connects these two groups. Writers share content in a browser, experts edit it with
+      tracked changes, and writers bring the accepted changes back to the repository.</p>
+    <section id="capabilities">
+      <title>Main capabilities</title>
+      <ul>
+        <li><b>Content management.</b> A <term>project</term> connects your work to a Git
+          repository. Authors edit files, manage branches, and commit changes.</li>
+        <li><b>Collaborative reviews.</b> A <term>review task</term> collects comments, suggested
+          changes, and discussions in one place, instead of in email threads.</li>
+        <li><b>Automated publishing.</b> A project defines <term>publications</term> that build
+          deliverables such as WebHelp Responsive and PDF output.</li>
+      </ul>
+    </section>
+    <section id="editions">
+      <title>Cloud and Enterprise editions</title>
+      <p>You can use the hosted cloud service, or install Content Fusion Enterprise on a server
+        that your company controls. Both editions use the same browser interface.</p>
+      <note type="tip">The cloud service has a free trial. Use it to try a review with your own
+        content before you plan a server installation.</note>
+    </section>
+    <section id="where-next">
+      <title>Where to go next</title>
+      <p>Read <xref href="quickstart.dita"/> to run your first review in a few minutes. Read
+          <xref href="review-workflow.dita"/> to learn the statuses of a review task.</p>
+    </section>
+  </conbody>
+</concept>

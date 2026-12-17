@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="integrate-changes">
+  <title>Merge changes back into the project</title>
+  <shortdesc>As a task owner, accept the good changes and bring them into the Git repository of
+    the project.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>You are an owner of the task, and you have the Maintainer or the Owner project
+        role.</p>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>In the task header, click <uicontrol>Close review</uicontrol>.</cmd>
+        <stepresult>
+          <p>The files become read-only for reviewers.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Click <uicontrol>Start integration</uicontrol>.</cmd>
+      </step>
+      <step>
+        <cmd>Go through each file. Accept or reject each tracked change, and resolve each
+          comment.</cmd>
+      </step>
+      <step>
+        <cmd>Integrate the result into the project, then click <uicontrol>Mark as
+            integrated</uicontrol>.</cmd>
+      </step>
+    </steps>
+    <result>
+      <p>The repository of the project has a new commit with the accepted changes. You can check
+        it from any clone:</p>
+      <codeblock outputclass="language-bash">git pull
+git log --oneline -3</codeblock>
+      <note type="tip">If a reviewer sends a late correction, click <uicontrol>Reopen
+          review</uicontrol> before you start the integration.</note>
+    </result>
+  </taskbody>
+</task>

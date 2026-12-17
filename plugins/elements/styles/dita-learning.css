@@ -1,0 +1,77 @@
+/*
+ * Learning interactions (`components/learning.jsx`).
+ *
+ * Each interaction is one framed block: its caption, the question, a lettered
+ * list of options, and the feedback set apart from the answers. The selectors
+ * read the `html5` classes: the type names of the `@class` tokens, for DITA 1.3
+ * and for the `learning2` domain. Every rule is scoped to `.wh-topic`.
+ */
+
+.wh-topic :is(.lcInteractionBase, .lcInteractionBase2) {
+  /* Options and feedback share one text indent. */
+  --wh-answer-indent: 1.5rem;
+  margin: 1.5rem 0;
+  /* The 1px is the border. */
+  padding: 1rem calc(var(--wh-box-inset) - 1px);
+  border: 1px solid var(--wh-border-subtle);
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-surface-raised);
+}
+
+.wh-topic :is(.lcQuestion, .lcQuestion2) {
+  margin: 0 0 0.5rem;
+  font-weight: var(--wh-weight-strong);
+}
+
+.wh-topic :is(.lcAnswerOptionGroup, .lcAnswerOptionGroup2, .lcSequenceOptionGroup, .lcSequenceOptionGroup2) {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: wh-answer;
+}
+
+.wh-topic :is(.lcAnswerOption, .lcAnswerOption2, .lcSequenceOption, .lcSequenceOption2) {
+  position: relative;
+  margin: 0 0 0.5rem;
+  padding-inline-start: var(--wh-answer-indent);
+  counter-increment: wh-answer;
+}
+
+/* A reader names an option by its letter. */
+.wh-topic :is(.lcAnswerOption, .lcAnswerOption2, .lcSequenceOption, .lcSequenceOption2)::before {
+  content: counter(wh-answer, upper-alpha) ".";
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--wh-text-muted);
+}
+
+.wh-topic :is(.lcAnswerContent, .lcAnswerContent2) {
+  margin: 0;
+}
+
+/* Feedback belongs to the option above it, so it sits under the option text. */
+.wh-topic :is(.lcFeedback, .lcFeedback2, .lcFeedbackCorrect, .lcFeedbackCorrect2,
+  .lcFeedbackIncorrect, .lcFeedbackIncorrect2, .lcOpenAnswer, .lcOpenAnswer2) {
+  margin: 0.25rem 0 0;
+  padding-inline-start: calc(var(--wh-box-inset) - 2px);
+  border-inline-start: 2px solid var(--wh-border-default);
+  color: var(--wh-text-secondary);
+}
+
+/* The feedback of the whole interaction starts at the indent of the options. */
+.wh-topic :is(.lcInteractionBase, .lcInteractionBase2) > :is(.lcFeedbackCorrect, .lcFeedbackCorrect2,
+  .lcFeedbackIncorrect, .lcFeedbackIncorrect2, .lcOpenAnswer, .lcOpenAnswer2) {
+  margin-top: 0.5rem;
+  margin-inline-start: var(--wh-answer-indent);
+}
+
+/* The lead-in of a list of objectives stands on its own line. */
+.wh-topic .lcObjectivesStem {
+  display: block;
+  margin: 0 0 0.5rem;
+}
+
+.wh-topic :is(.lcInteractionBase, .lcInteractionBase2) > :last-child,
+.wh-topic :is(.lcAnswerOptionGroup, .lcAnswerOptionGroup2, .lcSequenceOptionGroup, .lcSequenceOptionGroup2) > :last-child {
+  margin-bottom: 0;
+}

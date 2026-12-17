@@ -1,0 +1,23 @@
+/*
+ * The chrome of the static site, as one entry file.
+ *
+ * A WebHelp Lite page loads this bundle and `content-bundle.css` of
+ * `@oxygenxml/webhelp-lite-elements`. The bundle build compiles both into one style
+ * sheet (`scripts/build-bundles.mjs`).
+ *
+ * The bundle declares the Tailwind layers, because the chrome is where
+ * Preflight and the utility classes belong. `app-shell.css` writes into those
+ * layers through `@layer` and `@apply`, so a Tailwind pass with the content
+ * scan of the parts and the skin compiles this file.
+ *
+ * Order is cascade order. `design-tokens.css` declares the Daylight palette,
+ * `themes.css` overrides it per `data-theme`, and `app-shell.css` reads both.
+ */
+
+@import '@oxygenxml/webhelp-lite-elements/styles/design-tokens.css';
+@import './themes.css';
+@import './app-shell.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

@@ -1,0 +1,21 @@
+{
+  "minTokens": 50,
+  "minLines": 5,
+  "format": [
+    "javascript",
+    "jsx"
+  ],
+  "absolute": true,
+  "gitignore": true,
+  "ignore": [
+    "**/node_modules/**",
+    "**/coverage/**",
+    "**/dist/**",
+    "**/target/**",
+    "**/tmp/**",
+    "**/reports/**",
+    "**/tests/inputs/**",
+    "**/__snapshots__/**"
+  ],
+  "threshold": 0
+}

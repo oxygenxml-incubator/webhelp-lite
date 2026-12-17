@@ -1,0 +1,39 @@
+{
+  "//": [
+    "The JSDoc type check of the code-quality gate: `npm run quality:types`.",
+    "TypeScript reads the JSDoc annotations of the JavaScript sources and reports",
+    "the places where a type does not hold. The project emits nothing.",
+    "See `docs/architecture/code-organization.md`."
+  ],
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "preserve",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "strictBindCallApply": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+    "types": ["node"]
+  },
+  "include": [
+    "plugins/*/src/**/*.d.ts",
+    "plugins/*/src/**/*.js",
+    "plugins/*/src/**/*.jsx",
+    "plugins/*/src/**/*.mjs",
+    "plugins/*/src/**/*.cjs"
+  ],
+  "exclude": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/target/**",
+    "**/coverage/**",
+    "**/tests/**"
+  ]
+}

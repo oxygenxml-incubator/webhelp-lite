@@ -1,0 +1,147 @@
+/*
+ * Subscript, superscript, and equations.
+ *
+ * Every rule is scoped to `.wh-topic`. The import order in
+ * `content-bundle.css` is cascade order, so keep this sheet in its place there.
+ */
+
+/* ---------- Subscript and superscript ---------- */
+
+/*
+ * Some source pipelines hand back sub/sup runs styled as standalone blocks in a
+ * serif face, which breaks the line box of the containing cell or paragraph.
+ * Force them back to inline baseline-shifted runs in the inherited face.
+ */
+.wh-topic :is(sub, sup),
+.wh-topic :is(.sub, .sup) {
+  display: inline;
+  font-family: inherit;
+  font-style: normal;
+  font-size: 0.75em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+.wh-topic :is(sub, .sub) { bottom: -0.25em; }
+.wh-topic :is(sup, .sup) { top: -0.45em; }
+
+/*
+ * An equation authored inside running text (a table cell, a sentence) is a phrase,
+ * not a block. The renderer wraps every `mathml` element in a block div, which
+ * would otherwise break the line box around it and triple the row height.
+ */
+.wh-topic td > div:has(> math),
+.wh-topic p > div:has(> math),
+.wh-topic li > div:has(> math),
+.wh-topic dd > div:has(> math) {
+  display: inline-block;
+  margin: 0;
+  vertical-align: baseline;
+}
+
+/*
+ * MathML defaults to an italic serif for identifiers, which is correct for an
+ * equation but wrong for a chemical formula sitting in a sentence — it reads as
+ * a rendering fault. Inline math inherits the surrounding face; a displayed
+ * equation keeps the math face.
+ */
+.wh-topic math {
+  /* Stretchy brackets and radicals need a font with a MATH table. System fonts
+     only; the package ships no font file. */
+  font-family: 'STIX Two Math', 'Latin Modern Math', 'Cambria Math', math;
+  font-size: 1em;
+}
+.wh-topic math:not([display="block"], .equation-block__body math, div:not(:is(td, th, p, li, dd, .equation-inline) > div) > math) :is(mi, mn, mo, ms, mtext) {
+  font-family: inherit;
+  font-style: normal;
+}
+
+/* ---------- Equations ---------- */
+
+/*
+ * `REquationBlock`: one placement for every block equation. The equation
+ * starts at the column edge, the number stands at the end of the line, and the
+ * block has the gap of a paragraph. The equation scrolls inside its own box
+ * when it is wider than the column, so the page does not scroll sideways.
+ */
+.wh-topic .equation-block {
+  display: flex;
+  /* The number stands on the first line of the equation, not on its middle. */
+  align-items: first baseline;
+  gap: 1rem;
+  margin: 0 0 0.875rem;
+}
+
+/* In an equation figure the block spans the figure, so the number is at the end of the line.
+   A code block in a figure spans the column, as it does outside one. */
+.wh-topic figure > :is(.equation-block, pre) {
+  align-self: stretch;
+}
+
+/* The frame holds the edge shadows of the scroll box (`data-overflow`), as a table frame does. */
+.wh-topic .equation-block__frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.wh-topic .equation-block__body {
+  /* `overflow-x: auto` alone makes the vertical overflow `auto` too, and the
+     few pixels that MathML draws below its box show a vertical scroll bar. The
+     padding keeps those pixels inside the box. */
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25em;
+  text-align: start;
+}
+
+/* MathML `display="block"` centres and adds its own margins; the block places it.
+   A block equation is a displayed equation, so a fraction gets its full size
+   whatever `@display` the author gave. */
+.wh-topic .equation-block__body math {
+  margin: 0;
+  text-align: start;
+  math-style: normal;
+}
+
+.wh-topic .equation-block__body > :last-child {
+  margin-bottom: 0;
+}
+
+/* A wide equation keeps a gap after its end when the reader scrolls to it, as a code block does.
+   The scroll box counts the padding of a child box only, not of the overflowing equation in it. */
+.wh-topic .equation-block__body > * {
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  padding-inline-end: 0.75rem;
+}
+
+/* A block with no content (a `mathmlref` the renderer does not load) takes no space. */
+.wh-topic .equation-block:not(:has(math, img, svg, .equation-number)) {
+  display: none;
+}
+
+.wh-topic .equation-number {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * A `mathml` element that stands alone between blocks is a displayed equation,
+ * like one in an equation block: full-size fractions and the math face.
+ */
+.wh-topic div:not(:is(td, th, p, li, dd, .equation-inline) > div) > math {
+  math-style: normal;
+}
+
+/* An inline equation stays in the line, whatever box its MathML gets. */
+.wh-topic .equation-inline > div {
+  display: inline;
+}
+
+.wh-topic img.svgref {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

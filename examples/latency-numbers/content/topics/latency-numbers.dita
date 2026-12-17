@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="latency-numbers">
+  <title>Latency numbers every programmer should know</title>
+  <shortdesc>A computer does some operations in one nanosecond and other operations in one tenth of
+    a second. This topic shows the approximate time of common operations.</shortdesc>
+  <body>
+    <p>A table of nanoseconds hides the scale. 100 and 150,000,000 are both numbers, but the second
+      operation is more than one million times slower. Each row of the table is approximately ten
+      times slower than a row near the top of it. Use these numbers to estimate the cost of a design
+      before you write the code.</p>
+    <note type="important">The values are approximate orders of magnitude. They change with the
+      hardware, and with each year. Do not use them as benchmark results.</note>
+    <table id="latencies" outputclass="latency" frame="all">
+      <title>Approximate latency of common operations</title>
+      <tgroup cols="2">
+        <colspec colname="operation"/>
+        <colspec colname="latency" align="right"/>
+        <thead>
+          <row>
+            <entry>Operation</entry>
+            <entry>Latency (ns)</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row><entry>L1 cache reference</entry><entry>1</entry></row>
+          <row><entry>Branch mispredict</entry><entry>3</entry></row>
+          <row><entry>L2 cache reference</entry><entry>4</entry></row>
+          <row><entry>Mutex lock or unlock</entry><entry>17</entry></row>
+          <row><entry>Main memory reference</entry><entry>100</entry></row>
+          <row><entry>Send 2 KB over a 10 Gbps network</entry><entry>1,600</entry></row>
+          <row><entry>Compress 1 KB with Snappy</entry><entry>2,000</entry></row>
+          <row><entry>Read 1 MB sequentially from memory</entry><entry>3,000</entry></row>
+          <row><entry>Read 4 KB randomly from SSD</entry><entry>16,000</entry></row>
+          <row><entry>Read 1 MB sequentially from SSD</entry><entry>49,000</entry></row>
+          <row><entry>Round trip in the same datacenter</entry><entry>500,000</entry></row>
+          <row><entry>Read 1 MB sequentially from disk</entry><entry>825,000</entry></row>
+          <row><entry>Disk seek</entry><entry>2,000,000</entry></row>
+          <row><entry>Send a packet California to Netherlands to California</entry><entry>150,000,000</entry></row>
+        </tbody>
+      </tgroup>
+    </table>
+    <section id="conclusion">
+      <title>What the numbers tell you</title>
+      <ul>
+        <li>A cache reference is approximately 100 times faster than a main memory reference. Keep
+          the data that a loop reads close together in memory.</li>
+        <li>A read from memory is faster than a read from an SSD, and an SSD is faster than a disk.
+          A disk seek costs as much as millions of instructions.</li>
+        <li>A network round trip in one datacenter costs approximately 500 microseconds. A round
+          trip across an ocean costs approximately 150 milliseconds. Send fewer requests, and send
+          more data in each request.</li>
+      </ul>
+    </section>
+    <section id="sources">
+      <title>Sources</title>
+      <ul>
+        <li><xref href="https://colin-scott.github.io/personal_website/research/interactive_latency.html"
+            format="html" scope="external">Numbers every programmer should know, by year</xref>, by
+          Colin Scott, values for 2020, read on 2026-12-11.</li>
+        <li><xref href="https://gist.github.com/jboner/2841832" format="html" scope="external">Latency
+            numbers every programmer should know</xref>, the list of Jeff Dean and Peter Norvig, read
+          on 2026-12-11.</li>
+        <li><xref href="https://norvig.com/21-days.html#answers" format="html" scope="external">Teach
+            yourself programming in ten years</xref>, by Peter Norvig, read on 2026-12-11.</li>
+        <li>The time to send 2 KB over a 10 Gbps network is a calculation: 2,000 bytes × 8 bits ÷
+          10 Gbps = 1,600 ns.</li>
+      </ul>
+    </section>
+  </body>
+</topic>

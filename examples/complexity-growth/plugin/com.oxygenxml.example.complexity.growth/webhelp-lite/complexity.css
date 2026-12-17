@@ -1,0 +1,142 @@
+/* The colours come from the design tokens of the site, so the component follows the light and the dark themes. */
+
+.cg { margin: 1.25rem 0; max-width: 100%; font-variant-numeric: tabular-nums; }
+
+/* Controls */
+.cg-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 1.5rem;
+  align-items: start;
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--wh-border-default);
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-surface-1);
+}
+.cg-field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.cg-field label { font-size: var(--wh-text-sm); font-weight: 600; color: var(--wh-text-secondary); }
+.cg-size-inputs { display: flex; align-items: center; gap: 0.75rem; }
+.cg-size-inputs input[type="range"] { flex: 1 1 auto; min-width: 0; accent-color: var(--wh-brand-500); }
+.cg-controls input.cg-n,
+.cg-controls select {
+  box-sizing: border-box;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--wh-border-strong, var(--wh-border-default));
+  border-radius: var(--wh-radius-sm);
+  background: var(--wh-surface-0);
+  color: var(--wh-text-primary);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.cg-controls input.cg-n { width: 8.5rem; text-align: end; }
+.cg-controls input:focus-visible,
+.cg-controls select:focus-visible { outline: 2px solid var(--wh-focus-ring); outline-offset: 2px; }
+.cg-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-inline-end: 9.25rem;
+  font-size: var(--wh-text-xs);
+  color: var(--wh-text-muted);
+}
+.cg-summary {
+  grid-column: 1 / -1;
+  display: block;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--wh-border-subtle);
+  color: var(--wh-text-secondary);
+}
+.cg-summary strong { color: var(--wh-text-primary); }
+
+/* Chart */
+/* The site style sheet makes a figure a flex box, which gives the chart frame no width. */
+.cg figure.cg-figure { display: block; margin: 0 0 1.25rem; padding: 0; }
+.cg figure.cg-figure > figcaption { margin: 0 0 0.5rem; font-weight: normal; line-height: 1.45; font-size: var(--wh-text-sm); color: var(--wh-text-secondary); }
+.cg-frame { min-height: 300px; }
+.cg-chart { display: block; overflow: visible; font-family: inherit; }
+.cg-zone { fill: var(--wh-warning-bg); }
+.cg-grid { stroke: var(--wh-border-subtle); stroke-width: 1; }
+.cg-hour { stroke: var(--wh-warning-border); stroke-width: 1.25; stroke-dasharray: 4 3; }
+.cg-universe { stroke: var(--wh-border-strong, var(--wh-border-default)); stroke-width: 1; stroke-dasharray: 2 3; }
+.cg-tick { font-size: 11px; fill: var(--wh-text-muted); }
+.cg-axis { font-size: 11px; font-weight: 600; fill: var(--wh-text-secondary); }
+.cg-note { font-size: 11px; fill: var(--wh-text-muted); }
+.cg-note-warn { fill: var(--wh-warning-accent); }
+.cg-current { stroke: var(--wh-text-secondary); stroke-width: 1; stroke-dasharray: 3 3; }
+.cg-curve { fill: none; stroke: var(--wh-brand-500); stroke-width: 2; stroke-linejoin: round; }
+.cg-curve-slow { stroke: var(--wh-warning-accent); }
+.cg-dot { fill: var(--wh-brand-500); stroke: var(--wh-surface-0); stroke-width: 2; }
+.cg-dot-slow { fill: var(--wh-warning-accent); }
+.cg-label { font-size: 12px; font-family: var(--wh-font-mono); fill: var(--wh-brand-600); }
+.cg-label-slow { fill: var(--wh-warning-accent); font-weight: 600; }
+
+/* Table */
+.cg-scroll { max-width: 100%; overflow-x: auto; }
+.cg-scroll:focus-visible { outline: 2px solid var(--wh-focus-ring); outline-offset: 2px; }
+.cg-table { border-collapse: collapse; width: 100%; font-size: var(--wh-text-sm); line-height: 1.4; }
+.cg-table caption { caption-side: top; text-align: start; font-weight: 600; padding: 0 0 0.5rem; color: var(--wh-text-primary); }
+.cg-table th,
+.cg-table td { border: 1px solid var(--wh-table-border); padding: 0.4rem 0.6rem; vertical-align: top; }
+.cg-table thead th { background: var(--wh-table-head-bg); color: var(--wh-table-head-text); text-align: start; white-space: nowrap; }
+.cg-table td.cg-class,
+.cg-table th.cg-class { white-space: nowrap; }
+.cg-table td.cg-class { font-family: var(--wh-font-mono); }
+.cg-table .cg-number { text-align: end; white-space: nowrap; }
+.cg-table td.cg-time { min-width: 9rem; }
+.cg-table tr.cg-slow td { background: var(--wh-warning-bg); }
+.cg-table tr.cg-slow td.cg-time { color: var(--wh-warning-accent); font-weight: 600; }
+.cg-duration { margin-inline-end: 0.4rem; }
+.cg-badge {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border: 1px solid var(--wh-warning-border);
+  border-radius: var(--wh-radius-pill);
+  font-size: var(--wh-text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cg-none { color: var(--wh-text-muted); font-style: italic; }
+
+@media (max-width: 600px) {
+  .cg-controls { grid-template-columns: minmax(0, 1fr); padding: 0.85rem; }
+  .cg-controls input.cg-n { width: 7rem; }
+  .cg-scale { margin-inline-end: 7.75rem; }
+
+  /* A narrow screen shows each row as a card. Each value cell shows its header text as a label. */
+  .cg-table,
+  .cg-table tbody,
+  .cg-table tr,
+  .cg-table td { display: block; }
+  .cg-table caption { display: block; }
+  .cg-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cg-table tr {
+    margin-bottom: 0.6rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--wh-table-border);
+    border-radius: var(--wh-radius-md);
+  }
+  .cg-table tr.cg-slow { background: var(--wh-warning-bg); border-color: var(--wh-warning-border); }
+  .cg-table tr.cg-slow td { background: none; }
+  .cg-table td { border: 0; padding: 0.1rem 0; min-width: 0; }
+  .cg-table td.cg-time { min-width: 0; }
+  .cg-table td.cg-name { font-weight: 600; color: var(--wh-text-primary); }
+  .cg-table td.cg-text { margin-bottom: 0.35rem; color: var(--wh-text-secondary); }
+  .cg-table td.cg-class,
+  .cg-table td.cg-number,
+  .cg-table td.cg-time { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 0.75rem; text-align: end; }
+  .cg-table td.cg-class::before,
+  .cg-table td.cg-number::before,
+  .cg-table td.cg-time::before {
+    content: attr(data-label);
+    font-family: var(--wh-font-sans);
+    font-size: var(--wh-text-xs);
+    font-weight: 600;
+    color: var(--wh-text-muted);
+    text-align: start;
+  }
+  .cg-table td.cg-time > :first-child { margin-inline-start: auto; }
+  .cg .cg-table { border: 0; border-radius: 0; box-shadow: none; }
+}
+
+/* A halo keeps a chart note readable where a curve crosses it. */
+.cg-note { paint-order: stroke; stroke: var(--wh-surface-0); stroke-width: 3px; stroke-linejoin: round; }

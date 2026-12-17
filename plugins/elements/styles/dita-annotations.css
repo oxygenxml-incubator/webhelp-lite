@@ -1,0 +1,362 @@
+/*
+ * Admonitions, footnotes, and hazard statements.
+ *
+ * Split out of `dita-content.css`, which owns the reading scale and the reading
+ * measure and had grown past the file-size guardrail. These three are one
+ * concern: the annotations a topic hangs off its prose. They share the
+ * admonition token families (`--wh-note-*`, `--wh-caution-*`, `--wh-danger-*`,
+ * …) and the rule that a type must be readable by shape as well as by hue.
+ *
+ * Every rule is scoped to `.wh-topic`, the same scope the rest of the DITA
+ * content styles use. Loaded next to `dita-content.css` from `pages/_app.jsx`
+ * and from `.storybook/preview.js`.
+ */
+
+/* ---------- Admonitions ---------- */
+
+.wh-topic .note,
+.wh-topic div[class*='note_note'] {
+  border-radius: var(--wh-radius-md);
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  padding-inline-start: calc(var(--wh-box-inset) - 3px);
+  border: 1px solid var(--wh-note-border);
+  border-inline-start-width: 3px;
+  background: var(--wh-note-bg);
+}
+
+/* In a table cell the cell padding is the only space at its edges (`dita-tables.css`). */
+.wh-topic :is(th, td) > :is(.note, .hazardstatement):first-child:not(.dita-after-text) {
+  margin-top: 0;
+}
+.wh-topic :is(th, td) > :is(.note, .hazardstatement):last-child {
+  margin-bottom: 0;
+}
+
+/*
+ * The label carries an icon so the admonition type never depends on hue alone
+ * (WCAG 1.4.1). Warning also takes a full border where caution keeps only the
+ * start rule, so the two adjacent warm hues differ in form as well as colour.
+ */
+.wh-topic .note__title,
+.wh-topic .note > .note__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: var(--wh-weight-strong);
+  margin-bottom: 0.25rem;
+  color: var(--wh-note-accent);
+}
+
+/*
+ * One icon set: every icon is a 24-unit outline drawn with the same stroke, and
+ * the mask paints it in the accent colour of the type. A type changes only the
+ * shape, through `--wh-note-icon`, never the size or the weight.
+ */
+.wh-topic .note__title::before,
+.wh-topic .hazardstatement__signal::before {
+  content: '';
+  width: 1.125em;
+  height: 1.125em;
+  flex: none;
+  background-color: currentcolor;
+  -webkit-mask: var(--wh-note-icon) center / contain no-repeat;
+  mask: var(--wh-note-icon) center / contain no-repeat;
+}
+
+/*
+ * One icon per note type, and no icon shared by two types. Several types share
+ * a tint, because they share a severity family, so the icon carries the type and
+ * the tint carries the severity.
+ */
+.wh-topic .note { --wh-note-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 11v5M12 8h.01'/></svg>"); }
+.wh-topic .note.note_notice, .wh-topic .hazardstatement_notice { --wh-note-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='3'/><path d='M12 11v5M12 8h.01'/></svg>"); }
+.wh-topic .note.note_tip { --wh-note-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'/></svg>"); }
+.wh-topic .note.note_fastpath { --wh-note-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 6l6 6-6 6M13 6l6 6-6 6'/></svg>"); }
+.wh-topic .note.note_important { --wh-note-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z'/></svg>"); }
+.wh-topic .note.note_remember { --wh-note-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 3h12v18l-6-4.5L6 21z'/></svg>"); }
+.wh-topic .note.note_restriction { --wh-note-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M5.6 5.6l12.8 12.8'/></svg>"); }
+.wh-topic .note.note_attention { --wh-note-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 21V4h11l-2 4 2 4H5'/></svg>"); }
+.wh-topic .note.note_caution, .wh-topic .hazardstatement_caution { --wh-note-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3.5 2.5 20h19z'/><path d='M12 10v4M12 17h.01'/></svg>"); }
+.wh-topic .note.note_warning, .wh-topic .hazardstatement_warning { --wh-note-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3h8l5 5v8l-5 5H8l-5-5V8z'/><path d='M12 7.5v5M12 16h.01'/></svg>"); }
+.wh-topic .note.note_danger, .wh-topic .hazardstatement_danger { --wh-note-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3h8l5 5v8l-5 5H8l-5-5V8z'/><path d='M9 9l6 6M15 9l-6 6'/></svg>"); }
+.wh-topic .note.note_trouble { --wh-note-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01'/></svg>"); }
+.wh-topic .note.note_other { --wh-note-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5h16v11H9l-5 4z'/></svg>"); }
+
+/*
+ * The padding of the box is the only gap at its edges, whatever block opens or
+ * closes it: a code block, a figure, a list, or a nested note. The second level
+ * covers a block that ends with its own margin, such as the last item of a list.
+ */
+.wh-topic :is(.note__body, .hazardstatement__panel) > :first-child:not(.dita-after-text),
+.wh-topic :is(.note__body, .hazardstatement__panel) > :first-child > :first-child:not(.dita-after-text) {
+  margin-top: 0;
+}
+.wh-topic :is(.note__body, .hazardstatement__panel) > :last-child,
+.wh-topic :is(.note__body, .hazardstatement__panel) > :last-child > :last-child,
+.wh-topic .note > p:last-child {
+  margin-bottom: 0;
+}
+
+/*
+ * One rule per admonition type. The note components emit Tailwind palette classes
+ * for the tone; these element+class selectors override them with themed tokens so
+ * every type reads correctly in dark mode too.
+ */
+.wh-topic .note.note_tip,
+.wh-topic .note.note_fastpath { border-color: var(--wh-tip-border); background: var(--wh-tip-bg); }
+.wh-topic .note.note_tip > .note__title,
+.wh-topic .note.note_fastpath > .note__title { color: var(--wh-tip-accent); }
+
+.wh-topic .note.note_important { border-color: var(--wh-important-border); background: var(--wh-important-bg); }
+.wh-topic .note.note_important > .note__title { color: var(--wh-important-accent); }
+
+.wh-topic .note.note_caution,
+.wh-topic .note.note_attention { border-color: var(--wh-caution-border); background: var(--wh-caution-bg); }
+.wh-topic .note.note_caution > .note__title,
+.wh-topic .note.note_attention > .note__title { color: var(--wh-caution-accent); }
+
+.wh-topic .note.note_warning {
+  border-color: var(--wh-warning-border);
+  border-width: 1.5px;
+  border-inline-start-width: 3px;
+  background: var(--wh-warning-bg);
+}
+.wh-topic .note.note_warning > .note__title { color: var(--wh-warning-accent); }
+
+.wh-topic .note.note_danger,
+.wh-topic .note.note_restriction,
+.wh-topic .note.note_trouble { border-color: var(--wh-danger-border); background: var(--wh-danger-bg); }
+.wh-topic .note.note_danger > .note__title,
+.wh-topic .note.note_restriction > .note__title,
+.wh-topic .note.note_trouble > .note__title { color: var(--wh-danger-accent); }
+
+/*
+ * CAUTION and DANGER are signal words (DITA-OT writes them in uppercase), so
+ * their labels take the panel of the hazard statement signal word.
+ */
+.wh-topic .note.note_caution > .note__title,
+.wh-topic .note.note_danger > .note__title {
+  display: inline-flex;
+  padding: 0.35rem 1rem;
+  border-radius: var(--wh-radius-sm);
+  font-size: var(--wh-read-caption);
+  letter-spacing: 0.12em;
+}
+/* A hazard statement signal word has no colon, so the note's signal word hides its own. */
+.wh-topic .note__colon {
+  display: none;
+}
+.wh-topic .note.note_caution > .note__title {
+  background: var(--wh-caution-accent);
+  color: var(--wh-caution-bg);
+}
+.wh-topic .note.note_danger > .note__title {
+  background: var(--wh-danger-accent);
+  color: var(--wh-danger-bg);
+}
+
+.wh-topic .note.note_other,
+.wh-topic .note.note_remember,
+.wh-topic .note.note_notice { border-color: var(--wh-neutral-note-border); background: var(--wh-neutral-note-bg); }
+.wh-topic .note.note_other > .note__title,
+.wh-topic .note.note_remember > .note__title,
+.wh-topic .note.note_notice > .note__title { color: var(--wh-neutral-note-accent); }
+
+/* ---------- Footnotes ---------- */
+
+/*
+ * The callout marks the point of reference; the note text sits on its own line
+ * under the paragraph, indented so it does not read as another sentence in it.
+ */
+.wh-topic .fn-callout {
+  font-size: 0.75em;
+  font-weight: var(--wh-weight-strong);
+  color: var(--wh-link);
+  padding-inline-start: 0.1em;
+}
+
+.wh-topic .footnote {
+  position: relative;
+  display: block;
+  margin: 0.5rem 0 0.75rem;
+  padding-inline-start: 2.25rem;
+  font-size: var(--wh-read-caption);
+  line-height: var(--wh-leading-snug);
+  color: var(--wh-text-secondary);
+}
+
+/* The topic lists its footnote texts after its body, under a short rule. */
+.wh-topic .fn-list {
+  margin: 2rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--wh-border-subtle);
+}
+
+/* A footnote the topic does not list keeps its text inline, after the callout. */
+.wh-topic .footnote.footnote_inline {
+  display: inline;
+  margin: 0;
+  padding-inline-start: 0.25em;
+}
+
+/*
+ * The number is text, as in the html5 output, so a copy of the list keeps it.
+ * It is out of the flow, so it shares the first line of a footnote that starts
+ * with a paragraph. The numbers align at their end, so the text after a
+ * two-digit number has the same gap as after a one-digit number.
+ */
+.wh-topic .footnote > .fn-number {
+  position: absolute;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  width: 2.25rem;
+  padding-inline-end: 0.625rem;
+  text-align: end;
+  font-size: inherit;
+  line-height: inherit;
+  vertical-align: baseline;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--wh-weight-strong);
+  color: var(--wh-link);
+}
+.wh-topic .footnote > :is(p, div.p):first-child {
+  margin-top: 0;
+}
+.wh-topic .footnote > :is(p, div.p):last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Hazard statements ---------- */
+
+/*
+ * An ANSI Z535.6 safety message: a signal word band above a message panel that
+ * states the hazard, its consequence, and how to avoid it. It reads as a sign,
+ * not as an admonition, so it takes a heavier frame than `.note` and a solid
+ * band rather than a small glyph.
+ *
+ * The band inverts the type's admonition pair — accent as the fill, tint as the
+ * text — which keeps it legible under every theme: the accent is dark and the
+ * tint near-white on a light palette, and the two swap on a dark one.
+ */
+.wh-topic .hazardstatement {
+  margin: 1.75rem 0;
+  border: 2px solid var(--wh-danger-border);
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-danger-bg);
+  overflow: hidden;
+}
+
+.wh-topic p.hazardstatement__signal {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.35rem calc(var(--wh-box-inset) - 2px);
+  background: var(--wh-danger-accent);
+  color: var(--wh-danger-bg);
+  font-weight: var(--wh-weight-strong);
+  font-size: var(--wh-read-caption);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.wh-topic .hazardstatement__body {
+  display: flex;
+  align-items: flex-start;
+}
+
+/*
+ * Every symbol has the same size, whatever the size of its image file.
+ * `RImage` sets the natural width or height inline, so the min and max sizes
+ * override it.
+ */
+.wh-topic .hazardstatement__symbols {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 0.5rem;
+  padding-block: 0.85rem;
+  padding-inline: calc(var(--wh-box-inset) - 2px) 0;
+}
+.wh-topic .hazardstatement__symbols img.image {
+  display: block;
+  min-width: 3rem;
+  max-width: 3rem;
+  min-height: 3rem;
+  max-height: 3rem;
+  margin: 0;
+  object-fit: contain;
+}
+.wh-topic .hazardstatement__symbols br {
+  display: none;
+}
+
+.wh-topic .hazardstatement__content {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  padding-inline-start: calc(var(--wh-box-inset) - 2px);
+}
+.wh-topic .hazardstatement__symbols + .hazardstatement__content {
+  padding-inline-start: 1rem;
+}
+
+.wh-topic .hazardstatement__panel + .hazardstatement__panel {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--wh-danger-border);
+}
+
+/* The hazard is the subject of the message, so it leads and it is emphasised. */
+.wh-topic p.hazardstatement__typeofhazard {
+  margin: 0 0 0.35rem;
+  font-weight: var(--wh-weight-strong);
+}
+
+.wh-topic p.hazardstatement__consequence,
+.wh-topic p.hazardstatement__howtoavoid {
+  margin: 0.25rem 0 0;
+}
+
+.wh-topic .hazardstatement__content > :last-child,
+.wh-topic .hazardstatement__panel > :last-child {
+  margin-bottom: 0;
+}
+
+.wh-topic .hazardstatement_warning {
+  border-color: var(--wh-warning-border);
+  background: var(--wh-warning-bg);
+}
+.wh-topic .hazardstatement_warning > .hazardstatement__signal {
+  background: var(--wh-warning-accent);
+  color: var(--wh-warning-bg);
+}
+.wh-topic .hazardstatement_warning > .hazardstatement__body > .hazardstatement__content > .hazardstatement__panel + .hazardstatement__panel {
+  border-top-color: var(--wh-warning-border);
+}
+
+.wh-topic .hazardstatement_caution {
+  border-color: var(--wh-caution-border);
+  background: var(--wh-caution-bg);
+}
+.wh-topic .hazardstatement_caution > .hazardstatement__signal {
+  background: var(--wh-caution-accent);
+  color: var(--wh-caution-bg);
+}
+.wh-topic .hazardstatement_caution > .hazardstatement__body > .hazardstatement__content > .hazardstatement__panel + .hazardstatement__panel {
+  border-top-color: var(--wh-caution-border);
+}
+
+/* Notice is not hazard-related, so it takes the informational pair. */
+.wh-topic .hazardstatement_notice {
+  border-color: var(--wh-note-border);
+  background: var(--wh-note-bg);
+}
+.wh-topic .hazardstatement_notice > .hazardstatement__signal {
+  background: var(--wh-note-accent);
+  color: var(--wh-note-bg);
+}
+.wh-topic .hazardstatement_notice > .hazardstatement__body > .hazardstatement__content > .hazardstatement__panel + .hazardstatement__panel {
+  border-top-color: var(--wh-note-border);
+}

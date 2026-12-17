@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+  <uri name="webhelp-lite:customization" uri="utf8.jsx"/>
+  <uri name="webhelp-lite:style" uri="utf8.css"/>
+</catalog>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  WebHelp Lite static output for DITA-OT.
+
+  The core targets run the normal preprocessing and write resolved DITA with
+  the default attributes of the DTD, such as `@class`, and the publication
+  data (`build-core.xml`). The render step reads them and writes a static
+  WebHelp site: the React templates render each page to HTML at build time in
+  GraalJS, in the DITA-OT JVM, and a page script hydrates the page in the
+  browser. The plugin needs Java 17 or later, and no Node.js.
+
+  Transtype: webhelp-lite
+  Output:    <output-dir>/index.html and one HTML file for each topic.
+
+  Extension point: com.oxygenxml.webhelp.lite.contribution
+    Another plugin customizes the site: a customization module that replaces
+    the TopicTemplate or the LandingTemplate and adds an element selector to
+    the element registry, a style sheet, and the libraries that the module
+    imports. Its feature names an OASIS catalog file with
+    `webhelp-lite:customization`, `webhelp-lite:style`, and
+    `webhelp-lite:library` entries:
+      <feature extension="com.oxygenxml.webhelp.lite.contribution" file="webhelp-lite.xml"/>
+    `dita install` copies the entries into contributions.xml, with the
+    location of each file.
+
+  Parameter: webhelp.lite.element-rendering
+    The element rendering configuration file of the publication, for example
+    `<param name="webhelp.lite.element-rendering" path="element-rendering.json"/>`
+    in a DITA-OT project file. The parameter turns on the element rendering
+    templates in `templates/`. With no parameter, the pages load nothing of
+    the templates.
+-->
+<plugin id="com.oxygenxml.webhelp.lite">
+  <require plugin="org.dita.normalize"/>
+  <transtype name="webhelp-lite" desc="WebHelp Lite static site">
+    <param name="webhelp.lite.element-rendering" desc="The element rendering configuration file of the publication." type="file"/>
+  </transtype>
+  <extension-point id="com.oxygenxml.webhelp.lite.contribution" name="WebHelp Lite page templates and element components"/>
+  <template file="contributions_template.xml"/>
+  <feature extension="dita.conductor.transtype.check" value="webhelp-lite"/>
+  <feature extension="dita.conductor.target.relative" file="conductor.xml"/>
+  <feature extension="depend.preprocess.post" value="webhelp-lite.templates.configure"/>
+</plugin>

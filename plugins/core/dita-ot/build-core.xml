@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The DITA-OT targets of the `core` plugin. They write the resolved DITA and
+  the publication data that the render reads. The plugin `build.xml` of the
+  `webhelp-lite` transtype imports this file.
+
+  1. `preprocess2` resolves keys, content references, filters, and map-derived
+     links, the same way as the `dita` transtype. It is not in this file.
+  2. `webhelp-lite.normalize` runs the normalization of the `dita` transtype
+     (`xsl/normalize-with-class.xsl`). It writes the resolved DITA to a
+     temporary directory. The map-derived links are in the topics, and the map
+     has no relationship table. The files keep `@class` and have no document
+     type declaration, so no later step needs a DTD.
+  3. `webhelp-lite.html5-text` copies the resolved DITA with
+     `xsl/html5-generated-text.xsl`. The copy has the trademark decision, the
+     link text, and the glossary link title of the `html5` transtype.
+  4. `webhelp-lite.copy-resources` copies the images and the other non-DITA
+     files beside the resolved DITA.
+  5. `webhelp-lite.publication-data` runs `xsl/publication-data.xsl` on the
+     resolved map. The stylesheet uses the TOC rules, the navigation titles,
+     and the output file names of the `html5` transtype. It writes the table
+     of contents and the topic pages with their routes as JSON to the
+     temporary directory.
+
+  The XSLT files are in the `xsl/` directory of the plugin
+  `com.oxygenxml.webhelp.lite`.
+-->
+<project name="com.oxygenxml.webhelp.lite.core">
+
+  <target name="webhelp-lite.core.init">
+    <property name="webhelp.lite.xsl.dir" location="${dita.plugin.com.oxygenxml.webhelp.lite.dir}/xsl"/>
+    <property name="webhelp.lite.normalized.dir" location="${dita.temp.dir}/webhelp-lite-normalized"/>
+    <property name="webhelp.lite.resolved.dir" location="${dita.temp.dir}/webhelp-lite-resolved"/>
+    <property name="webhelp.lite.publication.data" location="${dita.temp.dir}/webhelp-lite-publication.json"/>
+  </target>
+
+  <target name="webhelp-lite.normalize" depends="webhelp-lite.core.init">
+    <mkdir dir="${webhelp.lite.normalized.dir}"/>
+    <makeurl property="webhelp.lite.normalized.dir.uri" file="${webhelp.lite.normalized.dir}" validate="false"/>
+    <pipeline message="Normalize DITA files" taskname="webhelp-lite">
+      <xslt in="${dita.temp.dir}/.job.xml" out="${dita.temp.dir}/.job.xml.webhelp-lite"
+            style="${webhelp.lite.xsl.dir}/normalize-with-class.xsl"
+            taskname="webhelp-lite">
+        <param name="output.dir.uri" expression="${webhelp.lite.normalized.dir.uri}/"/>
+        <param name="normalize-strip-keyref" expression="true"/>
+        <param name="normalize-strip-branch-filter" expression="true"/>
+        <xmlcatalog refid="dita.catalog"/>
+      </xslt>
+    </pipeline>
+    <delete file="${dita.temp.dir}/.job.xml.webhelp-lite"/>
+  </target>
+
+  <!--
+    `reloadstylesheet` gives each file a new transformer. A Saxon transformer
+    keeps the documents that it loads. A `term` loads its glossary file, and
+    the same transformer cannot then read that file as its input. Ant keeps
+    the compiled stylesheet.
+  -->
+  <target name="webhelp-lite.html5-text" depends="webhelp-lite.core.init">
+    <xslt basedir="${webhelp.lite.normalized.dir}" destdir="${webhelp.lite.resolved.dir}"
+          includes="**/*" reloadstylesheet="true"
+          style="${webhelp.lite.xsl.dir}/html5-generated-text.xsl"
+          taskname="webhelp-lite">
+      <mapper type="identity"/>
+      <xmlcatalog refid="dita.catalog"/>
+      <!-- The language of a topic with no `@xml:lang`, as the `html5` transtype reads it. -->
+      <param name="defaultLanguage" expression="${default.language}"/>
+    </xslt>
+  </target>
+
+  <target name="webhelp-lite.copy-resources" depends="webhelp-lite.core.init">
+    <copy todir="${webhelp.lite.resolved.dir}" failonerror="false" overwrite="true">
+      <ditafileset>
+        <excludes format="dita"/>
+        <excludes format="ditamap"/>
+        <excludes format="ditaval"/>
+      </ditafileset>
+      <jobmapper/>
+    </copy>
+  </target>
+
+  <target name="webhelp-lite.publication-data" depends="webhelp-lite.core.init">
+    <makeurl property="webhelp.lite.job.uri" file="${dita.temp.dir}/.job.xml" validate="false"/>
+    <xslt in="${webhelp.lite.resolved.dir}/${user.input.file}" out="${webhelp.lite.publication.data}"
+          style="${webhelp.lite.xsl.dir}/publication-data.xsl"
+          taskname="webhelp-lite">
+      <param name="job.uri" expression="${webhelp.lite.job.uri}"/>
+      <xmlcatalog refid="dita.catalog"/>
+    </xslt>
+  </target>
+
+</project>

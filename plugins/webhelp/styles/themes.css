@@ -1,0 +1,338 @@
+/*
+ * Publication theme palettes.
+ *
+ * `design-tokens.css` defines the full token contract and the Daylight values on
+ * `:root`. This file carries the four alternate palettes. The registry in
+ * `src/theme/themes.js` lists the same ids; adding a theme means
+ * adding it in both places.
+ *
+ * Structure: the two dark themes share one base block, because "dark" decides
+ * most of the token values (surfaces, admonition tints, shadow strength) and
+ * only the hue differs. Each theme block then overrides its own hue. The two
+ * extra light themes inherit the `:root` light values and override hue only.
+ */
+
+/* ==========================================================================
+   Shared dark base — Midnight and Evergreen
+   ========================================================================== */
+
+:root[data-theme="midnight"],
+:root[data-theme="evergreen"] {
+  --wh-text-inverse: #0d131c;
+  --wh-text-on-chrome: #e7edf5;
+  --wh-text-on-chrome-muted: #93a2b6;
+
+  --wh-mark-text: inherit;
+
+  /* Admonitions: dark tints, light accents. */
+  --wh-note-bg: #10202f;
+  --wh-note-border: #24506f;
+  --wh-note-accent: #8fc5ec;
+
+  --wh-tip-bg: #0f2118;
+  --wh-tip-border: #245a39;
+  --wh-tip-accent: #7fd39c;
+
+  --wh-important-bg: #1a1730;
+  --wh-important-border: #453a78;
+  --wh-important-accent: #bda8f5;
+
+  --wh-caution-bg: #221c07;
+  --wh-caution-border: #63500f;
+  --wh-caution-accent: #ecc857;
+
+  --wh-warning-bg: #2a1410;
+  --wh-warning-border: #75331f;
+  --wh-warning-accent: #f09a78;
+
+  --wh-danger-bg: #26121a;
+  --wh-danger-border: #6d2536;
+  --wh-danger-accent: #f09aa8;
+
+  --wh-shadow-1: 0 1px 2px rgb(0 0 0 / 40%), 0 1px 3px rgb(0 0 0 / 30%);
+  --wh-shadow-2: 0 4px 10px -2px rgb(0 0 0 / 50%), 0 2px 6px -2px rgb(0 0 0 / 40%);
+  --wh-shadow-3: 0 18px 40px -12px rgb(0 0 0 / 70%), 0 8px 16px -8px rgb(0 0 0 / 50%);
+
+  /* Diff markers: dark tints with light text. The light defaults would keep a
+     pale green or pink band under light text and hide the changed content. */
+  --wh-diff-insert-bg: #102b1a;
+  --wh-diff-insert-border: #2ea043;
+  --wh-diff-insert-text: #b7f0c6;
+
+  --wh-diff-delete-bg: #331214;
+  --wh-diff-delete-border: #d4525c;
+  --wh-diff-delete-text: #f7c2c6;
+
+  --wh-diff-attr-bg: #2a2208;
+  --wh-diff-attr-accent: #d9a72a;
+  --wh-diff-attr-text: #f0e3bd;
+
+  --wh-diff-flash: 111 179 226;
+}
+
+/* ==========================================================================
+   Midnight — cool navy dark (the palette the light/dark toggle called "dark")
+   ========================================================================== */
+
+:root[data-theme="midnight"] {
+  --wh-brand-50: #0e2438;
+  --wh-brand-100: #12314b;
+  --wh-brand-200: #17405f;
+  --wh-brand-300: #1f5a83;
+  --wh-brand-400: #2d7cb0;
+  --wh-brand-500: #4a9bd4;
+  --wh-brand-600: #6fb3e2;
+  --wh-brand-700: #98cbee;
+  --wh-brand-800: #c1e0f6;
+  --wh-brand-900: #e3f1fc;
+
+  --wh-surface-0: #0b0e14;
+  --wh-surface-1: #11151d;
+  --wh-surface-2: #171c26;
+  --wh-surface-inset: #0f131a;
+  --wh-surface-chrome: #080d15;
+  --wh-surface-chrome-hover: #17222f;
+  --wh-surface-overlay: #171c26;
+  --wh-surface-raised: #11151d;
+  --wh-backdrop: rgb(3 6 11 / 70%);
+
+  --wh-text-primary: #dde3ea;
+  --wh-text-secondary: #9fb0c4;
+  --wh-text-muted: #9aa7b8;
+
+  --wh-border-subtle: #232a36;
+  --wh-border-default: #2e3644;
+  --wh-border-strong: #3d4757;
+  --wh-border-chrome: #1b2635;
+
+  --wh-link: #7fbdec;
+  --wh-link-hover: #a6d3f5;
+  --wh-link-visited: #b9a8ea;
+  --wh-focus-ring: #6fb3e2;
+  --wh-selection-bg: #1f4a70;
+  --wh-selection-text: #e7edf5;
+  --wh-accent-bar: #4a9bd4;
+
+  --wh-mark-bg: rgb(111 179 226 / 22%);
+
+  --wh-code-surface: #151d29;
+  --wh-code-border: #26303f;
+  --wh-code-text: #cfe0f2;
+  --wh-code-inline-surface: #1b2230;
+
+  --wh-table-head-bg: #171c26;
+  --wh-table-head-text: #a6d3f5;
+  --wh-table-stripe: #141922;
+  --wh-table-border: #2a323f;
+
+  --wh-neutral-note-bg: #151e2a;
+  --wh-neutral-note-border: #2b3849;
+  --wh-neutral-note-accent: #b5c1d1;
+
+  --wh-skeleton: #222b38;
+  --wh-control-solid-bg: #1f5a83;
+  --wh-control-solid-hover: #2d7cb0;
+  --wh-control-solid-text: #eaf4fc;
+}
+
+/* ==========================================================================
+   Evergreen — deep green dark, warmer and lower-contrast than Midnight
+   ========================================================================== */
+
+:root[data-theme="evergreen"] {
+  --wh-brand-50: #0c1e17;
+  --wh-brand-100: #10291f;
+  --wh-brand-200: #16382a;
+  --wh-brand-300: #1d5039;
+  --wh-brand-400: #2a7854;
+  --wh-brand-500: #3fa877;
+  --wh-brand-600: #5cc192;
+  --wh-brand-700: #86d5ae;
+  --wh-brand-800: #b3e6cb;
+  --wh-brand-900: #ddf5e8;
+
+  --wh-surface-0: #0a100d;
+  --wh-surface-1: #101815;
+  --wh-surface-2: #16201c;
+  --wh-surface-inset: #0d1512;
+  --wh-surface-chrome: #070d0b;
+  --wh-surface-chrome-hover: #16241d;
+  --wh-surface-overlay: #16201c;
+  --wh-surface-raised: #101815;
+  --wh-backdrop: rgb(2 8 5 / 70%);
+
+  --wh-text-primary: #dee7e1;
+  --wh-text-secondary: #a2b6ab;
+  --wh-text-muted: #93a89c;
+
+  --wh-border-subtle: #1e2a24;
+  --wh-border-default: #29372f;
+  --wh-border-strong: #3a4a41;
+  --wh-border-chrome: #16241d;
+
+  --wh-link: #6fcb9d;
+  --wh-link-hover: #98ddba;
+  --wh-link-visited: #b6abe5;
+  --wh-focus-ring: #5cc192;
+  --wh-selection-bg: #1d5039;
+  --wh-selection-text: #e6f4ec;
+  --wh-accent-bar: #3fa877;
+
+  --wh-mark-bg: rgb(92 193 146 / 22%);
+
+  --wh-code-surface: #121d18;
+  --wh-code-border: #24332b;
+  --wh-code-text: #cfe6da;
+  --wh-code-inline-surface: #17231d;
+
+  --wh-table-head-bg: #16201c;
+  --wh-table-head-text: #98ddba;
+  --wh-table-stripe: #121b17;
+  --wh-table-border: #27352d;
+
+  --wh-neutral-note-bg: #141f1a;
+  --wh-neutral-note-border: #29372f;
+  --wh-neutral-note-accent: #b6c6bc;
+
+  --wh-skeleton: #202d26;
+
+  --wh-control-solid-bg: #1d5039;
+  --wh-control-solid-hover: #2a7854;
+  --wh-control-solid-text: #e6f4ec;
+}
+
+/* ==========================================================================
+   Sepia — warm paper and ink, for long reading
+   ========================================================================== */
+
+:root[data-theme="sepia"] {
+  --wh-brand-50: #fbf3e8;
+  --wh-brand-100: #f4e4cf;
+  --wh-brand-200: #e9cca8;
+  --wh-brand-300: #d9ac78;
+  --wh-brand-400: #c2884b;
+  --wh-brand-500: #a8642a;
+  --wh-brand-600: #8d5122;
+  --wh-brand-700: #73411c;
+  --wh-brand-800: #5d3418;
+  --wh-brand-900: #4a2a14;
+
+  --wh-surface-0: #fbf6ed;
+  --wh-surface-1: #f4ecdd;
+  --wh-surface-2: #eae0cc;
+  --wh-surface-inset: #f2e9d8;
+  --wh-surface-chrome: #2e2418;
+  --wh-surface-chrome-hover: #43341f;
+  --wh-surface-overlay: #fbf6ed;
+  --wh-surface-raised: #fffcf6;
+  --wh-backdrop: rgb(38 28 16 / 55%);
+
+  --wh-text-primary: #2f2620;
+  --wh-text-secondary: #574a3d;
+  --wh-text-muted: #756554;
+  --wh-text-on-chrome: #f4ecdd;
+  --wh-text-on-chrome-muted: #c3b49c;
+
+  --wh-border-subtle: #e6dbc6;
+  --wh-border-default: #d8c9ae;
+  --wh-border-strong: #bda98a;
+  --wh-border-chrome: #4a3a24;
+
+  --wh-link: #8d5122;
+  --wh-link-hover: #a8642a;
+  --wh-link-visited: #7a4a6a;
+  --wh-focus-ring: #a8642a;
+  --wh-selection-bg: #ecd7b4;
+  --wh-selection-text: #4a2a14;
+  --wh-accent-bar: #a8642a;
+
+  --wh-mark-bg: rgb(168 100 42 / 18%);
+
+  --wh-code-surface: #f3ead8;
+  --wh-code-border: #e0d2b8;
+  --wh-code-text: #4a3a24;
+  --wh-code-inline-surface: #efe4cf;
+
+  --wh-table-head-bg: #f0e5d0;
+  --wh-table-head-text: #5d3418;
+  --wh-table-stripe: #f8f2e6;
+  --wh-table-border: #ded0b6;
+
+  --wh-neutral-note-bg: #f4ecdd;
+  --wh-neutral-note-border: #ddcfb6;
+  --wh-neutral-note-accent: #574a3d;
+
+  --wh-skeleton: #e5d8bf;
+  --wh-control-solid-bg: #8d5122;
+  --wh-control-solid-hover: #73411c;
+  --wh-control-solid-text: #fbf6ed;
+
+}
+
+/* ==========================================================================
+   Plum — cool violet on near-white, higher contrast than Daylight
+   ========================================================================== */
+
+:root[data-theme="plum"] {
+  --wh-brand-50: #f7f2fb;
+  --wh-brand-100: #ede1f6;
+  --wh-brand-200: #dcc6ed;
+  --wh-brand-300: #c3a0e0;
+  --wh-brand-400: #a271cd;
+  --wh-brand-500: #7b3fa0;
+  --wh-brand-600: #693588;
+  --wh-brand-700: #572c70;
+  --wh-brand-800: #47255c;
+  --wh-brand-900: #3a1f4b;
+
+  --wh-surface-0: #ffffff;
+  --wh-surface-1: #faf7fd;
+  --wh-surface-2: #f1e9f8;
+  --wh-surface-inset: #f6f0fb;
+  --wh-surface-chrome: #241730;
+  --wh-surface-chrome-hover: #372247;
+  --wh-surface-overlay: #ffffff;
+  --wh-surface-raised: #ffffff;
+  --wh-backdrop: rgb(26 14 36 / 55%);
+
+  --wh-text-primary: #1c1522;
+  --wh-text-secondary: #453a51;
+  --wh-text-muted: #635573;
+  --wh-text-on-chrome: #f1e9f8;
+  --wh-text-on-chrome-muted: #b6a3c6;
+
+  --wh-border-subtle: #ece3f3;
+  --wh-border-default: #dccce8;
+  --wh-border-strong: #bfa8d1;
+  --wh-border-chrome: #3d2750;
+
+  --wh-link: #693588;
+  --wh-link-hover: #7b3fa0;
+  --wh-link-visited: #9b3f6e;
+  --wh-focus-ring: #7b3fa0;
+  --wh-selection-bg: #e4d1f2;
+  --wh-selection-text: #3a1f4b;
+  --wh-accent-bar: #7b3fa0;
+
+  --wh-mark-bg: rgb(123 63 160 / 16%);
+
+  --wh-code-surface: #f8f4fc;
+  --wh-code-border: #e7dcf1;
+  --wh-code-text: #3a1f4b;
+  --wh-code-inline-surface: #f2eaf9;
+
+  --wh-table-head-bg: #f3ebfa;
+  --wh-table-head-text: #47255c;
+  --wh-table-stripe: #fbf8fd;
+  --wh-table-border: #e4d8ef;
+
+  --wh-neutral-note-bg: #f7f4fa;
+  --wh-neutral-note-border: #ded2e9;
+  --wh-neutral-note-accent: #453a51;
+
+  --wh-skeleton: #e7dcf2;
+  --wh-control-solid-bg: #693588;
+  --wh-control-solid-hover: #572c70;
+  --wh-control-solid-text: #ffffff;
+
+}

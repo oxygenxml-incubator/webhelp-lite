@@ -1,0 +1,128 @@
+/*
+ * The troubleshooting topic, print, foreign content, and DITAVAL flags.
+ *
+ * Every rule is scoped to `.wh-topic`. The import order in
+ * `content-bundle.css` is cascade order, so keep this sheet in its place there.
+ */
+
+/* ---------- Troubleshooting topic ---------- */
+
+/*
+ * A troublebody may hold several troubleSolution pairs. Without a rule between
+ * them the cause and remedy sections of two solutions read as one run of prose.
+ */
+.wh-topic .troubleSolution + .troubleSolution {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--wh-border-subtle);
+}
+.wh-topic .troubleSolution + .troubleSolution > :first-child {
+  margin-top: 0;
+}
+
+/* Steps with no generated label (a remedy, a task outside a task topic) are a list. */
+.wh-topic .wh-topic-article section.steps-container:not(:has(> .tasklabel)) {
+  margin: 0 0 1rem;
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  .wh-topic {
+    --wh-measure: 100%;
+    font-size: 11pt;
+  }
+  .wh-topic a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  .wh-topic .note {
+    break-inside: avoid;
+  }
+  .wh-topic table {
+    break-inside: auto;
+  }
+  .wh-topic thead {
+    display: table-header-group;
+  }
+}
+
+/* ---------- Foreign content ---------- */
+
+/* `<foreign>` is a block in a body or a section, and a phrase in a paragraph. */
+.wh-topic .foreign {
+  display: block;
+  margin: 0 0 1rem;
+}
+.wh-topic :is(p, span) .foreign {
+  display: inline;
+  margin: 0;
+}
+
+/* ---------- DITAVAL flags ---------- */
+
+/*
+ * The style tokens of a flag rule (`element-host.jsx` of `core`). `italics` is the
+ * token of the [`<prop>`](https://dita-lang.org/2.0/dita/langRef/ditaval/prop) spec; DITA-OT also reads `italic`.
+ */
+.wh-topic .flag__style--bold { font-weight: var(--wh-weight-strong); }
+.wh-topic :is(.flag__style--italics, .flag__style--italic) { font-style: italic; }
+.wh-topic .flag__style--underline { text-decoration-line: underline; }
+.wh-topic .flag__style--double-underline { text-decoration-line: underline; text-decoration-style: double; }
+.wh-topic .flag__style--overline { text-decoration-line: overline; }
+.wh-topic .flag__style--line-through { text-decoration-line: line-through; }
+.wh-topic .flag__style--underline.flag__style--overline { text-decoration-line: underline overline; }
+
+/*
+ * A change bar at the start edge of a revised element. A block draws it in the
+ * gutter, so its text keeps the x of the column. A phrase can wrap, so it keeps
+ * the bar on its own start edge, with the gap a block has between its bar and
+ * its text.
+ */
+.wh-topic span.flag--changebar {
+  border-inline-start: 3px solid var(--wh-accent-bar);
+  padding-inline-start: calc(0.75rem - 3px);
+}
+.wh-topic .flag--changebar:not(span) {
+  position: relative;
+}
+.wh-topic .flag--changebar:not(span)::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -0.75rem;
+  width: 3px;
+  background: var(--wh-accent-bar);
+}
+
+/* A phrase with a background colour keeps its text off the colour edge. */
+.wh-topic span.flag--backcolor {
+  padding-inline: 0.2em;
+  border-radius: 2px;
+}
+/* A block draws its colour box on the column edges, as a note, a table, and a code block do. */
+.wh-topic .flag--backcolor:not(span) {
+  padding: 0.25rem var(--wh-box-inset);
+  border-radius: var(--wh-radius-xs);
+}
+
+/* The start and end flags keep a space from the flagged text. */
+.wh-topic .ditaval-flag:empty {
+  display: none;
+}
+.wh-topic .ditaval-flag--start {
+  margin-inline-end: 0.35em;
+}
+.wh-topic .ditaval-flag--end {
+  margin-inline-start: 0.35em;
+}
+.wh-topic .ditaval-flag__text {
+  font-size: var(--wh-read-caption);
+  font-weight: var(--wh-weight-strong);
+}
+.wh-topic img.ditaval-flag__image {
+  display: inline;
+  height: 1em;
+  width: auto;
+  vertical-align: -0.125em;
+}
