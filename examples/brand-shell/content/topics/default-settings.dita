@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="default-settings">
+  <title>Default settings</title>
+  <shortdesc>The router uses these values when it is new, and after a factory reset.</shortdesc>
+  <refbody>
+    <properties>
+      <prophead>
+        <proptypehd>Setting</proptypehd>
+        <propvaluehd>Default value</propvaluehd>
+      </prophead>
+      <property>
+        <proptype>Setup page</proptype>
+        <propvalue><filepath>http://lumen.home</filepath> or
+            <filepath>192.168.8.1</filepath></propvalue>
+      </property>
+      <property>
+        <proptype>Network name</proptype>
+        <propvalue>On the setup card and on the label under the router</propvalue>
+      </property>
+      <property>
+        <proptype>Wi-Fi password</proptype>
+        <propvalue>On the setup card and on the label under the router</propvalue>
+      </property>
+      <property>
+        <proptype>Local address range</proptype>
+        <propvalue><codeph>192.168.8.2</codeph> to <codeph>192.168.8.254</codeph></propvalue>
+      </property>
+      <property>
+        <proptype>Guest network</proptype>
+        <propvalue>Off</propvalue>
+      </property>
+      <property>
+        <proptype>Automatic updates</proptype>
+        <propvalue>On, between 02:00 and 04:00</propvalue>
+      </property>
+    </properties>
+  </refbody>
+</reference>

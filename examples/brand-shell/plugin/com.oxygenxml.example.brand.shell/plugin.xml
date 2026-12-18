@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A WebHelp Lite customization: the pages of the Lumen Router User Guide carry
+  the site shell of the invented company Halden Systems.
+-->
+<plugin id="com.oxygenxml.example.brand.shell">
+  <require plugin="com.oxygenxml.webhelp.lite"/>
+  <feature extension="com.oxygenxml.webhelp.lite.contribution" file="webhelp-lite/contribution.xml"/>
+</plugin>

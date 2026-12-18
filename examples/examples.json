@@ -14,6 +14,20 @@
     "preview": "screenshots/topic-1440.png"
   },
   {
+    "folder": "brand-shell",
+    "kind": "shell",
+    "title": "Company site shell",
+    "summary": "A router manual inside a company site shell: a branded header and footer, a cookie notice that remembers the choice, and a product portal landing page.",
+    "maps": [
+      {
+        "input": "content/lumen-router.ditamap",
+        "output": "."
+      }
+    ],
+    "open": "index.html",
+    "preview": "screenshots/landing-1440.png"
+  },
+  {
     "folder": "positron-pricing",
     "kind": "content",
     "title": "Interactive rate table",

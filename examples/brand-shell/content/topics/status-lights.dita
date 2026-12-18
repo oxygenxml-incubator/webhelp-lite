@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="status-lights">
+  <title>Status lights</title>
+  <shortdesc>The light on the front of the router shows what the router does.</shortdesc>
+  <refbody>
+    <table>
+      <title>Status light colours</title>
+      <tgroup cols="2">
+        <colspec colname="light" colwidth="1*"/>
+        <colspec colname="meaning" colwidth="2*"/>
+        <thead>
+          <row>
+            <entry>Light</entry>
+            <entry>Meaning</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>Flashing white</entry>
+            <entry>The router starts.</entry>
+          </row>
+          <row>
+            <entry>Solid white</entry>
+            <entry>The router is connected to the internet.</entry>
+          </row>
+          <row>
+            <entry>Flashing blue</entry>
+            <entry>The router installs a firmware update. Do not turn it off.</entry>
+          </row>
+          <row>
+            <entry>Solid amber</entry>
+            <entry>The router has no internet connection. See <xref href="no-internet.dita"
+              />.</entry>
+          </row>
+          <row>
+            <entry>Flashing amber</entry>
+            <entry>The router resets to the factory settings.</entry>
+          </row>
+          <row>
+            <entry>Off</entry>
+            <entry>The router has no power, or the light is off in the settings.</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </refbody>
+</reference>

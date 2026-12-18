@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="parental-controls">
+  <title>Parental controls</title>
+  <shortdesc>Parental controls limit when and how a person's devices use the
+    internet.</shortdesc>
+  <conbody>
+    <p>You make a profile for each person, and you add the devices of that person to the profile.
+      The rules of the profile then apply to all of its devices.</p>
+    <note type="important">Parental controls apply only to devices on your Lumen network. A phone
+      on mobile data does not follow the rules.</note>
+    <section>
+      <title>Rules of a profile</title>
+      <ul>
+        <li><b>Schedule</b>: the hours when the devices can use the internet.</li>
+        <li><b>Content filter</b>: blocks categories of websites, for example gambling.</li>
+        <li><b>Pause</b>: stops the internet on all devices of the profile at once.</li>
+      </ul>
+    </section>
+  </conbody>
+</concept>

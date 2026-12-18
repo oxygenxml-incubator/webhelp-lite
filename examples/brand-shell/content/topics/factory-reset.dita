@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="factory-reset">
+  <title>Reset the router to the factory settings</title>
+  <shortdesc>A reset deletes all your settings and starts the router as new.</shortdesc>
+  <taskbody>
+    <prereq>
+      <note type="caution">A reset deletes your Wi-Fi name, your password, the guest network, and
+        the parental control profiles. You must set up the router again.</note>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Make sure that the router is on.</cmd>
+      </step>
+      <step>
+        <cmd>Push and hold the <uicontrol>Reset</uicontrol> button on the back panel for 10 seconds.
+          Use a paper clip.</cmd>
+        <stepresult>
+          <p>The status light flashes amber.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Release the button, and wait until the status light shows solid white.</cmd>
+      </step>
+    </steps>
+    <result>
+      <p>The router uses the <xref href="default-settings.dita">default settings</xref> again.
+        Continue with <xref href="set-up-the-router.dita"/>.</p>
+    </result>
+  </taskbody>
+</task>

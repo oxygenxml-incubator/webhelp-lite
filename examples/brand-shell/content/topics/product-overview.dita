@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="product-overview">
+  <title>Lumen Router at a glance</title>
+  <shortdesc>Lumen Router connects the devices in your home to the internet over Wi-Fi and
+    Ethernet.</shortdesc>
+  <conbody>
+    <p>Lumen Router is a dual-band Wi-Fi 6 router for homes and small offices. It connects to the
+      modem of your internet provider and makes one wireless network for all your devices.</p>
+    <p>To start, see <xref href="set-up-the-router.dita"/>.</p>
+    <section>
+      <title>What is in the box</title>
+      <ul>
+        <li>The Lumen Router.</li>
+        <li>A 12 V power adapter.</li>
+        <li>A 1.5 m Ethernet cable.</li>
+        <li>A setup card with the default network name and password.</li>
+      </ul>
+    </section>
+    <section>
+      <title>Ports on the back panel</title>
+      <dl>
+        <dlentry>
+          <dt>WAN</dt>
+          <dd>Connects the router to the modem. The port is blue.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>LAN 1 to LAN 3</dt>
+          <dd>Connect wired devices, for example a desktop computer or a game console.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>USB</dt>
+          <dd>Shares a USB drive with the devices on the network.</dd>
+        </dlentry>
+      </dl>
+    </section>
+  </conbody>
+</concept>

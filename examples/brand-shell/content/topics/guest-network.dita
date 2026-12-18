@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="guest-network">
+  <title>Turn on the guest network</title>
+  <shortdesc>Give visitors internet access without access to your own devices.</shortdesc>
+  <taskbody>
+    <context>
+      <p>A device on the guest network can use the internet. It cannot see your computers, your
+        printer, or the USB drive.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Open <filepath>http://lumen.home</filepath> and sign in.</cmd>
+      </step>
+      <step>
+        <cmd>Select <menucascade>
+            <uicontrol>Settings</uicontrol>
+            <uicontrol>Guest network</uicontrol>
+          </menucascade>.</cmd>
+      </step>
+      <step>
+        <cmd>Turn on <uicontrol>Guest network</uicontrol>.</cmd>
+      </step>
+      <step>
+        <cmd>Optional: set a time limit.</cmd>
+        <info>
+          <p>The guest network turns off when the time ends. The default is 24 hours.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Select <uicontrol>Save</uicontrol>.</cmd>
+        <stepresult>
+          <p>The page shows the guest network name, its password, and a QR code that a phone can
+            scan.</p>
+        </stepresult>
+      </step>
+    </steps>
+  </taskbody>
+</task>

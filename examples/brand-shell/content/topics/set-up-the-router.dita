@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="set-up-the-router">
+  <title>Set up the router</title>
+  <shortdesc>Connect the router to your modem and open the setup page in a browser.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Keep the setup card near you. It shows the default network name and password.</p>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Turn off the modem.</cmd>
+      </step>
+      <step>
+        <cmd>Connect the Ethernet cable from the modem to the blue <uicontrol>WAN</uicontrol> port of
+          the router.</cmd>
+      </step>
+      <step>
+        <cmd>Turn on the modem, and wait two minutes.</cmd>
+      </step>
+      <step>
+        <cmd>Connect the power adapter to the router.</cmd>
+        <stepresult>
+          <p>The status light flashes white while the router starts. After about one minute, it
+            shows solid white.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>On your computer or phone, connect to the network name on the setup card.</cmd>
+      </step>
+      <step>
+        <cmd>In a browser, go to <filepath>http://lumen.home</filepath>, and follow the
+          instructions on the screen.</cmd>
+        <info>
+          <note type="tip">If the page does not open, type the address of the router,
+              <filepath>192.168.8.1</filepath>, instead.</note>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>The router is connected to the internet, and your new Wi-Fi network is ready.</p>
+    </result>
+  </taskbody>
+</task>

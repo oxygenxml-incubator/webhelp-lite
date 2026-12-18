@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map xml:lang="en-US">
+  <title>Lumen Router User Guide</title>
+  <topichead navtitle="Get started">
+    <topicref href="topics/product-overview.dita"/>
+    <topicref href="topics/set-up-the-router.dita"/>
+    <topicref href="topics/status-lights.dita"/>
+  </topichead>
+  <topichead navtitle="Wi-Fi network">
+    <topicref href="topics/wifi-bands.dita"/>
+    <topicref href="topics/change-wifi-password.dita"/>
+    <topicref href="topics/guest-network.dita"/>
+  </topichead>
+  <topichead navtitle="Security">
+    <topicref href="topics/update-firmware.dita"/>
+    <topicref href="topics/parental-controls.dita"/>
+  </topichead>
+  <topichead navtitle="Troubleshooting">
+    <topicref href="topics/no-internet.dita"/>
+    <topicref href="topics/factory-reset.dita"/>
+    <topicref href="topics/default-settings.dita"/>
+  </topichead>
+</map>

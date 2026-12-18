@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="no-internet">
+  <title>Fix a lost internet connection</title>
+  <shortdesc>Do these steps when the status light is solid amber.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>Make sure that the cable from the modem is in the blue <uicontrol>WAN</uicontrol>
+          port.</cmd>
+      </step>
+      <step>
+        <cmd>Disconnect the power from the modem and from the router.</cmd>
+      </step>
+      <step>
+        <cmd>Wait 30 seconds. Then connect the power to the modem.</cmd>
+      </step>
+      <step>
+        <cmd>When the modem shows that it is online, connect the power to the router.</cmd>
+        <stepresult>
+          <p>After about one minute, the status light shows solid white.</p>
+        </stepresult>
+      </step>
+    </steps>
+    <postreq>
+      <p>If the light stays amber, contact your internet provider. The problem can be outside your
+        home. If the provider finds no problem, see <xref href="factory-reset.dita"/>.</p>
+    </postreq>
+  </taskbody>
+</task>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="update-firmware">
+  <title>Update the firmware</title>
+  <shortdesc>Install the latest firmware to get security fixes and new functions.</shortdesc>
+  <taskbody>
+    <context>
+      <p>By default, the router installs updates automatically between 02:00 and 04:00. Use this
+        procedure to install an update now.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Open <filepath>http://lumen.home</filepath> and sign in.</cmd>
+      </step>
+      <step>
+        <cmd>Select <menucascade>
+            <uicontrol>System</uicontrol>
+            <uicontrol>Firmware</uicontrol>
+          </menucascade>.</cmd>
+      </step>
+      <step>
+        <cmd>Select <uicontrol>Check for updates</uicontrol>.</cmd>
+      </step>
+      <step>
+        <cmd>If an update is available, select <uicontrol>Install</uicontrol>.</cmd>
+        <info>
+          <note type="warning">Do not disconnect the power while the status light flashes blue. An
+            interrupted update can make the router unusable.</note>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>The router restarts. The <uicontrol>Firmware</uicontrol> page shows the new version
+        number.</p>
+    </result>
+  </taskbody>
+</task>

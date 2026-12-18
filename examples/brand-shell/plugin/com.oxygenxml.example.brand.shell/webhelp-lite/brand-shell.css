@@ -1,0 +1,480 @@
+/*
+ * Halden Systems site shell. Halden Systems is an invented company.
+ *
+ *   #10232a  shell ink: header, footer       #0e6e6a  brand teal (light themes)
+ *   #5fd4c4  brand teal on the dark shell     #f2b43c  lamp amber of the logo
+ *
+ * The header and the footer keep the dark shell in every theme. The page
+ * between them follows the theme.
+ */
+
+/* ---------- Design tokens ---------- */
+
+:root {
+  --hs-ink: #10232a;
+  --hs-ink-2: #183340;
+  --hs-on-ink: #dce8eb;
+  --hs-on-ink-muted: #9db4ba;
+  --hs-teal-on-ink: #5fd4c4;
+  --hs-amber: #f2b43c;
+  --hs-tint: #e7f4f2;
+  --wh-header-height: 4rem;
+}
+
+:root,
+:root[data-theme="daylight"],
+:root[data-theme="sepia"],
+:root[data-theme="plum"] {
+  --wh-brand-50: #e7f4f2;
+  --wh-brand-100: #c5e6e1;
+  --wh-brand-200: #93d0c7;
+  --wh-brand-300: #5cb6aa;
+  --wh-brand-400: #2e9a8d;
+  --wh-brand-500: #138276;
+  --wh-brand-600: #0e6e6a;
+  --wh-brand-700: #0b5754;
+  --wh-brand-800: #08423f;
+  --wh-brand-900: #052d2b;
+  --wh-control-solid-bg: #0e6e6a;
+  --wh-control-solid-hover: #0b5754;
+  --wh-control-solid-text: #ffffff;
+  --wh-link: #0b6d69;
+  --wh-link-hover: #08423f;
+  --wh-focus-ring: #138276;
+  --wh-accent-bar: #0e6e6a;
+}
+
+:root[data-theme="midnight"],
+:root[data-theme="evergreen"] {
+  --hs-tint: rgb(95 212 196 / 12%);
+  --wh-link: #7fdccf;
+  --wh-link-hover: #b2ece4;
+  --wh-focus-ring: #5fd4c4;
+  --wh-accent-bar: #5fd4c4;
+  --wh-control-solid-bg: #5fd4c4;
+  --wh-control-solid-hover: #8ee2d6;
+  --wh-control-solid-text: #062a26;
+}
+
+/* ---------- Buttons ---------- */
+
+.hs-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: var(--wh-radius-pill);
+  background: var(--wh-control-solid-bg);
+  color: var(--wh-control-solid-text) !important;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.hs-button:hover {
+  background: var(--wh-control-solid-hover);
+}
+
+/* On the dark shell the button keeps the bright teal in every theme. */
+.hs-header .hs-button {
+  background: var(--hs-teal-on-ink);
+  color: var(--hs-ink) !important;
+}
+
+.hs-header .hs-button:hover {
+  background: #8ee2d6;
+}
+
+/* ---------- Header ---------- */
+
+.hs-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--wh-z-header);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: var(--wh-header-height);
+  padding-inline: 1.5rem;
+  border-bottom: 3px solid var(--hs-amber);
+  background: var(--hs-ink);
+  color: var(--hs-on-ink);
+  /* The rail trigger reads these through its Tailwind classes. */
+  --wh-text-on-chrome: var(--hs-on-ink);
+  --wh-surface-chrome-hover: var(--hs-ink-2);
+}
+
+.hs-logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.55rem;
+  color: #ffffff;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.hs-logo__mark {
+  width: 2rem;
+  height: 2rem;
+  color: var(--hs-amber);
+}
+
+.hs-logo__name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.hs-logo__docs {
+  padding-inline-start: 0.6rem;
+  border-inline-start: 1px solid #3b5662;
+  color: var(--hs-on-ink-muted);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.hs-header__nav {
+  display: flex;
+  gap: 1.5rem;
+  margin-inline-start: auto;
+  font-size: 0.9rem;
+}
+
+.hs-header__nav a {
+  color: var(--hs-on-ink);
+  text-decoration: none;
+}
+
+.hs-header__nav a:hover {
+  color: var(--hs-teal-on-ink);
+}
+
+.hs-header a:focus-visible,
+.hs-footer a:focus-visible,
+.hs-footer button:focus-visible {
+  outline: 2px solid var(--hs-teal-on-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Footer ---------- */
+
+.hs-footer {
+  margin-top: auto;
+  border-top: 3px solid var(--hs-amber);
+  background: var(--hs-ink);
+  color: var(--hs-on-ink-muted);
+  font-size: 0.875rem;
+}
+
+.hs-footer__inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 2rem;
+  max-width: var(--wh-shell-max);
+  margin-inline: auto;
+  padding: 2.5rem 1.5rem 2rem;
+}
+
+.hs-footer__brand p {
+  margin: 0.75rem 0 0;
+}
+
+.hs-footer__column h2 {
+  margin: 0 0 0.75rem;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.hs-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hs-footer__column li + li {
+  margin-top: 0.5rem;
+}
+
+.hs-footer a,
+.hs-footer button {
+  color: var(--hs-on-ink);
+  text-decoration: none;
+}
+
+.hs-footer a:hover,
+.hs-footer button:hover {
+  color: var(--hs-teal-on-ink);
+  text-decoration: underline;
+}
+
+.hs-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  max-width: var(--wh-shell-max);
+  margin-inline: auto;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-top: 1px solid #2a4450;
+  font-size: 0.8125rem;
+}
+
+.hs-footer__legal p {
+  margin: 0;
+}
+
+.hs-footer__legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.hs-footer__legal button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Cookie notice ---------- */
+
+.hs-cookie {
+  position: fixed;
+  inset-inline: 1rem;
+  bottom: 1rem;
+  z-index: var(--wh-z-dialog);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid #2a4450;
+  border-radius: var(--wh-radius-lg);
+  background: var(--hs-ink);
+  box-shadow: var(--wh-shadow-3);
+  color: var(--hs-on-ink);
+  font-size: 0.875rem;
+}
+
+.hs-cookie p {
+  flex: 1 1 20rem;
+  margin: 0;
+}
+
+.hs-cookie__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hs-cookie .hs-button {
+  background: var(--hs-teal-on-ink);
+  color: var(--hs-ink) !important;
+}
+
+.hs-cookie__secondary {
+  padding: 0.5rem 1rem;
+  border: 1px solid #3b5662;
+  border-radius: var(--wh-radius-pill);
+  background: transparent;
+  color: var(--hs-on-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hs-cookie__secondary:hover {
+  border-color: var(--hs-teal-on-ink);
+}
+
+.hs-cookie button:focus-visible {
+  outline: 2px solid var(--hs-amber);
+  outline-offset: 2px;
+}
+
+/* ---------- Landing page ---------- */
+
+/* The landing areas get no reading styles, so they set the body type of the topic pages. */
+.hs-hero,
+.hs-cards {
+  font-size: var(--wh-read-body);
+  line-height: var(--wh-leading-normal);
+}
+
+.hs-hero {
+  margin-block: 0;
+  padding: 2.5rem;
+  border-radius: var(--wh-radius-lg);
+  background:
+    radial-gradient(circle at 85% 20%, rgb(242 180 60 / 30%), transparent 40%),
+    linear-gradient(135deg, var(--hs-ink), #0e4a4c);
+  color: var(--hs-on-ink);
+}
+
+.hs-hero__eyebrow {
+  margin: 0 0 1rem;
+  color: var(--hs-amber);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hs-hero__title {
+  margin: 0 0 0.75rem;
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.hs-hero__lede {
+  max-width: 36rem;
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.hs-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.hs-hero .hs-button {
+  background: var(--hs-teal-on-ink);
+  color: var(--hs-ink) !important;
+}
+
+.hs-hero__link {
+  color: var(--hs-on-ink);
+}
+
+.hs-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.25rem;
+  margin-block: 0;
+}
+
+.hs-card {
+  padding: 1.5rem;
+  border: 1px solid var(--wh-border-default);
+  border-radius: var(--wh-radius-lg);
+  background: var(--wh-surface-0);
+}
+
+.hs-card:hover {
+  border-color: var(--wh-brand-400);
+}
+
+.hs-card__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.5rem;
+  border-radius: var(--wh-radius-md);
+  background: var(--hs-tint);
+  fill: none;
+  stroke: var(--wh-link);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hs-card__title {
+  margin: 1rem 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: var(--wh-weight-strong);
+  letter-spacing: -0.016em;
+  line-height: var(--wh-leading-tight);
+}
+
+.hs-card__title a {
+  color: var(--wh-text-primary);
+  text-decoration: none;
+}
+
+.hs-card__title a:hover {
+  color: var(--wh-link);
+}
+
+.hs-card__pages {
+  font-size: 0.9rem;
+}
+
+.hs-card__pages li + li {
+  margin-top: 0.4rem;
+}
+
+.hs-card__pages a {
+  color: var(--wh-link);
+  text-decoration: underline 1px color-mix(in srgb, var(--wh-link) 70%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.hs-card__pages a:hover {
+  color: var(--wh-link-hover);
+  text-decoration-color: currentcolor;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 899px) {
+  .hs-header__nav {
+    display: none;
+  }
+
+  .hs-header .hs-button {
+    margin-inline-start: auto;
+  }
+}
+
+@media (max-width: 599px) {
+  .hs-header {
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .hs-logo__docs {
+    display: none;
+  }
+
+  .hs-header .hs-button {
+    padding: 0.4rem 0.8rem;
+  }
+
+  .hs-hero {
+    padding: 1.5rem;
+  }
+
+  .hs-hero__title {
+    font-size: 2rem;
+  }
+
+  .hs-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hs-footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .hs-cookie {
+    inset-inline: 0.5rem;
+    bottom: 0.5rem;
+  }
+}

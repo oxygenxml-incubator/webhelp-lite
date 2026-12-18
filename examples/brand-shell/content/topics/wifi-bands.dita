@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="wifi-bands">
+  <title>The 2.4 GHz and 5 GHz bands</title>
+  <shortdesc>The router sends Wi-Fi on two frequency bands. Each band is better for a different
+    use.</shortdesc>
+  <conbody>
+    <p>By default, both bands use one network name. Each device then selects the better band
+      itself. You can give each band its own name in <menucascade>
+        <uicontrol>Settings</uicontrol>
+        <uicontrol>Wi-Fi</uicontrol>
+      </menucascade>.</p>
+    <table>
+      <title>Compare the bands</title>
+      <tgroup cols="3">
+        <thead>
+          <row>
+            <entry/>
+            <entry>2.4 GHz</entry>
+            <entry>5 GHz</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>Range</entry>
+            <entry>Longer. The signal goes through walls better.</entry>
+            <entry>Shorter.</entry>
+          </row>
+          <row>
+            <entry>Speed</entry>
+            <entry>Up to 574 Mbps.</entry>
+            <entry>Up to 2402 Mbps.</entry>
+          </row>
+          <row>
+            <entry>Good for</entry>
+            <entry>Smart plugs, cameras, and devices far from the router.</entry>
+            <entry>Video, games, and large downloads near the router.</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <note>Some older devices can use only the 2.4 GHz band.</note>
+  </conbody>
+</concept>
