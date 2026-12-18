@@ -307,6 +307,7 @@ One `TocEntry` has these fields:
 | --- | --- | --- |
 | `id` | `string` | The position of the entry, for example `toc/1/0`. Give it to `expand` and `collapse`. |
 | `title` | `string` | The navigation title. |
+| `summary` | `string` or `null` | The `<shortdesc>` of the topic reference in the map, or of its topic. `null` when neither has one. The default landing cards show it. |
 | `href` | `string` or `null` | The route of the topic. An entry with no link, such as a `<topichead>`, gets the `href` of the first entry below it that has a link. |
 | `topicPath` | `string` or `null` | The topic file. It is `null` for an entry that is not a topic page, such as a `<topichead>` or an external link. |
 | `depth` | `number` | `0` for a root entry. |

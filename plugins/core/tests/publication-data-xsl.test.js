@@ -18,6 +18,8 @@ const STYLESHEET = path.resolve(__dirname, '../dita-ot/xsl/publication-data.xsl'
 
 const MAP = `<map class="- map/map "><title class="- topic/title ">Guide</title>
   <topicref class="- map/topicref " href="topics/a.dita" navtitle="A">
+    <topicmeta class="- map/topicmeta "><shortdesc class="- map/shortdesc ">Install
+      the tool.</shortdesc></topicmeta>
     <topicref class="- map/topicref " href="../resources/manual.pdf" format="pdf" navtitle="Manual"/>
   </topicref>
   <topicref class="- map/topicref " href="https://example.com/" format="html" scope="external" navtitle="Vendor"/>
@@ -51,9 +53,10 @@ describeWithDitaOt('publication-data.xsl', () => {
 
   it('gives each TOC entry the format and the scope of its own topic reference', () => {
     const [topic, vendor] = publication.toc;
-    expect(topic).toMatchObject({ title: 'A', href: 'topics/a.dita', format: 'dita', scope: 'local' });
+    expect(topic).toMatchObject({ title: 'A', href: 'topics/a.dita', format: 'dita', scope: 'local', summary: 'Install the tool.' });
     expect(topic.children[0]).toMatchObject({ title: 'Manual', href: '../resources/manual.pdf', format: 'pdf', scope: 'local' });
     expect(vendor).toMatchObject({ title: 'Vendor', href: 'https://example.com/', format: 'html', scope: 'external' });
+    expect(vendor.summary ?? null).toBeNull();
   });
 
   it('writes a page for the DITA topic only', () => {

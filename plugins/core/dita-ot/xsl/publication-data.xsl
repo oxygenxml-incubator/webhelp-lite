@@ -36,9 +36,14 @@
 
   {
     "title": "<map title>",
-    "toc": [ { "title", "href", "format", "scope", "children": [ ... ] } ],
+    "toc": [ { "title", "href", "format", "scope", "summary", "children": [ ... ] } ],
     "pages": [ { "path": "<topic path>", "route": "<HTML path>", "title": "<navigation title>" } ]
   }
+
+  The summary of an entry is the text of the `<shortdesc>` in the `<topicmeta>`
+  of its topic reference, or null. The `mappull` step of DITA-OT copies the
+  short description of a topic into that `<topicmeta>`, so a topic reference
+  with no short description of its own gets the one of its topic.
 
   Every path and route is relative to the root map.
 -->
@@ -134,11 +139,14 @@
     <xsl:param name="item" as="element()"/>
     <xsl:variable name="topicref" select="key('topicref', $item/@data-topicref, $map-document)" as="element()?"/>
     <xsl:variable name="link" select="$item/*:a[1]" as="element()?"/>
+    <xsl:variable name="shortdesc" as="element()?"
+      select="$topicref/*[contains(@class, ' map/topicmeta ')]/*[contains(@class, ' map/shortdesc ')][1]"/>
     <xsl:sequence select="map {
       'title': normalize-space(string-join(($link, $item/*:span), '')),
       'href': if ($link) then string($link/@href) else (),
       'format': string(($topicref/@format, 'dita')[1]),
       'scope': string(($topicref/@scope, 'local')[1]),
+      'summary': if ($shortdesc) then normalize-space($shortdesc) else (),
       'children': array { $item/*:ul/*:li ! dita-ot:toc-entry(.) }
     }"/>
   </xsl:function>

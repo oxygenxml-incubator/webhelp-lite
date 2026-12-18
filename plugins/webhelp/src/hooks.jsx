@@ -26,6 +26,8 @@ import { createContext, useContext, useMemo } from 'react';
  * @property {string} id Stable identity of the position, for React keys and for
  *   the expand and collapse calls.
  * @property {string} title Navigation title of the entry.
+ * @property {string|null} summary The short description of the topic reference
+ *   in the map, or of its topic. Null when neither has one.
  * @property {string|null} href Route of the topic, or the address of an
  *   external or non-DITA entry. An entry with no link, such as a `topichead`,
  *   has the route of the first entry below it that has a link, or null.

@@ -44,6 +44,8 @@ import { StaticResourceUrls } from '../page/addresses.js';
  *   an entry with no link, such as a `topichead`.
  * @property {string} format `@format` of the topic reference, `dita` by default.
  * @property {string} scope `@scope` of the topic reference, `local` by default.
+ * @property {string|null} [summary] The short description of the topic
+ *   reference or of its topic, or null.
  * @property {DitaOtTocEntry[]} children Entries of the next level.
  */
 
@@ -175,6 +177,7 @@ export class DitaOtPublication {
       return {
         id,
         title: entry.title,
+        summary: entry.summary || null,
         href: href ?? children.find((child) => child.href)?.href ?? null,
         topicPath,
         depth,

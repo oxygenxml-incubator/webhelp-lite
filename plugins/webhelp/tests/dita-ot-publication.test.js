@@ -23,7 +23,7 @@ const entry = (title, href, children = [], extra = {}) => ({
 const TOC_TEXT = JSON.stringify({
   title: 'Guide',
   toc: [
-    entry('Install', 'install.dita'),
+    entry('Install', 'install.dita', [], { summary: 'Install the tool.' }),
     entry('Reference', null, [
       entry('Options', 'shared/options.dita#options'),
       entry('Install again', 'install.dita'),
@@ -74,7 +74,7 @@ describe('the TOC functions', () => {
 
   it('gives each local DITA entry its page route and its logical topic path', () => {
     expect(entries[0]).toMatchObject({
-      id: 'toc/0', title: 'Install', href: 'install.html', topicPath: 'guide/install.dita', depth: 0,
+      id: 'toc/0', title: 'Install', summary: 'Install the tool.', href: 'install.html', topicPath: 'guide/install.dita', depth: 0,
     });
     expect(entries[1].children[0]).toMatchObject({
       id: 'toc/1/0', href: 'shared/options.html', topicPath: 'guide/shared/options.dita', depth: 1,
@@ -83,6 +83,10 @@ describe('the TOC functions', () => {
 
   it('links an entry with no link to the first topic below it', () => {
     expect(entries[1]).toMatchObject({ href: 'shared/options.html', topicPath: null, hasChildren: true });
+  });
+
+  it('gives an entry with no short description a null summary', () => {
+    expect(entries[1].summary).toBeNull();
   });
 
   it('keeps an external address, and gives a local non-DITA file its route', () => {

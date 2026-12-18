@@ -160,7 +160,7 @@ function StaticTopicTemplate(props) {
  */
 function StaticLandingTemplate({ header, footer, title, cards, beforeCards = null, afterCards = null, overlay = null, classNames = {} }) {
   const publication = usePublication();
-  const entries = useToc().tree.map((entry) => ({ id: entry.id, title: entry.title, href: entry.href }));
+  const entries = useToc().tree.map((entry) => ({ id: entry.id, title: entry.title, href: entry.href, summary: entry.summary }));
   return (
     <Reading.Root classNames={classNames} recipe={LANDING_READING_RECIPE}>
       <Reading.SkipLink />
