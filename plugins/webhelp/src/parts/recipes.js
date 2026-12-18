@@ -144,7 +144,7 @@ export const OUTLINE_RECIPE = Object.freeze({
 
 /** `Pager` — previous and next in reading order, under the topic body. */
 export const PAGER_RECIPE = Object.freeze({
-  root: 'mt-12 flex flex-col gap-3 border-t border-line-subtle pt-6 sm:flex-row',
+  root: 'wh-print-hidden mt-12 flex flex-col gap-3 border-t border-line-subtle pt-6 sm:flex-row',
   card: [
     'group flex min-w-0 flex-1 items-center gap-3 rounded-md border border-line-subtle bg-surface-0 px-4 py-3',
     'no-underline transition-colors hover:border-brand-300 hover:bg-brand-50',

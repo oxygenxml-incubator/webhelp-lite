@@ -143,6 +143,12 @@ describe('StaticPageTree', () => {
     expect(container.querySelector('[data-scope="pager"]').textContent).toContain('Planting');
   });
 
+  it('hides the pager in print, as the other chrome areas', () => {
+    const container = renderPage();
+
+    expect(container.querySelector('nav[data-scope="pager"]').classList).toContain('wh-print-hidden');
+  });
+
   it('renders the landing template for the page with no route', () => {
     const landing = { ...WATERING_PAGE, routeHref: '', currentPath: '', trail: [], ancestors: [] };
     const container = renderPage({ page: landing, topicState: null });

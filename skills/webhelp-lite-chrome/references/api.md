@@ -354,6 +354,39 @@ branch and moves into it, `ArrowLeft` closes it and moves out, `Home` and `End`
 go to the ends, `Enter` opens the entry, `Space` opens or closes the branch,
 and `*` opens every branch of the level.
 
+### The `Pager` parts
+
+`Pager.Root` reads `useReadingOrder()`. `Pager.RootProvider` takes a `value`
+of the same shape. `Pager.Context` gives that value to a render function.
+
+| Part | Props | Draws |
+| --- | --- | --- |
+| `Pager.Root` | `className`, `children` | A `nav` named "Topic navigation", with the two cards. It draws nothing when the topic has no previous and no next topic, for example on the landing page. |
+| `Pager.Previous` | `className`, `label` (default `Previous`) | A `PartLink` to the previous topic, with the direction label and the topic title. With no previous topic, an empty spacer keeps the next card on its side. |
+| `Pager.Next` | `className`, `label` (default `Next`) | The same for the next topic. |
+
+The anatomy attributes are `data-scope="pager"` and `data-part="previous"` or
+`"next"` on the cards. The spacers have `data-part="previous-spacer"` or
+`"next-spacer"`. The pager has the class `wh-print-hidden`, so a print of a
+topic does not show it.
+
+```jsx
+import { Pager, StaticDefault } from '@oxygenxml/webhelp-lite/skin';
+
+export function TopicTemplate() {
+  return (
+    <StaticDefault.TopicTemplate
+      pager={
+        <Pager.Root>
+          <Pager.Previous label="Back" />
+          <Pager.Next label="Continue" />
+        </Pager.Root>
+      }
+    />
+  );
+}
+```
+
 ### The reading layout
 
 `Reading.Root`, `Reading.Rail`, `Reading.Column`, and `Reading.Aside` own the
