@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="handle-webhooks">
+  <title>Handle webhooks</title>
+  <shortdesc>Paybridge sends an event to your endpoint when a payment changes its status.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>Add an HTTPS endpoint in the dashboard.</cmd>
+      </step>
+      <step>
+        <cmd>Verify the <codeph>Paybridge-Signature</codeph> header of each request.</cmd>
+        <info>
+          <codeblock outputclass="language-javascript">const event = paybridge.webhooks.verify(
+  request.rawBody,
+  request.headers['paybridge-signature'],
+  process.env.PAYBRIDGE_WEBHOOK_SECRET,
+);</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Return status 200 in less than 10 seconds.</cmd>
+        <info>Paybridge sends the event again for 3 days until it gets status 200.</info>
+      </step>
+    </steps>
+  </taskbody>
+</task>

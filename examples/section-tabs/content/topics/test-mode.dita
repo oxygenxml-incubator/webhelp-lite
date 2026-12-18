@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="test-mode">
+  <title>Test mode</title>
+  <shortdesc>A test key makes test payments. A test payment moves no money.</shortdesc>
+  <conbody>
+    <p>Use the test sources to get each result.</p>
+    <simpletable relcolwidth="1* 2*">
+      <sthead>
+        <stentry>Source</stentry>
+        <stentry>Result</stentry>
+      </sthead>
+      <strow>
+        <stentry><codeph>card_test_visa</codeph></stentry>
+        <stentry>The payment succeeds.</stentry>
+      </strow>
+      <strow>
+        <stentry><codeph>card_test_declined</codeph></stentry>
+        <stentry>The bank declines the payment.</stentry>
+      </strow>
+      <strow>
+        <stentry><codeph>card_test_3ds</codeph></stentry>
+        <stentry>The customer must confirm the payment.</stentry>
+      </strow>
+    </simpletable>
+  </conbody>
+</concept>

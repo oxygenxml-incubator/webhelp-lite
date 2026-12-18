@@ -1,0 +1,241 @@
+/*
+ * Section tabs: a header with one tab for each top-level section, a rail
+ * title, and the section cards of the landing page. The colours come from the
+ * WebHelp design tokens, so every theme applies.
+ */
+
+:root {
+  /* Below lg the tabs take a second row of the header. */
+  --wh-header-height: 6.25rem;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --wh-header-height: 3.75rem;
+  }
+}
+
+/* ---------- Header ---------- */
+
+.st-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--wh-z-header);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  column-gap: 2rem;
+  height: var(--wh-header-height);
+  padding: 0 1.25rem;
+  background: var(--wh-surface-0);
+  border-bottom: 1px solid var(--wh-border-default);
+  color: var(--wh-text-primary);
+}
+
+.st-header__brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3.75rem;
+}
+
+.st-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--wh-text-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.st-wordmark:hover {
+  text-decoration: none;
+}
+
+.st-wordmark__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-control-solid-bg);
+  color: var(--wh-control-solid-text);
+  font-size: 0.95rem;
+}
+
+.st-wordmark__docs {
+  font-weight: 400;
+  color: var(--wh-text-muted);
+}
+
+/* ---------- Tabs ---------- */
+
+.st-tabs {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.st-tabs__list {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.st-tabs__list > li {
+  display: flex;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.st-tabs__tab {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  border-bottom: 2px solid transparent;
+  color: var(--wh-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.st-tabs__tab:hover {
+  color: var(--wh-text-primary);
+  text-decoration: none;
+  border-bottom-color: var(--wh-border-default);
+}
+
+.st-tabs__tab:focus-visible {
+  outline: 2px solid var(--wh-focus-ring);
+  outline-offset: -2px;
+}
+
+.st-tabs__tab[aria-current] {
+  color: var(--wh-brand-600);
+  border-bottom-color: var(--wh-brand-600);
+}
+
+/* Below lg the tabs are a second row that scrolls on its own. */
+@media (max-width: 1023.98px) {
+  .st-header {
+    padding: 0 0.75rem;
+  }
+
+  .st-tabs {
+    flex-basis: 100%;
+    height: 2.5rem;
+    margin: 0 -0.75rem;
+    border-top: 1px solid var(--wh-border-subtle);
+  }
+
+  .st-tabs__list {
+    padding: 0 0.25rem;
+    /* A fade at the end tells the reader that more tabs follow. */
+    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+  }
+}
+
+/* ---------- Rail ---------- */
+
+.st-rail__title {
+  margin: 0 0 0.5rem;
+  padding: 0 0.75rem;
+  color: var(--wh-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The drawer header of Reading.Rail shows the title below lg. */
+@media (max-width: 1023.98px) {
+  .st-rail__title {
+    display: none;
+  }
+}
+
+/* ---------- Landing ---------- */
+
+/*
+ * Set only margin-block on a child of the landing column: the column owns the
+ * inline margins of its children.
+ */
+
+.st-lede {
+  margin-block: 0 1rem;
+  color: var(--wh-text-secondary);
+  font-size: 1.1rem;
+}
+
+.st-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+.st-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 1px solid var(--wh-border-default);
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-surface-1);
+}
+
+.st-card__title {
+  color: var(--wh-text-primary);
+  font-size: 1.15rem;
+  font-weight: var(--wh-weight-strong);
+  letter-spacing: -0.016em;
+  line-height: var(--wh-leading-tight);
+  text-wrap: balance;
+}
+
+.st-card__title a:hover {
+  color: var(--wh-link-hover);
+}
+
+.st-card__summary {
+  margin-top: 0.5rem;
+  color: var(--wh-text-secondary);
+  font-size: 0.9rem;
+}
+
+.st-card__topics {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--wh-border-subtle);
+  font-size: 0.9rem;
+}
+
+.st-card__topics a,
+.st-card__more {
+  color: var(--wh-link);
+}
+
+.st-card__topics a:hover {
+  color: var(--wh-link-hover);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.2em;
+}
+
+.st-card__more:hover {
+  text-decoration: underline;
+}
+
+.st-card__more {
+  margin-top: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+}

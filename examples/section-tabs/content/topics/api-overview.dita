@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="api-overview">
+  <title>API overview</title>
+  <shortdesc>The base URL, the authentication, and the format of all endpoints.</shortdesc>
+  <refbody>
+    <properties>
+      <prophead>
+        <proptypehd>Item</proptypehd>
+        <propvaluehd>Value</propvaluehd>
+      </prophead>
+      <property>
+        <proptype>Base URL</proptype>
+        <propvalue><codeph>https://api.paybridge.example/v2</codeph></propvalue>
+      </property>
+      <property>
+        <proptype>Authentication</proptype>
+        <propvalue>HTTP Basic, with the secret key as the user name</propvalue>
+      </property>
+      <property>
+        <proptype>Amounts</proptype>
+        <propvalue>Integers in the smallest unit of the currency, for example cents</propvalue>
+      </property>
+    </properties>
+  </refbody>
+</reference>

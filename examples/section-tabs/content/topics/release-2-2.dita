@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="release-2-2">
+  <title>Version 2.2</title>
+  <shortdesc>Released on 2026-05-12.</shortdesc>
+  <conbody>
+    <ul>
+      <li>New: bank account sources for SEPA Direct Debit.</li>
+      <li>Deprecated: the <codeph>charge</codeph> object of version 1. Use the
+        <codeph>payment</codeph> object.</li>
+    </ul>
+  </conbody>
+</concept>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="create-payment">
+  <title>Create a payment</title>
+  <shortdesc><codeph>POST /v2/payments</codeph> creates a payment and charges the source.</shortdesc>
+  <refbody>
+    <properties>
+      <prophead>
+        <proptypehd>Parameter</proptypehd>
+        <propvaluehd>Type</propvaluehd>
+        <propdeschd>Description</propdeschd>
+      </prophead>
+      <property>
+        <proptype><codeph>amount</codeph></proptype>
+        <propvalue>integer</propvalue>
+        <propdesc>Required. The amount in the smallest unit of the currency.</propdesc>
+      </property>
+      <property>
+        <proptype><codeph>currency</codeph></proptype>
+        <propvalue>string</propvalue>
+        <propdesc>Required. A three-letter ISO currency code in lowercase.</propdesc>
+      </property>
+      <property>
+        <proptype><codeph>capture</codeph></proptype>
+        <propvalue>boolean</propvalue>
+        <propdesc>Optional. Set it to <codeph>false</codeph> to capture the payment later. The
+          default is <codeph>true</codeph>.</propdesc>
+      </property>
+    </properties>
+  </refbody>
+</reference>

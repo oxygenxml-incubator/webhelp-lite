@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="introduction">
+  <title>Introduction to Paybridge</title>
+  <shortdesc>Paybridge is a payments API. Your server sends a request, and Paybridge charges a card
+    or a bank account.</shortdesc>
+  <conbody>
+    <p>Paybridge has one REST API for all payment methods. Each request uses JSON and HTTPS. Each
+      response has a JSON body and a standard HTTP status code.</p>
+    <note>This site documents version 2 of the API. Version 1 stops on 2027-06-30.</note>
+    <section id="parts">
+      <title>The parts of an integration</title>
+      <ul>
+        <li><b>Your server</b> keeps the secret API key and creates the payments.</li>
+        <li><b>Your checkout page</b> collects the card details with the Paybridge form. The card
+          number never goes to your server.</li>
+        <li><b>Your webhook endpoint</b> receives the events. An event tells you that a payment
+          changed its status.</li>
+      </ul>
+    </section>
+  </conbody>
+</concept>

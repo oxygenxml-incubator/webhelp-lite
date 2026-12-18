@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="errors-and-retries">
+  <title>Errors and retries</title>
+  <shortdesc>The HTTP status code tells you if you can send a request again.</shortdesc>
+  <refbody>
+    <simpletable relcolwidth="1* 3*">
+      <sthead>
+        <stentry>Status</stentry>
+        <stentry>What to do</stentry>
+      </sthead>
+      <strow>
+        <stentry>400, 402</stentry>
+        <stentry>Do not send the request again. Correct the request, or ask for another card.</stentry>
+      </strow>
+      <strow>
+        <stentry>409</stentry>
+        <stentry>Another request with the same idempotency key is in progress. Wait one second.</stentry>
+      </strow>
+      <strow>
+        <stentry>429, 5xx</stentry>
+        <stentry>Send the request again with the same idempotency key. Wait longer before each
+          attempt.</stentry>
+      </strow>
+    </simpletable>
+  </refbody>
+</reference>

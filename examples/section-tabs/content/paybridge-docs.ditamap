@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map xml:lang="en-US">
+  <title>Paybridge Developer Docs</title>
+  <topichead navtitle="Get started">
+    <topicmeta>
+      <shortdesc>Create an account, get your API keys, and make a first test payment.</shortdesc>
+    </topicmeta>
+    <topicref href="topics/introduction.dita"/>
+    <topicref href="topics/quickstart.dita"/>
+    <topicref href="topics/api-keys.dita"/>
+    <topicref href="topics/test-mode.dita"/>
+  </topichead>
+  <topichead navtitle="Guides">
+    <topicmeta>
+      <shortdesc>Build a checkout, receive webhook events, and send requests again with no second charge.</shortdesc>
+    </topicmeta>
+    <topicref href="topics/accept-a-payment.dita"/>
+    <topicref href="topics/handle-webhooks.dita"/>
+    <topicref href="topics/idempotent-requests.dita"/>
+    <topicref href="topics/errors-and-retries.dita"/>
+  </topichead>
+  <topichead navtitle="API reference">
+    <topicmeta>
+      <shortdesc>The endpoints, the parameters, and the objects of version 2 of the API.</shortdesc>
+    </topicmeta>
+    <topicref href="topics/api-overview.dita"/>
+    <topicref href="topics/payments.dita">
+      <topicref href="topics/create-payment.dita"/>
+      <topicref href="topics/capture-payment.dita"/>
+    </topicref>
+    <topicref href="topics/refunds.dita"/>
+  </topichead>
+  <topichead navtitle="Release notes">
+    <topicmeta>
+      <shortdesc>The changes of each version of the API.</shortdesc>
+    </topicmeta>
+    <topicref href="topics/release-2-4.dita"/>
+    <topicref href="topics/release-2-3.dita"/>
+    <topicref href="topics/release-2-2.dita"/>
+  </topichead>
+</map>

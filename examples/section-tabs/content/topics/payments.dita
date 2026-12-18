@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="payments">
+  <title>Payments</title>
+  <shortdesc>A payment object records one charge of a customer.</shortdesc>
+  <refbody>
+    <section>
+    <codeblock outputclass="language-json">{
+  "id": "pay_51GqT8bWm3",
+  "object": "payment",
+  "amount": 2500,
+  "currency": "eur",
+  "status": "succeeded",
+  "captured": true,
+  "created": 1797465600
+}</codeblock>
+    <p>The <codeph>status</codeph> field is <codeph>pending</codeph>, <codeph>requires_action</codeph>,
+      <codeph>succeeded</codeph>, or <codeph>failed</codeph>.</p>
+    </section>
+  </refbody>
+</reference>

@@ -60,6 +60,20 @@
     "preview": "screenshots/topic-1440.png"
   },
   {
+    "folder": "section-tabs",
+    "kind": "shell",
+    "title": "Section tabs",
+    "summary": "Developer docs with one header tab for each top-level section, a table of contents that shows only the current section, and a landing page with section cards.",
+    "maps": [
+      {
+        "input": "content/paybridge-docs.ditamap",
+        "output": "."
+      }
+    ],
+    "open": "index.html",
+    "preview": "screenshots/topic-1440.png"
+  },
+  {
     "folder": "positron-pricing",
     "kind": "content",
     "title": "Interactive rate table",

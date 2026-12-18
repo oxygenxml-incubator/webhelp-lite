@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="refunds">
+  <title>Refunds</title>
+  <shortdesc><codeph>POST /v2/refunds</codeph> gives back all or part of a payment.</shortdesc>
+  <refbody>
+    <section>
+    <codeblock outputclass="language-bash">curl https://api.paybridge.example/v2/refunds \
+  -u pb_test_7Hk2Qm9xVd4Rw1: \
+  -d payment=pay_51GqT8bWm3 \
+  -d amount=500</codeblock>
+    <p>With no <codeph>amount</codeph>, the refund gives back the full payment. The customer sees
+      the money in 5 to 10 business days.</p>
+    </section>
+  </refbody>
+</reference>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="release-2-4">
+  <title>Version 2.4</title>
+  <shortdesc>Released on 2026-11-20.</shortdesc>
+  <conbody>
+    <ul>
+      <li>New: partial capture. The <codeph>amount</codeph> parameter of the capture endpoint.</li>
+      <li>New: the <codeph>refund.failed</codeph> webhook event.</li>
+      <li>Changed: a test payment with <codeph>card_test_3ds</codeph> now returns
+        <codeph>requires_action</codeph>.</li>
+    </ul>
+  </conbody>
+</concept>

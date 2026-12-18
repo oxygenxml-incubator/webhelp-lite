@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="release-2-3">
+  <title>Version 2.3</title>
+  <shortdesc>Released on 2026-08-04.</shortdesc>
+  <conbody>
+    <ul>
+      <li>New: idempotency keys stay valid for 24 hours. Before, they stayed valid for 1 hour.</li>
+      <li>Fixed: a refund of a payment in JPY no longer fails with status 400.</li>
+    </ul>
+  </conbody>
+</concept>

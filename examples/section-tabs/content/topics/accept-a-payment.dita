@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="accept-a-payment">
+  <title>Accept a payment</title>
+  <shortdesc>Create a payment on your server, and confirm it on the checkout page.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>On your server, create a payment with the amount and the currency.</cmd>
+        <info>Paybridge returns a <codeph>client_token</codeph>.</info>
+      </step>
+      <step>
+        <cmd>Give the <codeph>client_token</codeph> to the checkout page.</cmd>
+      </step>
+      <step>
+        <cmd>On the checkout page, confirm the payment with the Paybridge form.</cmd>
+        <info>
+          <codeblock outputclass="language-javascript">const form = paybridge.form('#card');
+const result = await form.confirm(clientToken);
+if (result.status === 'succeeded') showReceipt();</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Wait for the <codeph>payment.succeeded</codeph> event before you ship the order.</cmd>
+      </step>
+    </steps>
+  </taskbody>
+</task>

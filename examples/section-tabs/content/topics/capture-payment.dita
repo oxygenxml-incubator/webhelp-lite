@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="capture-payment">
+  <title>Capture a payment</title>
+  <shortdesc><codeph>POST /v2/payments/{id}/capture</codeph> takes the money of a payment that you
+    created with <codeph>capture=false</codeph>.</shortdesc>
+  <refbody>
+    <section>
+    <codeblock outputclass="language-bash">curl https://api.paybridge.example/v2/payments/pay_51GqT8bWm3/capture \
+  -u pb_test_7Hk2Qm9xVd4Rw1: \
+  -d amount=2000</codeblock>
+    <p>You can capture less than the amount of the payment. Paybridge releases the rest. Capture
+      the payment in 7 days, or the bank cancels it.</p>
+    </section>
+  </refbody>
+</reference>

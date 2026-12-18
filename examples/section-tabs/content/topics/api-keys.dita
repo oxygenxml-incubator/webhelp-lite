@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="api-keys">
+  <title>API keys</title>
+  <shortdesc>Each request carries an API key. The key identifies your account and the mode of the
+    request.</shortdesc>
+  <conbody>
+    <simpletable relcolwidth="1* 2* 3*">
+      <sthead>
+        <stentry>Key</stentry>
+        <stentry>Prefix</stentry>
+        <stentry>Use</stentry>
+      </sthead>
+      <strow>
+        <stentry>Publishable key</stentry>
+        <stentry><codeph>pb_pub_</codeph></stentry>
+        <stentry>In the checkout page. It can only collect card details.</stentry>
+      </strow>
+      <strow>
+        <stentry>Secret key</stentry>
+        <stentry><codeph>pb_live_</codeph>, <codeph>pb_test_</codeph></stentry>
+        <stentry>On your server. It can create payments and refunds.</stentry>
+      </strow>
+    </simpletable>
+    <note type="warning">Do not put a secret key in a mobile app or in a web page. Keep it in the
+      configuration of your server.</note>
+  </conbody>
+</concept>

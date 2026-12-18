@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A WebHelp Lite customization: header tabs for the top-level sections of the
+  map, a table of contents for the current section only, and a landing page
+  with one card for each section.
+-->
+<plugin id="com.oxygenxml.example.section.tabs">
+  <require plugin="com.oxygenxml.webhelp.lite"/>
+  <feature extension="com.oxygenxml.webhelp.lite.contribution" file="webhelp-lite/contribution.xml"/>
+</plugin>

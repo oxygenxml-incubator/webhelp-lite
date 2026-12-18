@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="quickstart">
+  <title>Quickstart</title>
+  <shortdesc>Make your first test payment in five minutes.</shortdesc>
+  <taskbody>
+    <prereq>You need a Paybridge account and a terminal with <cmdname>curl</cmdname>.</prereq>
+    <steps>
+      <step>
+        <cmd>Copy your test secret key from the dashboard.</cmd>
+        <info>A test key starts with <codeph>pb_test_</codeph>.</info>
+      </step>
+      <step>
+        <cmd>Send a payment request.</cmd>
+        <info>
+          <codeblock outputclass="language-bash">curl https://api.paybridge.example/v2/payments \
+  -u pb_test_7Hk2Qm9xVd4Rw1: \
+  -d amount=2500 \
+  -d currency=eur \
+  -d source=card_test_visa</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Look at the response.</cmd>
+        <info>The <codeph>status</codeph> field is <codeph>succeeded</codeph>.</info>
+      </step>
+    </steps>
+    <result>The dashboard shows the payment in the test data.</result>
+  </taskbody>
+</task>
