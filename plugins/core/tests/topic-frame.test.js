@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { ElementRegistry, RTitle, TopicDocumentArticle, TopicFrame } from '../src/index.js';
+import { ElementRegistry, RTitle, TopicDocumentArticle, TopicFrame, useDitaHeadingMeta } from '../src/index.js';
 import { el, topic } from '../../../tests/util/topic-tree-builders.js';
 
 function RTopic({ id, children }) {
@@ -31,6 +31,19 @@ describe('TopicFrame', () => {
       + '<h1 class="wh-heading wh-heading-1" dir="auto">Care</h1>'
       + '<div class="body"><p id="t1__p1">Water often.</p></div></article>',
     );
+  });
+
+  it('tells the title of a root topic of the page from the title of a nested topic', () => {
+    function MarkedTitle(props) {
+      const { isRootTopicTitle } = useDitaHeadingMeta();
+      return createElement(RTitle, props, props.children, isRootTopicTitle ? ' (page)' : '');
+    }
+    const nested = el('topic', { id: 't1' }, el('title', null, 'Care'), el('body', null), topic('t2', 'Water'));
+
+    const html = render([nested], { elementRegistry: registry.withComponents({ RTitle: MarkedTitle }) });
+
+    expect(html).toContain('>Care (page)</h1>');
+    expect(html).toContain('>Water</h2>');
   });
 
   it('selects the component of a specialized element from its base class token', () => {

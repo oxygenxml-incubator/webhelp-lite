@@ -104,7 +104,7 @@ The module imports only these modules:
 | `react` | React |
 | `react/jsx-runtime` | The JSX runtime |
 | `@oxygenxml/webhelp-lite/skin` | The skin: the default templates, the parts, and the hooks |
-| `@oxygenxml/webhelp-lite-core` | The element API: `useDitaElement`, `ElementDefault`, `extractNodeText`, `useResourceUrl`, and `useLinkUrl` |
+| `@oxygenxml/webhelp-lite-core` | The element API: `useDitaElement`, `useDitaHeadingMeta`, `ElementDefault`, `extractNodeText`, `useResourceUrl`, and `useLinkUrl` |
 | A relative path, for example `./vendor/prism.js` | A library of the same plugin, which a `webhelp-lite:library` entry names ([`dita-ot-plugin.md`](../../webhelp-lite-plugin/references/dita-ot-plugin.md)) |
 
 The build compiles the module with Sucrase and runs it two times: in the render

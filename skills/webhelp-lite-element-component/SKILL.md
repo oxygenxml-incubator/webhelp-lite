@@ -117,6 +117,35 @@ a glossary term reference. Do not depend on them.
 | `renderNodes(nodes, keyPrefix)` | Renders other nodes of the topic tree, for example only some children, or the children in another order |
 | `renderDefault(children)` | Renders the element with the next candidate. With no argument, the next candidate gets the same children |
 
+An element component for `topic/title` renders every title: the title of the
+topic of the page, a section title, and the title of a nested topic.
+`useDitaHeadingMeta()` tells them apart:
+
+| Field | Value |
+| --- | --- |
+| `titleContext` | `topic` for the title of a topic, another value for a section, a figure, or a table, or null |
+| `headingLevel` | The HTML heading level, from 1 to 6 |
+| `isRootTopicTitle` | `true` only for the title of a root topic of the page, not for a section title or the title of a nested topic |
+
+```jsx
+import { ElementDefault, useDitaHeadingMeta } from '@oxygenxml/webhelp-lite-core';
+
+function TitleWithBadge() {
+  const { isRootTopicTitle } = useDitaHeadingMeta();
+  if (!isRootTopicTitle) return <ElementDefault />;
+  return (
+    <div className="title-row">
+      <ElementDefault />
+      <span className="badge">New</span>
+    </div>
+  );
+}
+
+export function elements(elementClass) {
+  return elementClass.includes(' topic/title ') ? TitleWithBadge : null;
+}
+```
+
 `node` is a node of the topic tree. A text node is `{ kind: 'text', value }`.
 The children of an element include the whitespace text between the elements.
 Filter the children with `child.kind === 'element'`, and read the type of a

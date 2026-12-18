@@ -81,15 +81,19 @@ export const SyntaxdiagramModeContext = createContext(false);
 /**
  * The heading level and the title role of one `topic/title`. A customization
  * component that replaces `topic/title` reads it to pick the heading tag of
- * the built-in component.
+ * the built-in component, or to mark only the title of the topic of the page.
  *
- * @returns {{ titleContext: string|null, headingLevel: number }} The title role
- *   and the HTML heading level, from 1 to 6.
+ * @returns {{ titleContext: string|null, headingLevel: number, isRootTopicTitle: boolean }}
+ *   The title role, the HTML heading level from 1 to 6, and whether the title
+ *   is the title of a root topic of the page: not a section title and not the
+ *   title of a nested topic.
  */
 export function useDitaHeadingMeta() {
   const titleContext = useContext(TitleContext);
-  const headingLevel = Math.min(Math.max(useContext(TopicDepthContext) + 1, 1), 6);
-  return { titleContext, headingLevel };
+  const topicDepth = useContext(TopicDepthContext);
+  const headingLevel = Math.min(Math.max(topicDepth + 1, 1), 6);
+  // The article of a root topic raises the depth from 0 to 1 for its title.
+  return { titleContext, headingLevel, isRootTopicTitle: titleContext === 'topic' && topicDepth === 1 };
 }
 
 /**
