@@ -8,7 +8,9 @@ bundle in GraalJS, in the DITA-OT JVM, with no Node.js.
 ## What GraalJS has
 
 GraalJS runs ECMAScript. It has no Node API and no web API: no `require`, no
-`process`, no `fs`, no `fetch`, no timer, no `TextEncoder`, and no `URL`. The render
+`process`, no `fs`, no `fetch`, and no timer. The render bundle adds `URL`,
+`URLSearchParams`, `TextEncoder`, and `TextDecoder` (`polyfills.js` of
+`webhelp`), and a customization module can use them. The render
 context of `RenderSiteTask` also has no file access, no host access, and no
 thread creation (`docs/architecture/pipeline-graaljs.md`).
 

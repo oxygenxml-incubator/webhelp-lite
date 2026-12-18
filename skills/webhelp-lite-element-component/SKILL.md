@@ -182,6 +182,17 @@ window, the date, the browser storage, or a random number only in an effect or
 in an event handler. GraalJS has no `window`, so a read of `window` during the
 render stops the build.
 
+During the render at build time, a module can use these global names:
+
+- the built-in objects of ECMAScript, for example `Array`, `Map`, `JSON`, and
+  `Math`;
+- `URL`, `URLSearchParams`, `TextEncoder`, and `TextDecoder`, which the render
+  bundle adds.
+
+The build has no `window`, `document`, `navigator`, `localStorage`, `fetch`,
+timer, `process`, or `require`. Use them only in an effect or in an event
+handler, which run only in the browser.
+
 A state that several components of the page share, for example the selected
 tab of all tab groups, can be a value of the module. The build renders all
 pages in one JavaScript context, so only an event handler or an effect can

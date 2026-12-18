@@ -111,7 +111,9 @@ The build compiles the module with Sucrase and runs it two times: in the render
 at build time, and in the page script that hydrates the page in the browser.
 Both runs must draw the same markup. So a template does not read the date, a
 random number, or the window during the render. It reads the window in an
-effect or in an event handler.
+effect or in an event handler. The element component skill lists the global
+names that a module can use at build time
+([`webhelp-lite-element-component`](../../webhelp-lite-element-component/SKILL.md#step-6-keep-the-render-and-the-hydration-equal)).
 
 A template takes no props. It reads everything from the hooks, and the parts
 read the same hooks.

@@ -92,6 +92,18 @@ describe('the render bundle', () => {
     expect(JSON.stringify(files)).toContain('<iframe src=\\"https://www.youtube.com/embed/A5JwixLnBMc\\"');
   });
 
+  it('gives a module the web names of the skills at build time, and no browser or Node name', () => {
+    const context = runInEmptyContext(facts.code);
+    // eslint-disable-next-line sonarjs/code-eval -- the test runs fixed expressions in the context of the bundle
+    const run = (expression) => vm.runInContext(expression, context);
+
+    expect(run("new URLSearchParams({ title: 'a b', body: 'x&y' }).toString()")).toBe('title=a+b&body=x%26y');
+    expect(run("new URL('topics/a.html?x=1', 'https://example.com/docs/').href")).toBe('https://example.com/docs/topics/a.html?x=1');
+    expect(run("new TextDecoder().decode(new TextEncoder().encode('é'))")).toBe('é');
+    expect(run('[typeof window, typeof document, typeof fetch, typeof setTimeout, typeof process, typeof require]'))
+      .toEqual(Array(6).fill('undefined'));
+  });
+
   it.each([
     ['a require of a Node built-in', "const fs = require('fs');\nexport const size = fs.statSync('.').size;"],
     ['an import of a node: module', "import fs from 'node:fs';\nexport const read = fs.readFileSync;"],
