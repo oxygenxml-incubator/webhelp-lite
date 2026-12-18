@@ -428,10 +428,16 @@ is a column beside the reading column.
   gives itself an accessible name (`Open table of contents` or
   `Close table of contents`). With no children it draws a menu icon. Your
   children replace the icon. It hides itself from `lg` up, where there is no
-  drawer.
+  drawer. The trigger in the drawer header is always named
+  `Close table of contents`.
 - A `Reading.RailTrigger` must be inside `Reading.Root`, for example in the
-  header area of `StaticDefault.TopicTemplate`. The drawer closes when the
-  reader opens another topic or clicks the backdrop.
+  header area of `StaticDefault.TopicTemplate`.
+- The open drawer acts as a dialog. The focus moves to the current entry of
+  the table of contents when the drawer opens. The drawer closes when the
+  reader presses Escape, clicks the backdrop, clicks the close button, or opens
+  another topic. The focus then goes back to the trigger that opened it.
+- The closed drawer is `invisible` below `lg`, so the keyboard and a screen
+  reader do not reach its links. Do not add a rule for this.
 
 ```jsx
 import { Reading, StaticDefault } from '@oxygenxml/webhelp-lite/skin';

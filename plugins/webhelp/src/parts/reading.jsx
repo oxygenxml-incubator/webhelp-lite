@@ -13,7 +13,7 @@
  * itself with {@link markReadingRow}.
  */
 
-import { Children, isValidElement, useEffect, useMemo, useState } from 'react';
+import { Children, isValidElement, useEffect, useMemo, useRef, useState } from 'react';
 
 import { Part, createNamespace, splitStylingProps } from './part.jsx';
 import { READING_RECIPE } from './recipes.js';
@@ -25,6 +25,7 @@ import { READING_RECIPE } from './recipes.js';
  * @property {boolean} [railOpen] Whether the drawer is open.
  * @property {(open: boolean) => void} [setRailOpen] Set the drawer state.
  * @property {() => void} [toggleRail] Open a closed drawer, close an open one.
+ * @property {import('react').RefObject<HTMLElement|null>} [railRef] The element of the rail.
  */
 
 /**
@@ -67,8 +68,10 @@ export function markReadingRow(component, part) {
 export function ReadingRoot({ railCloseKey = null, className = '', children, ...props }) {
   const { styling, rest } = splitStylingProps(props);
   const [railOpen, setRailOpen] = useState(false);
-  const state = useMemo(() => ({ railOpen, setRailOpen, toggleRail: () => setRailOpen((open) => !open) }), [railOpen]);
+  const railRef = useRef(/** @type {HTMLElement|null} */ (null));
+  const state = useMemo(() => ({ railOpen, setRailOpen, toggleRail: () => setRailOpen((open) => !open), railRef }), [railOpen]);
   useEffect(() => setRailOpen(false), [railCloseKey]);
+  useDrawerFocus(railOpen, setRailOpen, railRef);
   return (
     <StylingProvider {...styling}>
       <StateContext.Provider value={state}>
@@ -129,11 +132,13 @@ export function ReadingRail({ className = '', label = 'Table of contents', child
       state={railOpen ? 'open' : 'closed'}
       aria-label={label}
       className={usePartClass('rail', className)}
+      ref={layout?.railRef}
       {...rest}
     >
       <div className={headerClass}>
         <span className={titleClass}>{label}</span>
-        {layout ? <ReadingRailTrigger><CloseGlyph /></ReadingRailTrigger> : null}
+        {/* The drawer shows this button only while it is open, so its name never says "Open". */}
+        {layout ? <ReadingRailTrigger aria-label="Close table of contents"><CloseGlyph /></ReadingRailTrigger> : null}
       </div>
       <div className={scrollClass}>{children}</div>
     </Part>
@@ -219,6 +224,42 @@ function ReadingFrame({ railOpen, onCloseRail, className, children, ...rest }) {
       {remainder.filter((child) => !isRow(child))}
     </Part>
   );
+}
+
+/** Where the focus goes when the drawer opens, first match first. */
+const DRAWER_FOCUS_TARGETS = ['[role="treeitem"][tabindex="0"]', '[aria-current="page"]', 'a[href]', 'button'];
+
+/**
+ * Make the small-screen drawer act as a dialog. Escape closes it. When it
+ * opens, the focus moves to the current entry of the table of contents, or to
+ * the first control of the rail. When it closes, the focus goes back to the
+ * element that opened it, if the focus is still in the rail.
+ *
+ * @param {boolean} railOpen Whether the drawer is open.
+ * @param {(open: boolean) => void} setRailOpen Set the drawer state.
+ * @param {import('react').RefObject<HTMLElement|null>} railRef The element of the rail.
+ * @returns {void}
+ */
+function useDrawerFocus(railOpen, setRailOpen, railRef) {
+  const opener = useRef(/** @type {HTMLElement|null} */ (null));
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!railOpen) {
+      // The DOM gives `activeElement` as an `Element`; a focused element is an `HTMLElement`.
+      const focused = /** @type {HTMLElement|null} */ (document.activeElement);
+      if (opener.current && (!focused || focused === document.body || rail?.contains(focused))) opener.current.focus();
+      opener.current = null;
+      return undefined;
+    }
+    opener.current = /** @type {HTMLElement|null} */ (document.activeElement);
+    const target = DRAWER_FOCUS_TARGETS.map((selector) => rail?.querySelector(selector)).find(Boolean);
+    if (target instanceof HTMLElement) target.focus();
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setRailOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [railOpen, setRailOpen, railRef]);
 }
 
 /**

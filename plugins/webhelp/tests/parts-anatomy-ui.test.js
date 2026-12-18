@@ -14,7 +14,7 @@
  */
 
 import React from 'react';
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 
 import { Breadcrumb, Outline, Part, Reading, Toc } from '../src/parts/index.js';
 
@@ -187,5 +187,37 @@ describe('Reading.Rail', () => {
     expect(rail.getAttribute('aria-label')).toBe('Manual contents');
     expect(rail.textContent).toContain('Manual contents');
     expect(rail.querySelector('[data-part="rail-trigger"]')).not.toBeNull();
+  });
+
+  it('names its own trigger "Close table of contents", which the drawer shows only while it is open', () => {
+    const { container } = render(<Reading.Root><Reading.Rail><p>Entries</p></Reading.Rail></Reading.Root>);
+
+    const closeButton = container.querySelector('[data-part="rail"] [data-part="rail-trigger"]');
+    expect(closeButton.getAttribute('aria-label')).toBe('Close table of contents');
+  });
+
+  it('hides the closed drawer from the keyboard below the lg screen', () => {
+    const { container } = render(<Reading.Root><Reading.Rail><a href="a.html">A</a></Reading.Rail></Reading.Root>);
+
+    expect(container.querySelector('[data-part="rail"]').className).toContain('max-lg:data-[state=closed]:invisible');
+  });
+
+  it('moves the focus into the drawer when it opens, and back to the trigger when Escape closes it', () => {
+    const { container } = render(
+      <Reading.Root>
+        <Reading.RailTrigger />
+        <Reading.Rail><a href="a.html">A</a><a href="b.html" aria-current="page">B</a></Reading.Rail>
+      </Reading.Root>,
+    );
+    const trigger = container.querySelector('[data-scope="reading"] > [data-part="rail-trigger"]');
+    trigger.focus();
+
+    fireEvent.click(trigger);
+    expect(container.querySelector('[data-part="rail"]').getAttribute('data-state')).toBe('open');
+    expect(document.activeElement.textContent).toBe('B');
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(container.querySelector('[data-part="rail"]').getAttribute('data-state')).toBe('closed');
+    expect(document.activeElement).toBe(trigger);
   });
 });

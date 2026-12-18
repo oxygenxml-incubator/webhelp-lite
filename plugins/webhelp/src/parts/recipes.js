@@ -28,8 +28,12 @@ export const READING_RECIPE = Object.freeze({
     // class. Tailwind sorts an arbitrary `data-[…]` variant after a responsive
     // one, so `lg:translate-x-0` would lose to the closed state and the rail
     // would stay off-canvas at every width.
-    'transition-transform duration-200 ease-out',
-    'max-lg:data-[state=closed]:-translate-x-full max-lg:data-[state=open]:translate-x-0',
+    // `invisible` takes the closed drawer out of the tab order. On close, the
+    // transition of `visibility` applies it after the slide. On open, only the
+    // transform has a transition, so the drawer is visible at once and can take
+    // the focus: a hidden element does not.
+    'transition-[transform,visibility] duration-200 ease-out data-[state=open]:[transition-property:transform]',
+    'max-lg:data-[state=closed]:invisible max-lg:data-[state=closed]:-translate-x-full max-lg:data-[state=open]:translate-x-0',
     'lg:sticky lg:top-sticky lg:z-0 lg:h-[calc(100vh-var(--wh-sticky-offset))] lg:w-toc lg:shrink-0',
     'lg:bg-transparent lg:shadow-none',
   ].join(' '),
