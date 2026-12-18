@@ -151,13 +151,14 @@ function StaticTopicTemplate(props) {
  * entry of the table of contents.
  *
  * @param {{
- *   header?: import('react').ReactNode, footer?: import('react').ReactNode, cards?: import('react').ReactNode,
- *   beforeCards?: import('react').ReactNode, afterCards?: import('react').ReactNode, overlay?: import('react').ReactNode,
+ *   header?: import('react').ReactNode, footer?: import('react').ReactNode, title?: import('react').ReactNode,
+ *   cards?: import('react').ReactNode, beforeCards?: import('react').ReactNode, afterCards?: import('react').ReactNode,
+ *   overlay?: import('react').ReactNode,
  *   classNames?: Record<string, string>,
  * }} props The areas the caller replaces, and the Tailwind classes per area.
  * @returns {import('react').ReactElement} The page.
  */
-function StaticLandingTemplate({ header, footer, cards, beforeCards = null, afterCards = null, overlay = null, classNames = {} }) {
+function StaticLandingTemplate({ header, footer, title, cards, beforeCards = null, afterCards = null, overlay = null, classNames = {} }) {
   const publication = usePublication();
   const entries = useToc().tree.map((entry) => ({ id: entry.id, title: entry.title, href: entry.href }));
   return (
@@ -166,9 +167,11 @@ function StaticLandingTemplate({ header, footer, cards, beforeCards = null, afte
       {area(header, <StaticHeader className={classNames.header} />)}
       <Reading.Column className={`${SKIN_RECIPE.landing} ${classNames.column || ''}`.trim()}>
         {/* The map title is the only DITA text of the landing page, so only it gets the reading styles. */}
-        <div className="wh-topic">
-          <Publication.Title>{publication.mapTitle || 'Contents'}</Publication.Title>
-        </div>
+        {area(title, (
+          <div className="wh-topic">
+            <Publication.Title className={classNames.title}>{publication.mapTitle || 'Contents'}</Publication.Title>
+          </div>
+        ))}
         {beforeCards}
         {area(cards, <Publication.Cards entries={entries} className={`${SKIN_RECIPE.cards} ${classNames.cards || ''}`.trim()} />)}
         {afterCards}

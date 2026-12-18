@@ -59,7 +59,7 @@ reading column at its measure ([`webhelp-lite-theme`](../../webhelp-lite-theme/S
 | Region | Area of `StaticDefault.LandingTemplate` | Parts |
 | --- | --- | --- |
 | Header | `header` | as on a topic page |
-| Title | none | `Publication.Title` |
+| Title | `title` | `Publication.Title` |
 | Cards | `cards`, `beforeCards`, `afterCards` | `Publication.Cards`, `Publication.Card` |
 | Footer | `footer` | none |
 
@@ -111,3 +111,23 @@ design that forgets one gives a broken page.
 The parts already handle these states. A template that composes the parts
 keeps them. A region that you draw with your own markup must handle them
 itself.
+
+## 6. Anatomy attributes
+
+Each part writes `data-scope` and `data-part` on its element. A style sheet or
+a check script can select a part by them. They are part of the API.
+
+| `data-scope` | `data-part` values |
+| --- | --- |
+| `reading` | `root`, `shell`, `bar`, `rail`, `rail-trigger`, `column`, `aside`, `skip-link` |
+| `toc` | `root`, `tree`, `item`, `item-link`, `item-indicator`, `item-group` |
+| `breadcrumb` | `root`, `items`, `item`, `link`, `text`, `separator` |
+| `topic` | `root`, `title`, `body`, `content`, `status` |
+| `outline` | `root`, `label`, `list`, `item`, `item-link` |
+| `pager` | `root`, `previous`, `next`, `previous-spacer`, `next-spacer` |
+| `publication` | `title`, `cards`, `card` |
+| `default` | `header`, `footer`: the header and the footer of the default templates |
+
+A part with a state also writes `data-state`, for example `open` or `closed`
+on the rail and the rail trigger, and `data-depth` on an entry of the table of
+contents.

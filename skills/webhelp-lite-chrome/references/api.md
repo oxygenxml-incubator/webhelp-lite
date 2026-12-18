@@ -147,10 +147,11 @@ the area.
 | --- | --- |
 | `header` | The header bar |
 | `footer` | The footer |
+| `title` | The map title. `null` removes it, for example when `beforeCards` shows the title in a banner. |
 | `cards` | The list of the top-level topics |
 | `beforeCards`, `afterCards` | Content above and below the list. The reading styles of DITA content do not apply to it ([`webhelp-lite-theme`](../../webhelp-lite-theme/SKILL.md#reading-layout)). |
 | `overlay` | Content over the page |
-| `classNames` | Tailwind classes for each area: `header`, `column`, `cards`, `footer` |
+| `classNames` | Tailwind classes for each area: `header`, `column`, `title`, `cards`, `footer` |
 
 A render prop runs inside the render of the template, so it returns elements
 and calls no hook. A customization that needs state puts the hook in the

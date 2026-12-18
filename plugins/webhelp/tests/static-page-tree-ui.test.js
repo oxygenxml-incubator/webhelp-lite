@@ -7,9 +7,11 @@
  */
 
 import { render } from '@testing-library/react';
+import { createElement } from 'react';
 
 import { Contributions, StaticPageTree } from '../src/page/tree.jsx';
 import { createTopicRuntime } from '../src/page/runtime.jsx';
+import { StaticDefault } from '../src/skin.jsx';
 import { el, topic } from '../../../tests/util/topic-tree-builders.js';
 
 const PUBLICATION_HREF = './';
@@ -165,6 +167,23 @@ describe('StaticPageTree', () => {
     expect(column.classList).toContain('wh-landing-column');
     expect(column.classList).not.toContain('wh-topic');
     expect(column.querySelector('.wh-topic > [data-scope="publication"][data-part="title"]').textContent).toBe('Garden Guide');
+  });
+
+  it('removes or replaces the map title of the landing page through the title area', () => {
+    const landing = { ...WATERING_PAGE, routeHref: '', currentPath: '', trail: [], ancestors: [] };
+    const landingWith = (title) => Contributions.instantiate(
+      { modules: [{ id: 'test.plugin', factory: (require, module) => {
+        module.exports.LandingTemplate = () => createElement(StaticDefault.LandingTemplate, { title });
+      } }] },
+      /** @type {never} */ ({}),
+    );
+
+    const removed = renderPage({ page: landing, topicState: null, contributions: landingWith(null) });
+    expect(removed.querySelector('[data-scope="publication"][data-part="title"]')).toBeNull();
+    expect(removed.querySelector('[data-scope="reading"][data-part="column"]').textContent).not.toContain('Garden Guide');
+
+    const replaced = renderPage({ page: landing, topicState: null, contributions: landingWith(createElement('h1', { id: 'banner' }, 'Welcome')) });
+    expect(replaced.querySelector('[data-scope="reading"][data-part="column"] > #banner').textContent).toBe('Welcome');
   });
 
   it('renders the template that a contribution gives', () => {
