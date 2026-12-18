@@ -167,8 +167,15 @@ the column, for example the element of `beforeTopic`, set only
 example `.wh-topic .my-label`, replaces the inline margins, and the child moves
 to the start of the column.
 
-The landing page is a grid of sections, not a reading column, so it has no
-measure: `.wh-topic:has(> .wh-landing)` sets `--wh-measure` to `100%`.
+The landing column has the class `wh-landing-column`, not `wh-topic`, because
+the landing page shows no DITA content except the map title. The reading rules
+of `.wh-topic` style only the map title, which is in its own `div.wh-topic`.
+The markup of `beforeCards`, `cards`, and `afterCards` keeps the styles of its
+own classes: a list has no markers and a heading has no reading size. Write the
+rules for it with your own class, with no `.wh-topic` prefix. Each child of the
+landing column is in the middle from the `xl` screen up, as in the topic
+column. The default cards are a grid of sections, not a reading column, so
+`.wh-landing-column:has(> .wh-landing)` sets `--wh-measure` to `100%`.
 
 ## Rendered content
 

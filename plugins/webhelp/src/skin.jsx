@@ -34,6 +34,7 @@ import {
 } from './parts/index.js';
 import { useBreadcrumb, useOutline, usePublication, useReadingOrder, useToc, useTopic } from './hooks.jsx';
 import { StaticTopicContent } from './page/runtime.jsx';
+import { READING_RECIPE } from './parts/recipes.js';
 
 export { useBreadcrumb, useOutline, usePublication, useReadingOrder, useToc, useTopic, useTopicHref } from './hooks.jsx';
 export { PartLink, Publication, Reading, markReadingRow, mergeClasses } from './parts/index.js';
@@ -56,6 +57,16 @@ export const SKIN_RECIPE = Object.freeze({
   footerRow: 'mx-auto flex max-w-publication flex-col gap-1 sm:flex-row sm:items-center sm:justify-between',
   landing: 'flex flex-col gap-8 py-4',
   cards: 'm-0 list-none p-0',
+});
+
+/**
+ * The reading recipe of the landing page. Its column has the reading layout
+ * but no `wh-topic`, so the DITA content rules do not style the markup that a
+ * template puts in the landing areas.
+ */
+const LANDING_READING_RECIPE = Object.freeze({
+  ...READING_RECIPE,
+  column: READING_RECIPE.column.replace('wh-topic ', 'wh-landing-column text-fg '),
 });
 
 /**
@@ -150,11 +161,14 @@ function StaticLandingTemplate({ header, footer, cards, beforeCards = null, afte
   const publication = usePublication();
   const entries = useToc().tree.map((entry) => ({ id: entry.id, title: entry.title, href: entry.href }));
   return (
-    <Reading.Root classNames={classNames}>
+    <Reading.Root classNames={classNames} recipe={LANDING_READING_RECIPE}>
       <Reading.SkipLink />
       {area(header, <StaticHeader className={classNames.header} />)}
       <Reading.Column className={`${SKIN_RECIPE.landing} ${classNames.column || ''}`.trim()}>
-        <Publication.Title>{publication.mapTitle || 'Contents'}</Publication.Title>
+        {/* The map title is the only DITA text of the landing page, so only it gets the reading styles. */}
+        <div className="wh-topic">
+          <Publication.Title>{publication.mapTitle || 'Contents'}</Publication.Title>
+        </div>
         {beforeCards}
         {area(cards, <Publication.Cards entries={entries} className={`${SKIN_RECIPE.cards} ${classNames.cards || ''}`.trim()} />)}
         {afterCards}

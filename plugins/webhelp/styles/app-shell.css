@@ -128,6 +128,10 @@
   .wh-reading-area > * {
     max-width: var(--wh-measure);
   }
+  /* The default landing cards are a section grid, not a reading column. */
+  .wh-landing-column:has(> .wh-landing) {
+    --wh-measure: 100%;
+  }
   /*
    * From `xl` up, the column is in the middle of the area. The selector has two
    * classes, so it outranks the `margin` of the reading stack rules on an
@@ -141,7 +145,8 @@
     .wh-reading-area {
       --wh-column-start: calc((100cqi - min(var(--wh-measure), 100cqi)) / 2);
     }
-    .wh-reading-area.wh-topic > * {
+    .wh-reading-area.wh-topic > *,
+    .wh-reading-area.wh-landing-column > * {
       margin-inline: var(--wh-column-start);
     }
   }

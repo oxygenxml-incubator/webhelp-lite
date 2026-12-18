@@ -157,6 +157,16 @@ describe('StaticPageTree', () => {
     expect(container.querySelector('[data-scope="topic"][data-part="content"]')).toBeNull();
   });
 
+  it('keeps the reading styles of DITA content to the map title of the landing page', () => {
+    const landing = { ...WATERING_PAGE, routeHref: '', currentPath: '', trail: [], ancestors: [] };
+    const container = renderPage({ page: landing, topicState: null });
+    const column = container.querySelector('[data-scope="reading"][data-part="column"]');
+
+    expect(column.classList).toContain('wh-landing-column');
+    expect(column.classList).not.toContain('wh-topic');
+    expect(column.querySelector('.wh-topic > [data-scope="publication"][data-part="title"]').textContent).toBe('Garden Guide');
+  });
+
   it('renders the template that a contribution gives', () => {
     const contributions = Contributions.instantiate(
       { modules: [{ id: 'test.plugin', factory: (require, module) => { module.exports.TopicTemplate = () => 'contributed'; } }] },

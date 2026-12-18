@@ -104,11 +104,13 @@ describe('the reading area styles', () => {
   });
 
   it('keeps a child of the reading column in the middle, also a heading or a list', () => {
-    const centring = shellSelector('margin-inline');
+    const centring = styleRules(APP_SHELL).filter((rule) => rule.properties.includes('margin-inline')).map((rule) => rule.selector);
     const margins = readingSelectors('\\.wh-topic [a-z0-9]+', INLINE_MARGINS);
 
+    // The topic column and the landing column of the static site.
+    expect(centring).toEqual(['.wh-reading-area.wh-topic > *', '.wh-reading-area.wh-landing-column > *']);
     expect(margins).toEqual(expect.arrayContaining(['.wh-topic h2', '.wh-topic ul']));
-    margins.forEach((selector) => expect([selector, outranks(centring, selector)]).toEqual([selector, true]));
+    margins.forEach((selector) => expect([selector, outranks(centring[0], selector)]).toEqual([selector, true]));
   });
 
   it('keeps a paragraph in the middle: the paragraph rule outranks the centring rule, so it sets no inline margin', () => {

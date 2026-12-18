@@ -148,7 +148,7 @@ the area.
 | `header` | The header bar |
 | `footer` | The footer |
 | `cards` | The list of the top-level topics |
-| `beforeCards`, `afterCards` | Content above and below the list |
+| `beforeCards`, `afterCards` | Content above and below the list. The reading styles of DITA content do not apply to it ([`webhelp-lite-theme`](../../webhelp-lite-theme/SKILL.md#reading-layout)). |
 | `overlay` | Content over the page |
 | `classNames` | Tailwind classes for each area: `header`, `column`, `cards`, `footer` |
 
@@ -464,8 +464,12 @@ The parts are unstyled primitives. The Tailwind classes that make them look
 like WebHelp are in one **class recipe** for each namespace, and the default
 templates apply them. A customization changes the classes at three depths.
 
-**One part.** `className` merges with the recipe. Your class wins a conflict,
-because the merge knows the Tailwind groups.
+**One part.** `className` merges with the recipe. A Tailwind class of yours
+wins a conflict, because the merge knows the Tailwind groups. A class of your
+contributed style sheet wins because that sheet loads after the site style
+sheet. It loses to a state variant of the recipe on the same property, for
+example `hover:text-fg` while the pointer is on the part. Use a Tailwind class
+for the state, for example `hover:text-fg-chrome`.
 
 ```jsx
 import { Toc } from '@oxygenxml/webhelp-lite/skin';
