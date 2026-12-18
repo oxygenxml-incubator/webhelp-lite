@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="deploy">
+  <title>atlas deploy</title>
+  <shortdesc>Starts the services of the workspace with the files of the last sync.</shortdesc>
+  <refbody>
+    <section><title>Syntax</title>
+      <codeblock outputclass="language-sh">atlas deploy [&lt;service&gt;...] [--wait]</codeblock>
+    </section>
+    <section><title>Behavior</title>
+      <p>With no service name, the command starts all services. With <parmname>--wait</parmname>,
+        the command stops only when each service is ready, or after the time that <varname>ATLAS_TIMEOUT</varname> sets.</p>
+    </section>
+  </refbody>
+</reference>

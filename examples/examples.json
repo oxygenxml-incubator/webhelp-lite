@@ -28,6 +28,24 @@
     "preview": "screenshots/landing-1440.png"
   },
   {
+    "folder": "version-switcher",
+    "kind": "shell",
+    "title": "Version and language menus",
+    "summary": "Two versions of a command-line tool side by side, with a version menu that keeps the topic, an old-version banner, a language menu, and a \"New in 3.2\" badge.",
+    "maps": [
+      {
+        "input": "content/3.2/atlas-cli.ditamap",
+        "output": "3.2"
+      },
+      {
+        "input": "content/3.1/atlas-cli.ditamap",
+        "output": "3.1"
+      }
+    ],
+    "open": "3.2/index.html",
+    "preview": "screenshots/1-version-menu-1440.png"
+  },
+  {
     "folder": "positron-pricing",
     "kind": "content",
     "title": "Interactive rate table",

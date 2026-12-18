@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map xml:lang="en-US">
+  <title>Atlas CLI 3.1</title>
+  <topichead navtitle="Get started">
+    <topicref href="topics/overview.dita"/>
+    <topicref href="topics/install.dita"/>
+    <topicref href="topics/configure.dita"/>
+  </topichead>
+  <topichead navtitle="Commands">
+    <topicref href="topics/sync.dita"/>
+    <topicref href="topics/deploy.dita"/>
+    <topicref href="topics/status.dita"/>
+  </topichead>
+  <topichead navtitle="Reference">
+    <topicref href="topics/environment-variables.dita"/>
+    <topicref href="topics/release-notes.dita"/>
+  </topichead>
+</map>

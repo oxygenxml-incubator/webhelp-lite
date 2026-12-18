@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="release-notes">
+  <title>Release notes</title>
+  <shortdesc>The changes of Atlas CLI 3.1.</shortdesc>
+  <conbody>
+    <ul>
+      <li><cmdname>atlas status</cmdname> shows the state of each service in a table.</li>
+      <li><cmdname>atlas deploy</cmdname> has the new option <parmname>--wait</parmname>.</li>
+    </ul>
+  </conbody>
+</concept>

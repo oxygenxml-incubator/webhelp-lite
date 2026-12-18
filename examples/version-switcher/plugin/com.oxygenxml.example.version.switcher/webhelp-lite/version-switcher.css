@@ -1,0 +1,147 @@
+/* The version menu, the language menu, the old-version banner, and the
+   "New in" badge. The colours come from the design tokens, so every theme
+   applies. */
+
+.vs-menu {
+  position: relative;
+}
+
+.vs-menu__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.25rem;
+  padding: 0 0.625rem;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: var(--wh-radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+
+.vs-menu__button::-webkit-details-marker {
+  display: none;
+}
+
+.vs-menu__button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.vs-menu__prefix {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.vs-menu__caret,
+.vs-menu__globe {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vs-menu[open] .vs-menu__caret {
+  transform: rotate(180deg);
+}
+
+/* The language menu is the second control, so it is smaller. */
+.vs-menu--small .vs-menu__button {
+  height: 1.875rem;
+  padding: 0 0.5rem;
+  border-color: transparent;
+  font-size: 0.75rem;
+}
+
+.vs-menu__list {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 0.375rem);
+  z-index: 60;
+  min-width: 11rem;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  border: 1px solid var(--wh-table-border);
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-surface-1);
+  color: var(--wh-text-primary);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+
+.vs-menu__list a,
+.vs-menu__list li > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--wh-radius-sm);
+  color: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.vs-menu__list a:hover,
+.vs-menu__list a:focus-visible {
+  background: var(--wh-table-stripe);
+}
+
+.vs-menu__list [aria-current] {
+  font-weight: 600;
+  color: var(--wh-link);
+}
+
+.vs-menu__list [aria-disabled="true"] {
+  color: var(--wh-text-secondary);
+  cursor: not-allowed;
+}
+
+.vs-menu__note {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--wh-text-secondary);
+}
+
+.vs-banner {
+  margin-block-end: 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--wh-caution-border);
+  border-inline-start-width: 4px;
+  border-inline-start-color: var(--wh-caution-accent);
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-caution-bg);
+  color: var(--wh-text-primary);
+}
+
+.vs-banner a {
+  font-weight: 600;
+  color: var(--wh-link);
+}
+
+.wh-topic .vs-badge {
+  display: inline-block;
+  margin-inline-start: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--wh-control-solid-bg);
+  color: var(--wh-control-solid-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  vertical-align: 0.35em;
+  white-space: nowrap;
+}
+
+@media (max-width: 30rem) {
+  .vs-menu__prefix {
+    display: none;
+  }
+}

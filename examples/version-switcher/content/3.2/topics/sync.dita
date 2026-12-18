@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="sync">
+  <title>atlas sync</title>
+  <shortdesc>Copies the changed files of the project folder to the workspace.</shortdesc>
+  <refbody>
+    <section><title>Syntax</title>
+      <codeblock outputclass="language-sh">atlas sync [--dry-run] [--exclude &lt;pattern&gt;] [--jobs &lt;n&gt;]</codeblock>
+    </section>
+    <section><title>Options</title>
+      <parml>
+        <plentry><pt>--dry-run</pt><pd>Lists the files and copies nothing. In 3.2, use <cmdname>atlas diff</cmdname> to see the changed lines.</pd></plentry>
+        <plentry><pt>--exclude &lt;pattern&gt;</pt><pd>Skips the files that match the pattern. You can give the option more than one time.</pd></plentry>
+        <plentry><pt>--jobs &lt;n&gt;</pt><pd>Copies n files at the same time. The default is 4.</pd></plentry>
+      </parml>
+    </section>
+  </refbody>
+</reference>

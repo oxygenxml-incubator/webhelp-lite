@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="environment-variables">
+  <title>Environment variables</title>
+  <shortdesc>Atlas CLI reads these variables before it reads the profile.</shortdesc>
+  <refbody>
+    <properties>
+      <property><proptype>ATLAS_PROFILE</proptype><propdesc>The name of the profile to use.</propdesc></property>
+      <property><proptype>ATLAS_TOKEN</proptype><propdesc>An access token. It replaces the token of the profile.</propdesc></property>
+    </properties>
+  </refbody>
+</reference>

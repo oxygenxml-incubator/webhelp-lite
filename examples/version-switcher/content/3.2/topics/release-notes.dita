@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="release-notes">
+  <title>Release notes</title>
+  <shortdesc>The changes of Atlas CLI 3.2.</shortdesc>
+  <conbody>
+    <ul>
+      <li>The new command <cmdname>atlas diff</cmdname> shows the lines that a sync will change.</li>
+      <li>Atlas CLI completes commands and options in bash, zsh, and fish.</li>
+      <li><cmdname>atlas sync</cmdname> has the new option <parmname>--jobs</parmname>.</li>
+      <li>The profiles move to <filepath>~/.config/atlas/</filepath>. Atlas CLI moves an old profile file when it starts.</li>
+    </ul>
+  </conbody>
+</concept>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="shell-completion">
+  <title>Turn on shell completion</title>
+  <shortdesc>Atlas CLI completes the command names, the options, and the service names when
+    you press the Tab key.</shortdesc>
+  <taskbody>
+    <steps>
+      <step><cmd>Write the completion script of your shell to a file:</cmd>
+        <info><codeblock outputclass="language-sh">atlas completion bash > ~/.atlas-completion.sh</codeblock></info>
+      </step>
+      <step><cmd>Load the file in the start file of the shell, for example
+          <filepath>~/.bashrc</filepath>.</cmd></step>
+    </steps>
+  </taskbody>
+</task>

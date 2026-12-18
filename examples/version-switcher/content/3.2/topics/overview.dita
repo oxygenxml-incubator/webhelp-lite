@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="overview">
+  <title>Atlas CLI overview</title>
+  <shortdesc>Atlas CLI is a command-line tool that copies a project folder to an Atlas
+    workspace and starts the services of the project.</shortdesc>
+  <conbody>
+    <p>You use Atlas CLI in a terminal or in a build script. Each command reads the
+      <filepath>atlas.toml</filepath> file of the project folder.</p>
+    <p>Atlas CLI 3.2 has these commands:</p>
+    <ul>
+      <li><cmdname>atlas sync</cmdname> copies the changed files to the workspace.</li>
+      <li><cmdname>atlas deploy</cmdname> starts the services of the workspace.</li>
+      <li><cmdname>atlas status</cmdname> shows the state of each service.</li>
+      <li><cmdname>atlas diff</cmdname> shows the files that a sync will change.</li>
+    </ul>
+    <note>Atlas CLI is an invented product. This example uses it to show a version menu.</note>
+  </conbody>
+</concept>

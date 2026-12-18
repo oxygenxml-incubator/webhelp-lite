@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="status">
+  <title>atlas status</title>
+  <shortdesc>Shows the state of each service of the workspace.</shortdesc>
+  <refbody>
+    <table>
+      <tgroup cols="2">
+        <thead><row><entry>State</entry><entry>Meaning</entry></row></thead>
+        <tbody>
+          <row><entry>ready</entry><entry>The service answers requests.</entry></row>
+          <row><entry>starting</entry><entry>The service starts after a deploy.</entry></row>
+          <row><entry>failed</entry><entry>The service stopped with an error. Read the log with <cmdname>atlas logs</cmdname>.</entry></row>
+          <row><entry>paused</entry><entry>An administrator paused the service.</entry></row>
+        </tbody>
+      </tgroup>
+    </table>
+  </refbody>
+</reference>

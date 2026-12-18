@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="install">
+  <title>Install Atlas CLI</title>
+  <shortdesc>Download the archive for your operating system and put the
+    <cmdname>atlas</cmdname> program on the path.</shortdesc>
+  <taskbody>
+    <prereq><p>You need 64-bit Windows 10, macOS 13, or Linux with glibc 2.31 or later.</p></prereq>
+    <steps>
+      <step><cmd>Download <filepath>atlas-3.2-&lt;platform&gt;.zip</filepath> from the download page of your workspace.</cmd></step>
+      <step><cmd>Extract the archive to a folder, for example <filepath>~/tools/atlas</filepath>.</cmd></step>
+      <step><cmd>Add the folder to the <varname>PATH</varname> variable.</cmd></step>
+      <step><cmd>Open a new terminal and run this command:</cmd>
+        <info><codeblock outputclass="language-sh">atlas --version</codeblock></info>
+        <stepresult><p>The command prints <systemoutput>atlas 3.2.0</systemoutput>.</p></stepresult>
+      </step>
+    </steps>
+  </taskbody>
+</task>

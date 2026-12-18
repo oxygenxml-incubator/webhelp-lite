@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="configure">
+  <title>Configure a profile</title>
+  <shortdesc>A profile holds the address of a workspace and the token that Atlas CLI sends
+    to it.</shortdesc>
+  <taskbody>
+    <steps>
+      <step><cmd>Run <cmdname>atlas login</cmdname> and type the address of the workspace.</cmd></step>
+      <step><cmd>Paste the access token from the settings page of the workspace.</cmd>
+        <stepresult><p>Atlas CLI writes the profile to <filepath>~/.config/atlas/profiles.toml</filepath>.</p></stepresult>
+      </step>
+      <step><cmd>Optional: give the profile a name with <parmname>--profile</parmname>, so that you
+          can use more than one workspace.</cmd></step>
+    </steps>
+  </taskbody>
+</task>

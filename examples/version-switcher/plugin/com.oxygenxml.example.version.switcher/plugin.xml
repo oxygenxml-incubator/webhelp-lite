@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A WebHelp Lite customization: a version menu, a language menu, a banner on
+  the old version, and a "New in" badge for the documentation of one product
+  that is published for several versions side by side.
+-->
+<plugin id="com.oxygenxml.example.version.switcher">
+  <require plugin="com.oxygenxml.webhelp.lite"/>
+  <feature extension="com.oxygenxml.webhelp.lite.contribution" file="webhelp-lite/contribution.xml"/>
+</plugin>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="diff">
+  <title>atlas diff</title>
+  <shortdesc>Shows the lines that the next sync will change in the workspace.</shortdesc>
+  <refbody>
+    <section><title>Syntax</title>
+      <codeblock outputclass="language-sh">atlas diff [&lt;path&gt;...] [--stat]</codeblock>
+    </section>
+    <section><title>Options</title>
+      <parml>
+        <plentry><pt>--stat</pt><pd>Shows one line for each file, with the number of added and removed lines.</pd></plentry>
+      </parml>
+    </section>
+  </refbody>
+</reference>
