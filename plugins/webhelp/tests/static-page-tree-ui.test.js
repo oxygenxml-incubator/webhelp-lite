@@ -12,7 +12,7 @@ import { Contributions, StaticPageTree } from '../src/page/tree.jsx';
 import { createTopicRuntime } from '../src/page/runtime.jsx';
 import { el, topic } from '../../../tests/util/topic-tree-builders.js';
 
-const PUBLICATION_HREF = '/wh';
+const PUBLICATION_HREF = './';
 
 /** @type {import('../src/page/contract.js').StaticSiteData} */
 const SITE = {
@@ -26,7 +26,7 @@ const SITE = {
   toc: [{
     id: 'toc-0',
     title: 'Planting',
-    href: `${PUBLICATION_HREF}/planting.html`,
+    href: 'planting.html',
     topicPath: 'planting.dita',
     depth: 0,
     hasChildren: true,
@@ -36,7 +36,7 @@ const SITE = {
     children: [{
       id: 'toc-0-0',
       title: 'Watering',
-      href: `${PUBLICATION_HREF}/watering.html`,
+      href: 'watering.html',
       topicPath: 'watering.dita',
       depth: 1,
       hasChildren: false,
@@ -47,12 +47,12 @@ const SITE = {
     }],
   }],
   order: [
-    { href: `${PUBLICATION_HREF}/planting.html`, topicPath: 'planting.dita', label: 'Planting' },
-    { href: `${PUBLICATION_HREF}/watering.html`, topicPath: 'watering.dita', label: 'Watering' },
+    { href: 'planting.html', topicPath: 'planting.dita', label: 'Planting' },
+    { href: 'watering.html', topicPath: 'watering.dita', label: 'Watering' },
   ],
   topicHrefs: {
-    'planting.dita': `${PUBLICATION_HREF}/planting.html`,
-    'watering.dita': `${PUBLICATION_HREF}/watering.html`,
+    'planting.dita': 'planting.html',
+    'watering.dita': 'watering.html',
   },
   routes: {
     mapPath: 'garden.ditamap',
@@ -64,7 +64,7 @@ const SITE = {
 /** @type {import('../src/page/contract.js').StaticPageData} */
 const WATERING_PAGE = {
   routeHref: 'watering.html',
-  currentPath: `${PUBLICATION_HREF}/watering.html`,
+  currentPath: 'watering.html',
   topic: {
     path: 'watering.dita',
     title: 'Watering',
@@ -73,12 +73,12 @@ const WATERING_PAGE = {
     model: null,
     status: 'ready',
   },
-  ancestors: [{ label: 'Planting', href: `${PUBLICATION_HREF}/planting.html`, topicPath: 'planting.dita' }],
+  ancestors: [{ label: 'Planting', href: 'planting.html', topicPath: 'planting.dita' }],
   trail: [
-    { label: 'Planting', href: `${PUBLICATION_HREF}/planting.html` },
+    { label: 'Planting', href: 'planting.html' },
     { label: 'Watering', href: null },
   ],
-  previous: { href: `${PUBLICATION_HREF}/planting.html`, label: 'Planting' },
+  previous: { href: 'planting.html', label: 'Planting' },
   next: null,
   headings: [],
 };

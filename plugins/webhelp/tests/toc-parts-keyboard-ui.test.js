@@ -26,7 +26,7 @@ function tocValue({ tasksExpanded = false } = {}) {
       {
         id: 'intro',
         title: 'Introduction',
-        href: '/wh/p/pub/intro',
+        href: 'p/pub/intro',
         topicPath: 'intro.dita',
         depth: 0,
         hasChildren: false,
@@ -37,7 +37,7 @@ function tocValue({ tasksExpanded = false } = {}) {
       {
         id: 'tasks',
         title: 'Tasks',
-        href: '/wh/p/pub/tasks',
+        href: 'p/pub/tasks',
         topicPath: 'tasks.dita',
         depth: 0,
         hasChildren: true,
@@ -46,7 +46,7 @@ function tocValue({ tasksExpanded = false } = {}) {
         children: [{
           id: 'install',
           title: 'Installing',
-          href: '/wh/p/pub/install',
+          href: 'p/pub/install',
           topicPath: 'install.dita',
           depth: 1,
           hasChildren: false,
@@ -58,7 +58,7 @@ function tocValue({ tasksExpanded = false } = {}) {
       {
         id: 'reference',
         title: 'Reference',
-        href: '/wh/p/pub/reference',
+        href: 'p/pub/reference',
         topicPath: 'reference.dita',
         depth: 0,
         hasChildren: true,
@@ -67,7 +67,7 @@ function tocValue({ tasksExpanded = false } = {}) {
         children: [{
           id: 'ports',
           title: 'Ports',
-          href: '/wh/p/pub/ports',
+          href: 'p/pub/ports',
           topicPath: 'ports.dita',
           depth: 1,
           hasChildren: false,

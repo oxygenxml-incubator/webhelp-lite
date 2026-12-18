@@ -6,10 +6,10 @@
  * directory of any file server, and from disk. The render and the page script
  * use the same rules, so the two renders write the same addresses.
  *
- * - {@link StaticSiteLinks} turns the absolute addresses that the components
- *   write into relative ones. A publication route, `/wh/<route>`, names
- *   another page. Any other root-relative address names a file under the site
- *   root.
+ * - {@link StaticSiteLinks} turns the addresses that the components write
+ *   into addresses relative to the page file. A publication route, which is
+ *   relative to the publication root, names a page or a file of the
+ *   publication. A root-relative address names a file under the site root.
  * - {@link StaticResourceUrls} builds the image base of a topic as a resource
  *   template: the address of the site root, then a path marker that holds the
  *   directory of the topic, for example `../{path:topics%2Fflowers}`. The
@@ -20,17 +20,15 @@
  * The module imports only `core`, because the page script loads it.
  */
 
-import { resolveImageHref } from '@oxygenxml/webhelp-lite-core';
+import { isInternalHref, resolveImageHref } from '@oxygenxml/webhelp-lite-core';
 
 /** The file a directory address of the site serves. */
 const INDEX_FILE = 'index.html';
 
 /**
- * The route prefix of the pages, and the site directory that holds the page files.
+ * The site directory that holds the page files.
  *
  * @typedef {object} StaticSiteLinksSpec
- * @property {string} publicationHref Route of the publication landing page, for
- *   `/wh`. Every page route starts with it.
  * @property {string} pageDirectory Site directory of the topic page files,
  *   relative to the site root. That is the root map directory. The landing
  *   page is always in the site root.
@@ -40,17 +38,13 @@ const INDEX_FILE = 'index.html';
  * The address rules of one static site.
  */
 export class StaticSiteLinks {
-  /** @type {string} */
-  #routePrefix;
-
   /** @type {string[]} */
   #pageDirectory;
 
   /**
-   * @param {StaticSiteLinksSpec} spec The route prefix and the page directory.
+   * @param {StaticSiteLinksSpec} spec The page directory.
    */
-  constructor({ publicationHref, pageDirectory }) {
-    this.#routePrefix = `${publicationHref.slice(1)}/`;
+  constructor({ pageDirectory }) {
     this.#pageDirectory = StaticSiteLinks.#segments(pageDirectory).map(encodeURIComponent);
   }
 
@@ -68,12 +62,14 @@ export class StaticSiteLinks {
    * The address of one page file, relative to the site root. The landing page
    * is the index file of the site root, as the `html5` transtype writes it.
    *
-   * @param {string} routeHref Route-relative page path; empty for the landing page.
+   * @param {string} routeHref Route of the page; empty or `./` for the landing
+   *   page. A route that ends in `/` names the index file of that directory.
    * @returns {string} The URL-encoded address.
    */
   pageAddress(routeHref) {
-    if (!routeHref) return INDEX_FILE;
+    if (StaticSiteLinks.#isLanding(routeHref)) return INDEX_FILE;
     const page = StaticSiteLinks.#segments(routeHref).map(encodeURIComponent);
+    if (routeHref.endsWith('/')) page.push(INDEX_FILE);
     return [...this.#pageDirectory, ...page].join('/');
   }
 
@@ -93,26 +89,23 @@ export class StaticSiteLinks {
    *
    * @param {string} routeHref Route-relative path of the page; empty for the landing page.
    * @param {string} address Address a component wrote, for example a publication route.
-   * @returns {string} A relative address for a root-relative address; any other
-   *   address with no change.
+   * @returns {string} A page-relative address for a route or a root-relative
+   *   address; any other address with no change.
    */
   addressFrom(routeHref, address) {
-    if (!/^\/(?!\/)/.test(address)) return address;
     const fromDirectory = StaticSiteLinks.#segments(this.pageAddress(routeHref)).slice(0, -1);
-    return StaticSiteLinks.#relative(fromDirectory, this.#siteAddress(address.slice(1)));
+    if (/^\/(?!\/)/.test(address)) return StaticSiteLinks.#relative(fromDirectory, address.slice(1));
+    if (!isInternalHref(address)) return address;
+    const { pathPart, suffix } = StaticSiteLinks.#split(address);
+    return StaticSiteLinks.#relative(fromDirectory, `${this.pageAddress(pathPart)}${suffix}`);
   }
 
   /**
-   * The site-root-relative address of one root-relative address.
-   *
-   * @param {string} address The address without its leading `/`.
-   * @returns {string} The address, relative to the site root.
+   * @param {string} routeHref Route of a page.
+   * @returns {boolean} True for the route of the landing page.
    */
-  #siteAddress(address) {
-    const { pathPart, suffix } = StaticSiteLinks.#split(address);
-    const publicationRoot = this.#routePrefix.slice(0, -1);
-    if (pathPart !== publicationRoot && !pathPart.startsWith(this.#routePrefix)) return address;
-    return `${this.pageAddress(pathPart.slice(this.#routePrefix.length))}${suffix}`;
+  static #isLanding(routeHref) {
+    return StaticSiteLinks.#segments(routeHref).every((segment) => segment === '.');
   }
 
   /**

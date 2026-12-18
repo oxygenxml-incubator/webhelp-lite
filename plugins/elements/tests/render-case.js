@@ -18,8 +18,8 @@ export function renderCase(nodes) {
   return renderToStaticMarkup(createElement(TopicFrame, {
     nodes,
     elementRegistry: elementRegistry,
-    topicBasePath: '/wh/local/pub/topics',
-    imageBasePath: '/wh/local/pub/topics',
+    topicBasePath: 'local/pub/topics',
+    imageBasePath: 'local/pub/topics',
     topicResolution: { topicPath: 'topics/current.dita' },
   }));
 }

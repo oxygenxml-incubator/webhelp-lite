@@ -37,6 +37,15 @@ example the static site of WebHelp Lite or a live preview server.
 A host port is one value that the [host](#host) gives to `TopicFrame`, for
 example the function that makes the URL of a link. Each port has a default.
 
+## Publication route
+
+A publication route is the address of a page or a file of the publication,
+relative to the root of the publication, for example `topics/install.html`.
+The route of the landing page is `./`. A [hook](webhelp.md#hook) and the
+[link resolver](#host-port) give routes. A [host](#host) writes a route
+relative to the page that shows it, so a host can serve the publication at any
+address.
+
 ## Element component
 
 An element component is a React component that renders one DITA element. It

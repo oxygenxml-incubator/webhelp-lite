@@ -10,7 +10,7 @@ const routes = new TopicRouteTable(
 const frame = {
   topicRouteResolver: routes,
   topicResolution: { topicPath: 'topics/a.dita' },
-  topicBasePath: '/wh/topics',
+  topicBasePath: 'topics',
 };
 const links = [
   el('xref', { href: 'b.dita#b/p1' }, 'B'),
@@ -20,7 +20,7 @@ const links = [
 describe('link resolver port', () => {
   it('gives the route of the route table with no host', () => {
     expect(renderTopic(links, frame)).toBe(
-      '<a href="/wh/topics/b.html#b__p1">B</a><a href="https://example.com">Web</a>',
+      '<a href="topics/b.html#b__p1">B</a><a href="https://example.com">Web</a>',
     );
   });
 

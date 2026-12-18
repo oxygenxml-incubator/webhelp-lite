@@ -24,7 +24,7 @@ const TOC_VALUE = {
     {
       id: 'a',
       title: 'Install',
-      href: '/wh/p/pub/install',
+      href: 'p/pub/install',
       topicPath: 'install.dita',
       depth: 0,
       hasChildren: true,
@@ -33,7 +33,7 @@ const TOC_VALUE = {
       children: [{
         id: 'b',
         title: 'Prerequisites',
-        href: '/wh/p/pub/prereq',
+        href: 'p/pub/prereq',
         topicPath: 'prereq.dita',
         depth: 1,
         hasChildren: false,
@@ -75,8 +75,8 @@ describe('part anatomy', () => {
       <>
         <Outline.Root value={{ headings: [{ id: 'h', text: 'Step 1', level: 2 }], activeId: 'h' }} />
         <Breadcrumb.Root value={{ trail: [
-          { label: 'Router 9000', href: '/wh/p/pub' },
-          { label: 'Install', href: '/wh/p/pub/install' },
+          { label: 'Router 9000', href: 'p/pub' },
+          { label: 'Install', href: 'p/pub/install' },
         ] }} />
       </>,
     );

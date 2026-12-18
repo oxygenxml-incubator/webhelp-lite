@@ -281,7 +281,7 @@ export class StaticPageTree {
    * @returns {StaticSiteLinks} The address rules.
    */
   static links(site) {
-    return new StaticSiteLinks({ publicationHref: site.publication.href, pageDirectory: site.pageDirectory });
+    return new StaticSiteLinks({ pageDirectory: site.pageDirectory });
   }
 
   /**

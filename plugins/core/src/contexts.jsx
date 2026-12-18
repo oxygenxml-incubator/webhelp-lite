@@ -25,7 +25,7 @@ export const TopicResolutionContext = createContext(null);
  */
 export const TopicRouteResolverContext = createContext(null);
 
-/** Route of the topic directory, for relative links, for example `/wh/topics`. */
+/** Route of the topic directory, for relative links, for example `topics`. */
 export const TopicBaseContext = createContext('');
 
 /** Address base of the images of the topic. The resource resolver port resolves against it. */

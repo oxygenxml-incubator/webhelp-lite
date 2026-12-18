@@ -107,7 +107,7 @@ describe('nodeRender', () => {
 
     expect(state.siteRoot).toBe('../..');
     expect(state.page.routeHref).toBe('topics/flowers/gardenia.html');
-    expect(state.page.currentPath).toBe('/wh/topics/flowers/gardenia.html');
+    expect(state.page.currentPath).toBe('topics/flowers/gardenia.html');
     expect(state.page.topic).toMatchObject({ title: 'Gardenia', status: 'ready', model: null });
     expect(state.page.trail.map((crumb) => crumb.label)).toEqual(['Growing Flowers', 'Seasonal Flowers', 'Summer Flowers', 'Gardenia']);
     expect(state.page.previous?.label).toBeTruthy();
@@ -131,14 +131,14 @@ describe('nodeRender', () => {
     const site = JSON.parse(script.slice(prefix.length, script.lastIndexOf(';')));
 
     expect(script.startsWith(prefix)).toBe(true);
-    expect(site.publication).toMatchObject({ mapTitle: 'Growing Flowers', href: '/wh', status: 'ready' });
+    expect(site.publication).toMatchObject({ mapTitle: 'Growing Flowers', href: './', status: 'ready' });
     expect(site.toc.length).toBeGreaterThan(0);
     expect(site.toc.every((entry) => !entry.current && !entry.expanded)).toBe(true);
     // DITA-OT puts all 25 topics in the table of contents. The map hides the
     // introduction and the copyright topics only from the tiles of the landing
     // page (`<data name="wh-tile">`), which is not a TOC rule.
     expect(site.order).toHaveLength(25);
-    expect(site.topicHrefs['topics/introduction.dita']).toBe('/wh/topics/introduction.html');
+    expect(site.topicHrefs['topics/introduction.dita']).toBe('topics/introduction.html');
   });
 
   it('copies the images of the resolved DITA, and no DITA file', async () => {

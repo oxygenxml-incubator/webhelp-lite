@@ -9,7 +9,7 @@ import { createContext, useCallback, useContext } from 'react';
 
 import { DitaClass, XmlNames } from './dita.js';
 import { ImageBaseContext, TopicBaseContext, TopicResolutionContext, TopicRouteResolverContext } from './contexts.jsx';
-import { PublicationRoute, resolveImageHref } from './routes.js';
+import { PublicationRoute, hasUrlScheme, resolveImageHref } from './routes.js';
 
 /**
  * @typedef {import('./types.js').DitaElementComponent} DitaElementComponent
@@ -232,7 +232,8 @@ export function ElementDefault({ children }) {
  * @property {string|null} scope The `@scope`, or null.
  * @property {string|null} linking The `@linking`, or null.
  * @property {string|null} topicPath Path of the topic that holds the link.
- * @property {string|null|undefined} defaultUrl The URL of the static site.
+ * @property {string|null|undefined} defaultUrl The publication route of the link,
+ *   relative to the root of the publication, or the authored URL of an external link.
  */
 
 /**
@@ -276,11 +277,12 @@ export function useLinkUrl() {
 
 /**
  * @param {string|null|undefined} href URL.
- * @returns {boolean} True for a route of the publication: a path that starts
- *   with `/`. The navigation link renders such a URL.
+ * @returns {boolean} True for a route of the publication: a relative path, with
+ *   no scheme, that does not start with `/`, `#`, or `?`. The navigation link
+ *   renders such a URL.
  */
 export function isInternalHref(href) {
-  return typeof href === 'string' && href.startsWith('/');
+  return typeof href === 'string' && href !== '' && !/^[/#?]/.test(href) && !hasUrlScheme(href);
 }
 
 // ---------------------------------------------------------------------------

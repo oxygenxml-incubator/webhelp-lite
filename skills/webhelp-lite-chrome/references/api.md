@@ -508,8 +508,23 @@ and `useTopic().model` are `null`, and `useTopic().sourceUrl` is `''`. They
 stay in the contract, so a component that reads one gets a defined value. Do
 not branch on them.
 
-The routes that a hook gives are publication routes. Give them to `PartLink`,
-which writes the address relative to the page file.
+The routes that a hook gives are publication routes. A route is a URL path
+relative to the root of the publication, for example `topics/install.html`.
+The route of the landing page is `./`, and `usePublication().href` gives it.
+Give a route to `PartLink`, which writes the address relative to the page file.
+
+A route can leave the publication. `PartLink` writes
+`../3.1/topics/install.html` relative to the page too, so a link to a sibling
+publication on the same server needs no address math:
+
+```jsx
+import { PartLink, useToc } from '@oxygenxml/webhelp-lite/skin';
+
+function OtherVersionLink() {
+  const { currentPath } = useToc();
+  return <PartLink href={`../3.1/${currentPath || ''}`}>Version 3.1</PartLink>;
+}
+```
 
 ---
 

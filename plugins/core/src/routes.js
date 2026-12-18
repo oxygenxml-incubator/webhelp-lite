@@ -95,12 +95,14 @@ export class UriPath {
 /**
  * The routes of the pages of the publication.
  *
- * Every route starts with {@link PublicationRoute.basePath}. DITA-OT publishes
- * one map in one run, so a route has no publication id.
+ * A route is a URL path relative to the root of the publication, for example
+ * `topics/install.html`. A host can serve the publication at any address,
+ * the root of a server included. DITA-OT publishes one map in one run, so a
+ * route has no publication id.
  */
 export class PublicationRoute {
-  /** The route of the landing page, with no trailing slash. */
-  static basePath = '/wh';
+  /** The route of the landing page: the root of the publication. */
+  static landing = './';
 
   /**
    * The route of a topic, from a path in the route namespace.
@@ -132,11 +134,13 @@ export class PublicationRoute {
    * A relative topic href becomes an `.html` route. The route table of the
    * publication, when given, is the authority for the source extensions and
    * the topic instances. With no table, `.dita`, `.xml`, an extensionless path,
-   * and `format="dita"` become `.html` routes. A non-topic href, a fragment,
-   * an external URL, and an absolute path stay as they are.
+   * and `format="dita"` become `.html` routes. A relative non-topic href, for
+   * example a PDF file, becomes the route of that file, so every relative
+   * address is relative to the root of the publication. A fragment, an
+   * external URL, and a root-relative path stay as they are.
    *
    * @param {string|null|undefined} rawHref The `@href`.
-   * @param {string|null|undefined} topicBasePath Route of the topic directory, for example `/wh/topics`.
+   * @param {string|null|undefined} topicBasePath Route of the topic directory, for example `topics`.
    * @param {{
    *   topicRouteResolver?: import('./types.js').TopicRouteResolverPort|null,
    *   topicPath?: string|null,
@@ -156,17 +160,21 @@ export class PublicationRoute {
     if (resolved) return resolved;
 
     const { pathPart, suffix } = splitSuffix(href);
-    if (!isLikelyTopicHref(pathPart, format)) return href;
+    const isTopic = isLikelyTopicHref(pathPart, format);
     const segments = String(topicBasePath || '').split('/').filter(Boolean);
+    // A path above the publication root keeps its `..` segments, so the address still reaches the file.
+    let aboveRoot = 0;
     const pathSegments = pathPart.split('/');
     pathSegments.forEach((segment, index) => {
       // Decode, then encode: an attribute can hold an encoded segment ("Oxygen%20X.dita").
       const decoded = UriPath.decodeComponent(segment);
       if (!decoded || decoded === '.') return;
-      if (decoded === '..') segments.pop();
-      else segments.push(encodeURIComponent(index === pathSegments.length - 1 ? htmlFileName(decoded) : decoded));
+      if (decoded !== '..') segments.push(encodeURIComponent(isTopic && index === pathSegments.length - 1 ? htmlFileName(decoded) : decoded));
+      else if (segments.length) segments.pop();
+      else aboveRoot += 1;
     });
-    return `/${segments.join('/')}${convertSuffix(suffix)}`;
+    const route = [...Array(aboveRoot).fill('..'), ...segments].join('/') || PublicationRoute.landing;
+    return `${route}${isTopic ? convertSuffix(suffix) : suffix}`;
   }
 }
 
@@ -331,7 +339,9 @@ export function resolveImageHref(rawHref, imageBasePath) {
     if (part === '..') segments.pop();
     else if (part !== '.') segments.push(part);
   }
-  return `/${segments.map(encodeURIComponent).join('/')}`;
+  // A route base gives a route; a root-relative base, which a host can give, stays root-relative.
+  const root = String(imageBasePath || '').startsWith('/') ? '/' : '';
+  return `${root}${segments.map(encodeURIComponent).join('/')}`;
 }
 
 /**
@@ -407,12 +417,11 @@ function relativeToDir(baseDir, repoPath) {
 }
 
 /**
- * @param {string[]} segments Decoded route segments below the base path.
- * @returns {string} The route.
+ * @param {string[]} segments Decoded route segments.
+ * @returns {string} The route, empty for the publication root.
  */
 function routeOf(segments) {
-  const path = segments.map(encodeURIComponent).join('/');
-  return `${PublicationRoute.basePath}${path ? `/${path}` : ''}`;
+  return segments.map(encodeURIComponent).join('/');
 }
 
 /**

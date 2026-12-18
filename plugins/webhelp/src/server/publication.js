@@ -162,7 +162,7 @@ export class DitaOtPublication {
     const target = (entry) => {
       if (!entry.href) return { href: null, topicPath: null };
       if (entry.scope === 'external') return { href: RenderSecurityPolicy.allowedLinkHref(entry.href) ?? null, topicPath: null };
-      if (!DITA_FORMATS.has(entry.format)) return { href: `/${resolve(entry.href)}`, topicPath: null };
+      if (!DITA_FORMATS.has(entry.format)) return { href: PosixPath.normalize(entry.href.split('#')[0]), topicPath: null };
       const topicPath = UriPath.decodeComponent(resolve(entry.href));
       return routes[topicPath] ? { href: routes[topicPath], topicPath } : { href: null, topicPath: null };
     };
@@ -266,7 +266,7 @@ export class StaticSiteValues {
     const toc = publication.tocEntries();
     /** @type {StaticSiteData} The values every page shares. */
     this.site = {
-      publication: { mapTitle: publication.mapTitle, mapMetadata: null, href: PublicationRoute.basePath, status: 'ready' },
+      publication: { mapTitle: publication.mapTitle, mapMetadata: null, href: PublicationRoute.landing, status: 'ready' },
       pageDirectory: publication.rootMapDir,
       toc,
       order: readingOrder(toc),

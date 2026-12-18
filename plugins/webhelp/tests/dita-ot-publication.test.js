@@ -61,7 +61,7 @@ describe('DitaOtPublication', () => {
     const routes = publication.routeTable();
     expect(routes.routeHrefForLogicalPath('guide/hidden.dita')).toBe('hidden.html');
     expect(routes.logicalPathForRouteHref('install.html')).toBe('guide/install.dita');
-    expect(routes.resolveLink('install.dita#install/step', 'guide/hidden.dita', 'dita')).toBe('/wh/install.html#install__step');
+    expect(routes.resolveLink('install.dita#install/step', 'guide/hidden.dita', 'dita')).toBe('install.html#install__step');
   });
 
   it('rejects a file that is not the output of the plugin', () => {
@@ -74,20 +74,20 @@ describe('the TOC functions', () => {
 
   it('gives each local DITA entry its page route and its logical topic path', () => {
     expect(entries[0]).toMatchObject({
-      id: 'toc/0', title: 'Install', href: '/wh/install.html', topicPath: 'guide/install.dita', depth: 0,
+      id: 'toc/0', title: 'Install', href: 'install.html', topicPath: 'guide/install.dita', depth: 0,
     });
     expect(entries[1].children[0]).toMatchObject({
-      id: 'toc/1/0', href: '/wh/shared/options.html', topicPath: 'guide/shared/options.dita', depth: 1,
+      id: 'toc/1/0', href: 'shared/options.html', topicPath: 'guide/shared/options.dita', depth: 1,
     });
   });
 
   it('links an entry with no link to the first topic below it', () => {
-    expect(entries[1]).toMatchObject({ href: '/wh/shared/options.html', topicPath: null, hasChildren: true });
+    expect(entries[1]).toMatchObject({ href: 'shared/options.html', topicPath: null, hasChildren: true });
   });
 
-  it('keeps an external address, and gives a local non-DITA file its site path', () => {
+  it('keeps an external address, and gives a local non-DITA file its route', () => {
     expect(entries[2]).toMatchObject({ href: 'https://example.com', topicPath: null });
-    expect(entries[3]).toMatchObject({ href: '/guide/sheet.pdf', topicPath: null });
+    expect(entries[3]).toMatchObject({ href: 'sheet.pdf', topicPath: null });
   });
 
   it('gives no link to an external entry whose scheme a browser runs as code', () => {
@@ -104,26 +104,26 @@ describe('the TOC functions', () => {
       'guide/install.dita', 'guide/shared/options.dita', 'guide/opinions on it.dita',
     ]);
     // The route encodes the space once.
-    expect(entries[4].href).toBe('/wh/opinions%20on%20it.html');
+    expect(entries[4].href).toBe('opinions%20on%20it.html');
   });
 
   it('gives the ancestor chain of a topic, with no link on an entry that has no topic', () => {
-    expect(tocAncestors(entries, '/wh/shared/options.html')).toEqual([
+    expect(tocAncestors(entries, 'shared/options.html')).toEqual([
       { label: 'Reference', href: null, topicPath: null },
-      { label: 'Options', href: '/wh/shared/options.html', topicPath: 'guide/shared/options.dita' },
+      { label: 'Options', href: 'shared/options.html', topicPath: 'guide/shared/options.dita' },
     ]);
-    expect(tocAncestors(entries, '/wh/none.html')).toEqual([]);
+    expect(tocAncestors(entries, 'none.html')).toEqual([]);
   });
 
   it('gives the pager neighbours and the breadcrumb of a topic', () => {
     const order = readingOrder(entries);
-    expect(readingNeighbours(order, '/wh/install.html')).toEqual({
-      previous: null, next: { href: '/wh/shared/options.html', label: 'Options' },
+    expect(readingNeighbours(order, 'install.html')).toEqual({
+      previous: null, next: { href: 'shared/options.html', label: 'Options' },
     });
-    expect(readingNeighbours(order, '/wh/none.html')).toEqual({ previous: null, next: null });
-    const ancestors = tocAncestors(entries, '/wh/shared/options.html');
-    expect(breadcrumbTrail(ancestors, 'Guide', '/wh')).toEqual([
-      { label: 'Guide', href: '/wh' },
+    expect(readingNeighbours(order, 'none.html')).toEqual({ previous: null, next: null });
+    const ancestors = tocAncestors(entries, 'shared/options.html');
+    expect(breadcrumbTrail(ancestors, 'Guide', './')).toEqual([
+      { label: 'Guide', href: './' },
       { label: 'Reference', href: null },
       { label: 'Options', href: null },
     ]);

@@ -272,16 +272,16 @@ describe('element rendering template selection', () => {
 
 describe('rendering primitive safety', () => {
   it('routes relative and same-document DITA targets before scheme validation', () => {
-    const resolver = { resolveLink: jest.fn(() => '/wh/project/pub/concepts/intro.html') };
+    const resolver = { resolveLink: jest.fn(() => 'project/pub/concepts/intro.html') };
     const relative = renderTemplates(descriptor({ component: 'Link', attrs: { href: '../concepts/intro.dita' } }),
       [element('root')], {
-        topicBasePath: '/wh/project/pub/topics',
+        topicBasePath: 'project/pub/topics',
         topicResolution: { topicPath: 'topics/current.dita' },
         topicRouteResolver: resolver,
       }).querySelector('a');
     const fragment = renderComponent('Area', { href: '#topic/part' });
 
-    expect(relative).toHaveAttribute('href', '/wh/project/pub/concepts/intro.html');
+    expect(relative).toHaveAttribute('href', 'project/pub/concepts/intro.html');
     expect(resolver.resolveLink).toHaveBeenCalledWith('../concepts/intro.dita', 'topics/current.dita', null);
     expect(fragment).toHaveAttribute('href', '#topic__part');
   });
