@@ -421,7 +421,8 @@ column. `StaticDefault.Rail` and `StaticDefault.Aside` are declared this way.
 ### The small-screen drawer
 
 Below the `lg` screen (1024 px), `Reading.Rail` is a drawer. From `lg` up, it
-is a column beside the reading column.
+is a column beside the reading column. Version 1 of the API has no token or
+prop that changes this width.
 
 - `Reading.Rail` draws a header row above your children: its `label` prop as
   a title (the default is `Table of contents`) and a `Reading.RailTrigger`
@@ -432,8 +433,16 @@ is a column beside the reading column.
   gives itself an accessible name (`Open table of contents` or
   `Close table of contents`). With no children it draws a menu icon. Your
   children replace the icon. It hides itself from `lg` up, where there is no
-  drawer. The trigger in the drawer header is always named
-  `Close table of contents`.
+  drawer, with the class `lg:hidden`. A rule of your style sheet that sets
+  `display` on the trigger shows it again. Such a rule needs a second rule
+  that hides the trigger from 1024 px up:
+
+  ```css
+  .my-trigger { display: inline-flex; }
+  @media (min-width: 1024px) { .my-trigger { display: none; } }
+  ```
+
+  The trigger in the drawer header is always named `Close table of contents`.
 - A `Reading.RailTrigger` must be inside `Reading.Root`, for example in the
   header area of `StaticDefault.TopicTemplate`.
 - The open drawer acts as a dialog. The focus moves to the current entry of
@@ -661,3 +670,5 @@ make an unsafe customization impossible. It makes one visible.
   position that the list does not name moves to level 2.
 - The site has no search, no theme picker, and no reader state. A template that
   adds one owns it.
+- The rail is a drawer below 1024 px, and no token or prop changes this
+  width.
