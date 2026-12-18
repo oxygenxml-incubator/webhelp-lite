@@ -54,7 +54,7 @@ complexity-growth/
 
 ## Install and publish
 
-You need DITA-OT 4.3.4 or later and Java 17. Run the commands from the root of
+You need DITA-OT 4.2 or later and Java 17. Run the commands from the root of
 the WebHelp Lite repository. `<dita-ot>` is the folder of your DITA-OT install.
 `npm run build:plugin` needs Maven and writes
 `dist/com.oxygenxml.webhelp.lite.zip`. `dita install` takes a zip file, with
