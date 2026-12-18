@@ -37,6 +37,7 @@ import { StaticTopicContent } from './page/runtime.jsx';
 
 export { useBreadcrumb, useOutline, usePublication, useReadingOrder, useToc, useTopic, useTopicHref } from './hooks.jsx';
 export { PartLink, Publication, Reading, markReadingRow, mergeClasses } from './parts/index.js';
+export { useNavigate } from './page/host.jsx';
 
 /**
  * The class recipe of the areas of the skin: the header row, the brand, and

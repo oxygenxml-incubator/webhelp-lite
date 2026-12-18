@@ -69,6 +69,17 @@ export function useHostNavigation() {
 }
 
 /**
+ * The function that opens a publication route, for a customization module that
+ * navigates from a script, for example after a key press. The module gets the
+ * `navigate` function of the port only, not the port.
+ *
+ * @returns {(routeHref: string) => void} The function.
+ */
+export function useNavigate() {
+  return useHostNavigation().navigate;
+}
+
+/**
  * Whether an href leaves the publication routes: an absolute URL, a
  * protocol-relative URL, a fragment, or an empty href.
  *

@@ -497,6 +497,37 @@ A hook returns a frozen object. The object is the contract.
 | `useBreadcrumb()` | `{ trail }` |
 | `useOutline()` | `{ headings, activeId, jumpTo }` |
 | `useTopicHref(topicPath)` | The route of a topic, or `null` when the topic has no page |
+| `useNavigate()` | A function that opens a route, for navigation from a script |
+
+`useReadingOrder()` gives the topics in reading order:
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `previous`, `next` | `{ href, label }` or `null` | The route and the navigation title of the topic before and after the topic on screen. It is `null` at the start, at the end, and on the landing page. |
+| `order` | `{ href, topicPath, label }[]` | Every topic of the table of contents, once, in reading order. |
+| `indexOf(value)` | function | The index in `order` of a topic path or a route, or `-1`. |
+
+A link opens a page when the reader clicks it. To open a page from a script,
+for example after a key press, give its route to the function of
+`useNavigate()`:
+
+```jsx
+import { useEffect } from 'react';
+import { useNavigate, useReadingOrder } from '@oxygenxml/webhelp-lite/skin';
+
+function NextPageKey() {
+  const { next } = useReadingOrder();
+  const navigate = useNavigate();
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key === ']' && next) navigate(next.href);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [next, navigate]);
+  return null;
+}
+```
 
 `status` is `'idle'`, `'loading'`, `'ready'`, `'error'`, or `'not-found'`. On
 the static site the render computes every value at build time, so the status
