@@ -18,6 +18,7 @@ These examples change the pages around the topics.
 | [`content-fusion-manual`](content-fusion-manual/README.md) | A product manual for Oxygen Content Fusion with a docs site layout and the colours of oxygenxml.com. | `webhelp-lite-theme`, `webhelp-lite-chrome`, `webhelp-lite-element-component`, `webhelp-lite-plugin` |
 | [`brand-shell`](brand-shell/README.md) | A router manual inside the site shell of a company: a header with a logo and product links, a footer with link columns, a cookie notice, and a product portal landing page. | `webhelp-lite-theme`, `webhelp-lite-chrome`, `webhelp-lite-plugin` |
 | [`version-switcher`](version-switcher/README.md) | Two versions of a command-line tool side by side. A version menu opens the same topic in the other version. An old version shows a banner, and new topics show a badge. | `webhelp-lite-chrome`, `webhelp-lite-element-component`, `webhelp-lite-plugin` |
+| [`topic-actions`](topic-actions/README.md) | A toolbar on each topic: Edit this page, Report an issue, Copy link, and Print. A feedback box, and previous and next cards with keyboard shortcuts. | `webhelp-lite-chrome`, `webhelp-lite-plugin` |
 
 ## Interactive content
 

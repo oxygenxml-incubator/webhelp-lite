@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="style-rules">
+  <title>Style rules</title>
+  <shortdesc>Quill users read the docs in many languages and often with a translation tool. Short
+    and plain sentences help all of them.</shortdesc>
+  <conbody>
+    <note>The style check finds most breaks of these rules. A reviewer finds the rest.</note>
+    <section>
+      <title>Sentences</title>
+      <ul>
+        <li>Write one idea in each sentence.</li>
+        <li>Keep a sentence shorter than 25 words.</li>
+        <li>Use the active voice: "Quill saves the note", not "The note is saved".</li>
+        <li>Talk to the reader as "you".</li>
+      </ul>
+    </section>
+    <section>
+      <title>Interface names</title>
+      <p>Write the name of a button or a menu exactly as the app shows it, and mark it with
+          <codeph>uicontrol</codeph>. Write a key with <codeph>uicontrol</codeph> too, for example
+          <uicontrol>Ctrl+S</uicontrol>.</p>
+    </section>
+    <section>
+      <title>Code and file names</title>
+      <p>Mark a command with <codeph>cmdname</codeph>, a file with <codeph>filepath</codeph>, and a
+        short piece of code with <codeph>codeph</codeph>. Put a longer example in a
+          <codeph>codeblock</codeph> with a language, for example
+          <codeph>outputclass="language-sh"</codeph>.</p>
+    </section>
+  </conbody>
+</concept>

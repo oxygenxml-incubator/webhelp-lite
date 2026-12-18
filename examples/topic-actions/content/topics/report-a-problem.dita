@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="report-a-problem">
+  <title>Report a problem in the docs</title>
+  <shortdesc>When you find an error and you cannot fix it yourself, open an issue.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>On the page with the error, select <uicontrol>Report an issue</uicontrol>.</cmd>
+        <stepresult>
+          <p>A new issue opens with the title and the address of the page.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Tell what is wrong and what you expected.</cmd>
+        <info>
+          <p>Copy the sentence with the error into the issue. The page can change before a
+            maintainer reads the issue.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Submit the issue.</cmd>
+      </step>
+    </steps>
+    <postreq>
+      <p>A short answer in the "Was this page helpful?" box also helps. The box keeps your answer
+        only in the page, and it sends nothing.</p>
+    </postreq>
+  </taskbody>
+</task>

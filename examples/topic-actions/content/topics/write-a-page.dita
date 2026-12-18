@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="write-a-page">
+  <title>Write a new page</title>
+  <shortdesc>Add a topic file, put it in the map, and preview it.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>Make a branch for your change.</cmd>
+        <info>
+          <codeblock outputclass="language-sh">git switch -c docs/sync-notes</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Copy the template of the page type into <filepath>docs/topics/</filepath>.</cmd>
+        <info>
+          <p>The templates are in <filepath>docs/templates/</filepath>. <xref
+              href="page-types.dita">Choose a page type</xref> tells which template to use.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Write the title and the short description.</cmd>
+        <info>
+          <p>The short description is one sentence. It shows in the search results and in the link
+            previews.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Add a <codeph>topicref</codeph> for the file to <filepath>docs/quill.ditamap</filepath>.</cmd>
+        <info>
+          <codeblock outputclass="language-xml">&lt;topicref href="topics/sync-notes.dita"/&gt;</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Look at the page in the preview, and run the style check.</cmd>
+        <info>
+          <codeblock outputclass="language-sh">npm run check --prefix docs</codeblock>
+        </info>
+        <stepresult>
+          <p>The check prints each sentence that breaks a <xref href="style-rules.dita">style
+              rule</xref>.</p>
+        </stepresult>
+      </step>
+    </steps>
+  </taskbody>
+</task>

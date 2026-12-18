@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="set-up">
+  <title>Set up a local copy</title>
+  <shortdesc>Get the repository and the preview tool, so that you can see your changes before you
+    send them.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>You need Git and Node.js 20 or later.</p>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Fork the Quill repository to your own account.</cmd>
+      </step>
+      <step>
+        <cmd>Clone your fork.</cmd>
+        <info>
+          <codeblock outputclass="language-sh">git clone https://git.example.org/your-name/quill.git
+cd quill</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Install the documentation tools.</cmd>
+        <info>
+          <codeblock outputclass="language-sh">npm install --prefix docs</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Start the preview.</cmd>
+        <info>
+          <codeblock outputclass="language-sh">npm run preview --prefix docs</codeblock>
+        </info>
+        <stepresult>
+          <p>The preview opens the guide at <filepath>http://localhost:4100</filepath>. It builds a
+            page again each time that you save its file.</p>
+        </stepresult>
+      </step>
+    </steps>
+  </taskbody>
+</task>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="add-an-image">
+  <title>Add a screenshot</title>
+  <shortdesc>A screenshot shows the reader where to look. Add one only when the text alone is not
+    clear.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>Open the sample notebook in Quill, so that the screenshot shows no personal
+          notes.</cmd>
+        <info>
+          <codeblock outputclass="language-sh">quill open docs/sample-notebook</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Set the window to 1280 by 800 pixels and the light theme.</cmd>
+      </step>
+      <step>
+        <cmd>Take the screenshot, and save it as a PNG file in
+            <filepath>docs/images/</filepath>.</cmd>
+      </step>
+      <step>
+        <cmd>Add the image to the topic with a text alternative.</cmd>
+        <info>
+          <codeblock outputclass="language-xml">&lt;image href="../images/backlinks-panel.png"&gt;
+  &lt;alt&gt;The backlinks panel with three notes&lt;/alt&gt;
+&lt;/image&gt;</codeblock>
+        </info>
+      </step>
+    </steps>
+    <postreq>
+      <p>Each time the app changes the screen, update the screenshot in the same pull request.</p>
+    </postreq>
+  </taskbody>
+</task>

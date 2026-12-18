@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="review-process">
+  <title>How the review works</title>
+  <shortdesc>Each pull request for the docs gets one review from a docs maintainer. Most reviews
+    take less than three working days.</shortdesc>
+  <conbody>
+    <ol>
+      <li>You open a pull request. The robot runs the style check and builds a preview of the
+        site.</li>
+      <li>The robot adds a link to the preview in a comment.</li>
+      <li>A docs maintainer reads the changed pages in the preview, not in the diff.</li>
+      <li>The maintainer approves the pull request, or asks for changes.</li>
+      <li>After the approval, the maintainer merges the pull request. The site updates in about ten
+        minutes.</li>
+    </ol>
+    <section>
+      <title>What the reviewer checks</title>
+      <ul>
+        <li>The page answers one question, and the title names it.</li>
+        <li>The steps work on a new install of Quill.</li>
+        <li>The text follows the <xref href="style-rules.dita">style rules</xref> and the <xref
+            href="word-list.dita">word list</xref>.</li>
+      </ul>
+    </section>
+  </conbody>
+</concept>

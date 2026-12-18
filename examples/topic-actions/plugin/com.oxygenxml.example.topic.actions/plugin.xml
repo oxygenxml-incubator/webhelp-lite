@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A WebHelp Lite customization: a toolbar of page actions above each topic,
+  and a feedback box, previous and next cards, and keyboard shortcuts below it.
+-->
+<plugin id="com.oxygenxml.example.topic.actions">
+  <require plugin="com.oxygenxml.webhelp.lite"/>
+  <feature extension="com.oxygenxml.webhelp.lite.contribution" file="webhelp-lite/contribution.xml"/>
+</plugin>

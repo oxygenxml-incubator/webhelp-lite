@@ -46,6 +46,20 @@
     "preview": "screenshots/1-version-menu-1440.png"
   },
   {
+    "folder": "topic-actions",
+    "kind": "shell",
+    "title": "Topic actions",
+    "summary": "A toolbar on each topic with Edit this page, Report an issue, Copy link, and Print, a feedback box, and previous and next cards with keyboard shortcuts.",
+    "maps": [
+      {
+        "input": "content/quill-contributor-guide.ditamap",
+        "output": "."
+      }
+    ],
+    "open": "topics/welcome.html",
+    "preview": "screenshots/topic-1440.png"
+  },
+  {
     "folder": "positron-pricing",
     "kind": "content",
     "title": "Interactive rate table",

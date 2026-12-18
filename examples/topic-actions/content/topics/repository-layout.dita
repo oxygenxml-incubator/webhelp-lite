@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="repository-layout">
+  <title>Where the files are</title>
+  <shortdesc>The documentation has its own folder. Each folder below it has one kind of
+    file.</shortdesc>
+  <refbody>
+    <simpletable>
+      <sthead>
+        <stentry>Folder</stentry>
+        <stentry>Contents</stentry>
+      </sthead>
+      <strow>
+        <stentry><filepath>docs/quill.ditamap</filepath></stentry>
+        <stentry>The map. It sets the order of the pages.</stentry>
+      </strow>
+      <strow>
+        <stentry><filepath>docs/topics/</filepath></stentry>
+        <stentry>One DITA topic for each page.</stentry>
+      </strow>
+      <strow>
+        <stentry><filepath>docs/images/</filepath></stentry>
+        <stentry>Screenshots and diagrams, in PNG or SVG.</stentry>
+      </strow>
+      <strow>
+        <stentry><filepath>docs/snippets/</filepath></stentry>
+        <stentry>Text that many pages reuse, for example the install command.</stentry>
+      </strow>
+      <strow>
+        <stentry><filepath>docs/word-list.txt</filepath></stentry>
+        <stentry>The words that the style check accepts.</stentry>
+      </strow>
+    </simpletable>
+    <section>
+      <title>File names</title>
+      <p>Use lower case letters and hyphens. The file name of a topic is also the last part of its
+        web address, so do not rename a published topic.</p>
+    </section>
+  </refbody>
+</reference>

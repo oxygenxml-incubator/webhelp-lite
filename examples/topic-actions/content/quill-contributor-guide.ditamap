@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map xml:lang="en-US">
+  <title>Quill Contributor Guide</title>
+  <topichead navtitle="Start here">
+    <topicref href="topics/welcome.dita"/>
+    <topicref href="topics/set-up.dita"/>
+    <topicref href="topics/repository-layout.dita"/>
+  </topichead>
+  <topichead navtitle="Write">
+    <topicref href="topics/write-a-page.dita"/>
+    <topicref href="topics/page-types.dita"/>
+    <topicref href="topics/style-rules.dita"/>
+    <topicref href="topics/word-list.dita"/>
+    <topicref href="topics/add-an-image.dita"/>
+  </topichead>
+  <topichead navtitle="Review">
+    <topicref href="topics/review-process.dita"/>
+    <topicref href="topics/respond-to-review.dita"/>
+    <topicref href="topics/report-a-problem.dita"/>
+  </topichead>
+</map>

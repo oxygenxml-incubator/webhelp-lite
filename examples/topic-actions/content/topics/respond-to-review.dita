@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="respond-to-review">
+  <title>Respond to a review</title>
+  <shortdesc>Answer each comment of the reviewer, and push your changes to the same
+    branch.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>Read all the comments before you change a file.</cmd>
+      </step>
+      <step>
+        <cmd>Change the text, and push a new commit to the branch of the pull request.</cmd>
+        <info>
+          <codeblock outputclass="language-sh">git commit -am "Shorten the sync steps"
+git push</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Reply to each comment.</cmd>
+        <info>
+          <p>When you do not agree with a comment, tell the reviewer why. The reviewer can be
+            wrong.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Ask for a new review.</cmd>
+      </step>
+    </steps>
+    <result>
+      <p>The robot builds a new preview. The reviewer reads only the pages that changed.</p>
+    </result>
+  </taskbody>
+</task>

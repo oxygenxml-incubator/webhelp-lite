@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="word-list">
+  <title>Word list</title>
+  <shortdesc>Use one word for one thing. This list gives the word to use and the words to
+    avoid.</shortdesc>
+  <refbody>
+    <simpletable relcolwidth="1* 1* 2*">
+      <sthead>
+        <stentry>Use</stentry>
+        <stentry>Do not use</stentry>
+        <stentry>Meaning</stentry>
+      </sthead>
+      <strow>
+        <stentry>note</stentry>
+        <stentry>memo, entry, card</stentry>
+        <stentry>One text file that Quill shows as one page.</stentry>
+      </strow>
+      <strow>
+        <stentry>notebook</stentry>
+        <stentry>vault, space, project</stentry>
+        <stentry>A folder of notes that Quill builds into one site.</stentry>
+      </strow>
+      <strow>
+        <stentry>build</stentry>
+        <stentry>compile, render, export</stentry>
+        <stentry>Make the static site from a notebook.</stentry>
+      </strow>
+      <strow>
+        <stentry>select</stentry>
+        <stentry>click on, hit, press on</stentry>
+        <stentry>Choose an item with the pointer or the keyboard.</stentry>
+      </strow>
+      <strow>
+        <stentry>backlink</stentry>
+        <stentry>reverse link, mention</stentry>
+        <stentry>A link that Quill adds to a note from each note that links to it.</stentry>
+      </strow>
+    </simpletable>
+    <section>
+      <title>Add a word</title>
+      <p>Add the word to <filepath>docs/word-list.txt</filepath> and to this page in the same pull
+        request.</p>
+    </section>
+  </refbody>
+</reference>

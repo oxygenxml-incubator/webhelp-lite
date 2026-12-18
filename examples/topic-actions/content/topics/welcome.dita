@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="welcome">
+  <title>Welcome to the Quill docs</title>
+  <shortdesc>Quill is a static note-taking app. Its documentation is in the same Git repository as
+    its code, and everybody can change it.</shortdesc>
+  <conbody>
+    <p>Quill keeps your notes as plain text files and builds them into a small static website. The
+      Quill documentation is a set of DITA topics in the <filepath>docs/</filepath> folder of the
+      repository. A contributor changes a page in the same way as a contributor changes the code: with a
+      branch and a pull request.</p>
+    <p>Each page of this guide has a toolbar above the title:</p>
+    <ul>
+      <li><uicontrol>Edit this page</uicontrol> opens the source file of the page in the editor of the
+        Git host.</li>
+      <li><uicontrol>Report an issue</uicontrol> opens a new issue with the title and the address of
+        the page.</li>
+      <li><uicontrol>Copy link</uicontrol> puts the address of the page on the clipboard.</li>
+      <li><uicontrol>Print</uicontrol> prints the page with no navigation.</li>
+    </ul>
+    <p>Under each page, tell us if the page helped you. Use the <uicontrol>[</uicontrol> and
+        <uicontrol>]</uicontrol> keys to go to the previous page and to the next page.</p>
+    <note type="tip">Small fixes are welcome. A pull request that corrects one word is a good first
+      contribution.</note>
+  </conbody>
+</concept>

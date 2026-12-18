@@ -1,0 +1,196 @@
+/*
+ * Page actions: the toolbar above the topic, the feedback box, the pager hint,
+ * and the footer. Every colour comes from a --wh- design token, so the rules
+ * follow the light and the dark themes.
+ */
+
+/* ---------- Toolbar ---------- */
+
+.qta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-block: 0 1.25rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--wh-border-subtle);
+  font-size: 0.875rem;
+}
+
+.qta-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid transparent;
+  border-radius: var(--wh-radius-md);
+  background: none;
+  color: var(--wh-text-secondary);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.qta-action:hover {
+  border-color: var(--wh-border-default);
+  background: var(--wh-surface-1);
+  color: var(--wh-link);
+}
+
+.qta-action:focus-visible,
+.qta-button:focus-visible {
+  outline: 2px solid var(--wh-focus-ring);
+  outline-offset: 2px;
+}
+
+.qta-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.qta-status {
+  color: var(--wh-text-muted);
+  font-size: 0.8125rem;
+}
+
+/* ---------- Feedback ---------- */
+
+.qta-feedback {
+  margin-block: 2.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--wh-border-default);
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-surface-1);
+  color: var(--wh-text-primary);
+}
+
+.qta-feedback .qta-feedback__question {
+  display: inline;
+  margin: 0 1rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.qta-feedback__answers {
+  display: inline-flex;
+  gap: 0.5rem;
+  vertical-align: middle;
+}
+
+.qta-button {
+  padding: 0.3125rem 1rem;
+  border: 1px solid var(--wh-border-default);
+  border-radius: var(--wh-radius-md);
+  background: var(--wh-surface-0);
+  color: var(--wh-text-primary);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.qta-button:hover {
+  border-color: var(--wh-link);
+  color: var(--wh-link);
+}
+
+.qta-button--solid,
+.qta-button--solid:hover {
+  border-color: var(--wh-control-solid-bg);
+  background: var(--wh-control-solid-bg);
+  color: var(--wh-control-solid-text);
+}
+
+.qta-button--solid:hover {
+  background: var(--wh-control-solid-hover);
+}
+
+.qta-feedback__form {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  margin-block-start: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.qta-feedback__form fieldset {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.qta-feedback__form legend {
+  margin-block-end: 0.25rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.qta-feedback__reason {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.qta-feedback__comment {
+  margin-block-start: 0.5rem;
+  font-weight: 600;
+}
+
+.qta-feedback__form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--wh-border-default);
+  border-radius: var(--wh-radius-sm);
+  background: var(--wh-surface-0);
+  color: var(--wh-text-primary);
+  font: inherit;
+}
+
+.qta-feedback .qta-feedback__thanks {
+  margin: 0;
+  color: var(--wh-text-secondary);
+}
+
+/* ---------- Pager hint ---------- */
+
+.qta-pager .qta-pager__hint {
+  margin-block: 1rem 0;
+  color: var(--wh-text-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.qta-pager kbd {
+  display: inline-block;
+  min-width: 1.25rem;
+  margin-inline-end: 0.25rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--wh-border-default);
+  border-block-end-width: 2px;
+  border-radius: var(--wh-radius-xs);
+  background: var(--wh-surface-1);
+  font-family: var(--wh-font-mono);
+  text-align: center;
+}
+
+/* ---------- Footer ---------- */
+
+.qta-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+
+.qta-footer a {
+  color: var(--wh-link);
+}
