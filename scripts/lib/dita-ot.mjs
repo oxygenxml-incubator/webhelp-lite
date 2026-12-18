@@ -66,5 +66,12 @@ export function publish(ditaOtDir, { input, transtype, output, temp, args = [] }
  * @returns {void}
  */
 export function runDita(ditaOtDir, args) {
-  execFileSync(path.join(ditaOtDir, 'bin', 'dita'), args, { stdio: ['ignore', 'inherit', 'inherit'] });
+  const stdio = /** @type {const} */ (['ignore', 'inherit', 'inherit']);
+  if (process.platform !== 'win32') {
+    execFileSync(path.join(ditaOtDir, 'bin', 'dita'), args, { stdio });
+    return;
+  }
+  // Node runs a `.bat` file only through `cmd.exe`. Quote each argument, so a path with a space stays one argument.
+  const command = [path.join(ditaOtDir, 'bin', 'dita.bat'), ...args].map((arg) => `"${arg}"`).join(' ');
+  execFileSync('cmd.exe', ['/d', '/s', '/c', `"${command}"`], { stdio, windowsVerbatimArguments: true });
 }
