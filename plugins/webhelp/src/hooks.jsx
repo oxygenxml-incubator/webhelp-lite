@@ -92,9 +92,11 @@ import { createContext, useContext, useMemo } from 'react';
  * What `useTopic()` returns.
  *
  * @typedef {object} TopicHookValue
- * @property {string} path Path of the topic file, relative to the root map.
+ * @property {string} path Key of the topic: the path of the topic file in the
+ *   resolved DITA. `useTopicHref` takes it.
  * @property {string} title Title of the topic on screen.
- * @property {string} sourcePath Path the topic was read from.
+ * @property {string} sourcePath Path of the topic file, relative to the root map
+ *   directory, for example `topics/install.dita`.
  * @property {string} sourceUrl Always empty on the static site.
  * @property {null} model Always null: the page holds the topic tree, not a topic model.
  * @property {PublicationStatus} status Load status of the topic.

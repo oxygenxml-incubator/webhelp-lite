@@ -499,6 +499,16 @@ A hook returns a frozen object. The object is the contract.
 | `useTopicHref(topicPath)` | The route of a topic, or `null` when the topic has no page |
 | `useNavigate()` | A function that opens a route, for navigation from a script |
 
+`useTopic()` gives two paths of the topic on screen:
+
+| Field | Example | Meaning |
+| --- | --- | --- |
+| `sourcePath` | `topics/install.dita` | The topic file, relative to the directory of the root map. Add it to the address of your source repository to link to the source of the page. |
+| `path` | `topics/install.dita` | The key of the topic. Give it to `useTopicHref(path)` to get the route of its page. It can differ from `sourcePath` when the map refers to topics outside its directory. |
+
+`useTopicHref(useTopic().path)` gives the same route as `useToc().currentPath`.
+On the landing page, both paths are `''`.
+
 `useReadingOrder()` gives the topics in reading order:
 
 | Field | Type | Meaning |

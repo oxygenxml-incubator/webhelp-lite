@@ -63,6 +63,7 @@ import { StaticResourceUrls } from '../page/addresses.js';
  *
  * @typedef {object} StaticTopicPage
  * @property {string} topicPath Topic file, relative to the resolved DITA directory.
+ * @property {string} sourcePath Topic file, relative to the root map directory.
  * @property {string} routeHref Page file, relative to the root map directory,
  *   for example `topics/care.html`.
  * @property {string} title Navigation title of the topic.
@@ -96,6 +97,7 @@ export class DitaOtPublication {
     /** @type {StaticTopicPage[]} */
     this.pages = data.pages.map((page) => ({
       topicPath: PosixPath.normalize(PosixPath.join(this.rootMapDir, UriPath.decodeComponent(page.path))),
+      sourcePath: PosixPath.normalize(UriPath.decodeComponent(page.path)),
       routeHref: UriPath.decodeComponent(page.route),
       title: page.title,
     }));
@@ -290,7 +292,7 @@ export class StaticSiteValues {
       routeHref: page?.routeHref ?? '',
       currentPath,
       topic: page
-        ? { path: page.topicPath, title: topicTitle, sourcePath: page.topicPath, sourceUrl: '', model: null, status: 'ready' }
+        ? { path: page.topicPath, title: topicTitle, sourcePath: page.sourcePath, sourceUrl: '', model: null, status: 'ready' }
         : LANDING_TOPIC,
       ancestors,
       trail: breadcrumbTrail(ancestors, publication.mapTitle, publication.href),

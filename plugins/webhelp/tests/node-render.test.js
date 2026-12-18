@@ -108,7 +108,7 @@ describe('nodeRender', () => {
     expect(state.siteRoot).toBe('../..');
     expect(state.page.routeHref).toBe('topics/flowers/gardenia.html');
     expect(state.page.currentPath).toBe('topics/flowers/gardenia.html');
-    expect(state.page.topic).toMatchObject({ title: 'Gardenia', status: 'ready', model: null });
+    expect(state.page.topic).toMatchObject({ title: 'Gardenia', sourcePath: 'topics/flowers/gardenia.dita', status: 'ready', model: null });
     expect(state.page.trail.map((crumb) => crumb.label)).toEqual(['Growing Flowers', 'Seasonal Flowers', 'Summer Flowers', 'Gardenia']);
     expect(state.page.previous?.label).toBeTruthy();
     expect(state.page.next?.label).toBeTruthy();

@@ -45,15 +45,15 @@ const IDENTITY = { mapPath: 'guide/guide.ditamap' };
 describe('DitaOtPublication', () => {
   const publication = DitaOtPublication.parse(TOC_TEXT, IDENTITY);
 
-  it('reads the map title and the pages, with topic paths relative to the resolved DITA directory', () => {
+  it('reads the map title and the pages, with topic paths relative to the resolved DITA directory and source paths relative to the map', () => {
     expect(publication.mapTitle).toBe('Guide');
     expect(publication.rootMapDir).toBe('guide');
     expect(publication.pages).toEqual([
-      { topicPath: 'guide/install.dita', routeHref: 'install.html', title: 'Install' },
-      { topicPath: 'guide/shared/options.dita', routeHref: 'shared/options.html', title: 'Options' },
-      { topicPath: 'guide/hidden.dita', routeHref: 'hidden.html', title: 'Hidden' },
+      { topicPath: 'guide/install.dita', sourcePath: 'install.dita', routeHref: 'install.html', title: 'Install' },
+      { topicPath: 'guide/shared/options.dita', sourcePath: 'shared/options.dita', routeHref: 'shared/options.html', title: 'Options' },
+      { topicPath: 'guide/hidden.dita', sourcePath: 'hidden.dita', routeHref: 'hidden.html', title: 'Hidden' },
       // DITA-OT writes URI references; a page names a file.
-      { topicPath: 'guide/opinions on it.dita', routeHref: 'opinions on it.html', title: 'Opinions' },
+      { topicPath: 'guide/opinions on it.dita', sourcePath: 'opinions on it.dita', routeHref: 'opinions on it.html', title: 'Opinions' },
     ]);
   });
 
