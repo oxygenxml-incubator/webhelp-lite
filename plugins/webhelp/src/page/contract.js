@@ -26,6 +26,12 @@ export const STATIC_PAGE_ROOT_ID = 'webhelp-lite-root';
 /** Id of the `application/json` script element that holds the page state. */
 export const STATIC_PAGE_STATE_ID = 'webhelp-lite-page';
 
+/**
+ * The attribute that the page script sets on the `html` element when the
+ * hydration is complete, so a check script knows that the controls work.
+ */
+export const HYDRATED_ATTRIBUTE = 'data-wh-hydrated';
+
 /** Site path of the compiled WebHelp style sheet. */
 export const SITE_STYLESHEET = 'webhelp-lite/webhelp-lite.css';
 

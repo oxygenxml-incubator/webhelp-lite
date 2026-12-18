@@ -114,7 +114,7 @@ async function checkPage(check, site) {
   });
   page.on('pageerror', (error) => messages.push(`page error: ${error.message}`));
   await page.goto(pathToFileURL(path.join(site, check.page)).href);
-  await page.waitForLoadState('load');
+  await page.waitForSelector('html[data-wh-hydrated]');
   if ((await page.locator(check.selector).count()) === 0) messages.push(`${check.page} has no ${check.selector}.`);
   else if (check.control && !(await check.control(page))) messages.push(`The control on ${check.page} does not react after the hydration.`);
   await page.close();

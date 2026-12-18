@@ -118,6 +118,17 @@ the browser (`F12`) and look at the console. Check that:
 - the console shows no error and no hydration warning;
 - the page works at 390 px and at 1280 px wide.
 
+When the hydration is complete, the page script sets the attribute
+`data-wh-hydrated` on the `html` element. From then on, the controls of the
+module work. A check script that clicks a control waits for the attribute
+first, for example with Playwright:
+
+```js
+await page.goto(url);
+await page.waitForSelector('html[data-wh-hydrated]');
+await page.getByRole('button', { name: 'Accept all' }).click();
+```
+
 `scripts/check-example-plugins.mjs` does these checks for the example plugins
 of this repository. Add a check of your plugin there when it is an example of
 this repository.
