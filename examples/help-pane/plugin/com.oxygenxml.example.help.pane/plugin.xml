@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A WebHelp Lite customization: a compact shell for context-sensitive help that
+  an application shows in a narrow side panel.
+-->
+<plugin id="com.oxygenxml.example.help.pane">
+  <require plugin="com.oxygenxml.webhelp.lite"/>
+  <feature extension="com.oxygenxml.webhelp.lite.contribution" file="webhelp-lite/contribution.xml"/>
+</plugin>

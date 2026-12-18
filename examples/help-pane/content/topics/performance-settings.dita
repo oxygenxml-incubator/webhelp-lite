@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="performance-settings">
+  <title>Performance settings</title>
+  <shortdesc>The options of <menucascade><uicontrol>Edit</uicontrol><uicontrol>Preferences</uicontrol><uicontrol>Performance</uicontrol></menucascade>.</shortdesc>
+  <refbody>
+    <properties>
+      <prophead>
+        <proptypehd>Option</proptypehd>
+        <propvaluehd>Default</propvaluehd>
+        <propdeschd>Effect</propdeschd>
+      </prophead>
+      <property>
+        <proptype>Memory limit</proptype>
+        <propvalue>70%</propvalue>
+        <propdesc>The part of the system memory that Prism Studio can use.</propdesc>
+      </property>
+      <property>
+        <proptype>History states</proptype>
+        <propvalue>50</propvalue>
+        <propdesc>The number of steps that <codeph>Ctrl+Z</codeph> can undo.</propdesc>
+      </property>
+      <property>
+        <proptype>Use the GPU</proptype>
+        <propvalue>On</propvalue>
+        <propdesc>Draws the canvas and the filter previews with the graphics card.</propdesc>
+      </property>
+      <property>
+        <proptype>Scratch folder</proptype>
+        <propvalue>System temp</propvalue>
+        <propdesc>The folder for temporary data. Select a fast disk with free space.</propdesc>
+      </property>
+    </properties>
+    <section>
+      <note>Restart Prism Studio after you change <uicontrol>Memory limit</uicontrol> or
+        <uicontrol>Use the GPU</uicontrol>.</note>
+    </section>
+  </refbody>
+  <related-links>
+    <linklist>
+      <title>See also</title>
+      <link href="batch-export.dita"/>
+      <link href="keyboard-shortcuts.dita"/>
+    </linklist>
+  </related-links>
+</reference>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="canvas-size">
+  <title>Change the canvas size</title>
+  <shortdesc>The <uicontrol>Canvas Size</uicontrol> dialog adds or removes space around the
+    image. The pixels of the image do not change.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>Click <menucascade><uicontrol>Image</uicontrol><uicontrol>Canvas Size</uicontrol></menucascade>.</cmd>
+      </step>
+      <step>
+        <cmd>Type the new <uicontrol>Width</uicontrol> and <uicontrol>Height</uicontrol>.</cmd>
+      </step>
+      <step>
+        <cmd>In the <uicontrol>Anchor</uicontrol> grid, click the square where the image
+          stays.</cmd>
+        <info><p>The center square adds the same space on all sides.</p></info>
+      </step>
+      <step>
+        <cmd>In <uicontrol>Fill</uicontrol>, select the color of the new space.</cmd>
+      </step>
+      <step>
+        <cmd>Click <uicontrol>OK</uicontrol>.</cmd>
+      </step>
+    </steps>
+  </taskbody>
+  <related-links>
+    <linklist>
+      <title>Related dialogs</title>
+      <link href="resize-image.dita"/>
+      <link href="crop-straighten.dita"/>
+    </linklist>
+  </related-links>
+</task>

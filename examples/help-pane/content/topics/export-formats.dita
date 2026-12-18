@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="export-formats">
+  <title>Export formats</title>
+  <shortdesc>The formats in the <uicontrol>Format</uicontrol> list of the
+    <uicontrol>Export</uicontrol> dialog.</shortdesc>
+  <refbody>
+    <simpletable relcolwidth="1* 1* 3*">
+      <sthead>
+        <stentry>Format</stentry>
+        <stentry>Layers</stentry>
+        <stentry>Use it for</stentry>
+      </sthead>
+      <strow>
+        <stentry>JPEG</stentry>
+        <stentry>No</stentry>
+        <stentry>Photos for the web and for e-mail.</stentry>
+      </strow>
+      <strow>
+        <stentry>PNG</stentry>
+        <stentry>No</stentry>
+        <stentry>Graphics with sharp edges or transparent areas.</stentry>
+      </strow>
+      <strow>
+        <stentry>WebP</stentry>
+        <stentry>No</stentry>
+        <stentry>Small files for web pages.</stentry>
+      </strow>
+      <strow>
+        <stentry>TIFF</stentry>
+        <stentry>Yes</stentry>
+        <stentry>Print and archive copies with no loss.</stentry>
+      </strow>
+      <strow>
+        <stentry>PRISM</stentry>
+        <stentry>Yes</stentry>
+        <stentry>The native document. It keeps layers, masks, and history.</stentry>
+      </strow>
+    </simpletable>
+    <section>
+      <note>Only TIFF and PRISM keep the layers. The other formats merge all visible layers
+        into one.</note>
+    </section>
+  </refbody>
+  <related-links>
+    <linklist>
+      <title>Related dialogs</title>
+      <link href="export-dialog.dita"/>
+      <link href="color-settings.dita"/>
+    </linklist>
+  </related-links>
+</reference>

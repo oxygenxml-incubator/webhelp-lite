@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="crop-straighten">
+  <title>Crop and straighten</title>
+  <shortdesc>The <uicontrol>Crop</uicontrol> panel cuts the edges of the image and turns a
+    tilted horizon level.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>Press <codeph>C</codeph> to select the crop tool.</cmd>
+      </step>
+      <step>
+        <cmd>In <uicontrol>Ratio</uicontrol>, select a ratio, for example
+          <uicontrol>3:2</uicontrol>, or <uicontrol>Free</uicontrol>.</cmd>
+      </step>
+      <step>
+        <cmd>Drag the corners of the frame.</cmd>
+      </step>
+      <step>
+        <cmd>To straighten, select <uicontrol>Level</uicontrol> and drag a line along the
+          horizon.</cmd>
+      </step>
+      <step>
+        <cmd>Press <codeph>Enter</codeph> to apply the crop.</cmd>
+        <info>
+          <note type="tip">Press <codeph>Esc</codeph> to cancel. The crop does not delete
+            pixels until you save, so you can crop again.</note>
+        </info>
+      </step>
+    </steps>
+  </taskbody>
+  <related-links>
+    <linklist>
+      <title>Related dialogs</title>
+      <link href="canvas-size.dita"/>
+      <link href="keyboard-shortcuts.dita"/>
+    </linklist>
+  </related-links>
+</task>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="export-dialog">
+  <title>Export an image</title>
+  <shortdesc>The <uicontrol>Export</uicontrol> dialog writes a copy of the open image to a
+    file. The original document does not change.</shortdesc>
+  <taskbody>
+    <prereq>Open the image in Prism Studio.</prereq>
+    <steps>
+      <step>
+        <cmd>Click <menucascade><uicontrol>File</uicontrol><uicontrol>Export</uicontrol></menucascade>,
+          or press <codeph>Ctrl+Shift+E</codeph>.</cmd>
+      </step>
+      <step>
+        <cmd>In <uicontrol>Format</uicontrol>, select the file format.</cmd>
+        <info><p>The options below the list change for each format.</p></info>
+      </step>
+      <step>
+        <cmd>Set <uicontrol>Quality</uicontrol> for a JPEG or WebP file.</cmd>
+        <info><p>A value of 80 to 90 keeps a small file with no visible loss.</p></info>
+      </step>
+      <step>
+        <cmd>Optional: select <uicontrol>Resize on export</uicontrol> and type the longest
+          side in pixels.</cmd>
+      </step>
+      <step>
+        <cmd>Click <uicontrol>Export</uicontrol>, select a folder, and click
+          <uicontrol>Save</uicontrol>.</cmd>
+      </step>
+    </steps>
+    <result>Prism Studio writes the file and shows its size in the status bar.</result>
+  </taskbody>
+  <related-links>
+    <linklist>
+      <title>Related dialogs</title>
+      <link href="export-formats.dita"/>
+      <link href="batch-export.dita"/>
+      <link href="resize-image.dita"/>
+    </linklist>
+  </related-links>
+</task>

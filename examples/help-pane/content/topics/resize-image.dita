@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="resize-image">
+  <title>Resize an image</title>
+  <shortdesc>The <uicontrol>Resize Image</uicontrol> dialog changes the number of pixels of the
+    whole image.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>Click <menucascade><uicontrol>Image</uicontrol><uicontrol>Resize</uicontrol></menucascade>,
+          or press <codeph>Ctrl+Alt+I</codeph>.</cmd>
+      </step>
+      <step>
+        <cmd>Make sure that the chain icon between <uicontrol>Width</uicontrol> and
+          <uicontrol>Height</uicontrol> is closed.</cmd>
+        <info><p>A closed chain keeps the proportions of the image.</p></info>
+      </step>
+      <step>
+        <cmd>Type the new width. Prism Studio calculates the height.</cmd>
+      </step>
+      <step>
+        <cmd>In <uicontrol>Resample</uicontrol>, select the method.</cmd>
+        <choices>
+          <choice><uicontrol>Smooth</uicontrol>: for a smaller photo.</choice>
+          <choice><uicontrol>Detail</uicontrol>: for a larger photo.</choice>
+          <choice><uicontrol>Nearest</uicontrol>: for pixel art and screenshots.</choice>
+        </choices>
+      </step>
+      <step>
+        <cmd>Click <uicontrol>OK</uicontrol>.</cmd>
+      </step>
+    </steps>
+  </taskbody>
+  <related-links>
+    <linklist>
+      <title>Related dialogs</title>
+      <link href="canvas-size.dita"/>
+      <link href="crop-straighten.dita"/>
+      <link href="export-dialog.dita"/>
+    </linklist>
+  </related-links>
+</task>

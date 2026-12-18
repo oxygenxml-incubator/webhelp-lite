@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="batch-export">
+  <title>Export many images</title>
+  <shortdesc>The <uicontrol>Batch Export</uicontrol> dialog applies the same export settings
+    to all images in a folder.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>Click <menucascade><uicontrol>File</uicontrol><uicontrol>Batch Export</uicontrol></menucascade>.</cmd>
+      </step>
+      <step>
+        <cmd>In <uicontrol>Source</uicontrol>, select the folder of the images.</cmd>
+      </step>
+      <step>
+        <cmd>In <uicontrol>Preset</uicontrol>, select a saved set of export settings.</cmd>
+      </step>
+      <step>
+        <cmd>In <uicontrol>Name pattern</uicontrol>, type the name of the new files.</cmd>
+        <info><p>For example, <codeph>{name}-web</codeph> writes
+          <filepath>harbor-web.jpg</filepath> for <filepath>harbor.prism</filepath>.</p></info>
+      </step>
+      <step>
+        <cmd>Click <uicontrol>Start</uicontrol>.</cmd>
+      </step>
+    </steps>
+    <result>A progress bar shows each file. Click <uicontrol>Stop</uicontrol> to stop after the
+      current file.</result>
+  </taskbody>
+  <related-links>
+    <linklist>
+      <title>Related dialogs</title>
+      <link href="export-dialog.dita"/>
+      <link href="performance-settings.dita"/>
+    </linklist>
+  </related-links>
+</task>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="soft-proof">
+  <title>Preview the print colors</title>
+  <shortdesc>The <uicontrol>Soft Proof</uicontrol> dialog shows on the screen how the image
+    looks on a printer and paper.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>Click <menucascade><uicontrol>View</uicontrol><uicontrol>Soft Proof</uicontrol></menucascade>.</cmd>
+      </step>
+      <step>
+        <cmd>In <uicontrol>Device</uicontrol>, select the profile of the printer and the
+          paper.</cmd>
+      </step>
+      <step>
+        <cmd>Select <uicontrol>Show out-of-gamut colors</uicontrol>.</cmd>
+        <stepresult><p>Gray marks the areas that the printer cannot print.</p></stepresult>
+      </step>
+      <step>
+        <cmd>Click <uicontrol>OK</uicontrol> to keep the preview on.</cmd>
+      </step>
+    </steps>
+    <postreq>Click <menucascade><uicontrol>View</uicontrol><uicontrol>Soft Proof</uicontrol></menucascade>
+      again to turn the preview off.</postreq>
+  </taskbody>
+  <related-links>
+    <linklist>
+      <title>Related dialogs</title>
+      <link href="color-settings.dita"/>
+    </linklist>
+  </related-links>
+</task>

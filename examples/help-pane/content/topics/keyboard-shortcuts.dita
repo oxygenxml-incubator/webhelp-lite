@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="keyboard-shortcuts">
+  <title>Keyboard shortcuts</title>
+  <shortdesc>The default keys of Prism Studio. On macOS, use Cmd instead of Ctrl.</shortdesc>
+  <refbody>
+    <simpletable relcolwidth="2* 3*">
+      <sthead>
+        <stentry>Keys</stentry>
+        <stentry>Action</stentry>
+      </sthead>
+      <strow><stentry><codeph>Ctrl+Shift+E</codeph></stentry><stentry>Open the Export dialog</stentry></strow>
+      <strow><stentry><codeph>Ctrl+Alt+I</codeph></stentry><stentry>Open the Resize Image dialog</stentry></strow>
+      <strow><stentry><codeph>Ctrl+Alt+C</codeph></stentry><stentry>Open the Canvas Size dialog</stentry></strow>
+      <strow><stentry><codeph>C</codeph></stentry><stentry>Select the crop tool</stentry></strow>
+      <strow><stentry><codeph>Ctrl+Z</codeph></stentry><stentry>Undo the last step</stentry></strow>
+      <strow><stentry><codeph>Ctrl+0</codeph></stentry><stentry>Fit the image in the window</stentry></strow>
+      <strow><stentry><codeph>F1</codeph></stentry><stentry>Open the help of the active dialog</stentry></strow>
+    </simpletable>
+    <section id="change">
+      <title>Change a shortcut</title>
+      <p>Click <menucascade><uicontrol>Edit</uicontrol><uicontrol>Preferences</uicontrol><uicontrol>Keys</uicontrol></menucascade>,
+        click the action, and press the new keys.</p>
+    </section>
+  </refbody>
+  <related-links>
+    <linklist>
+      <title>See also</title>
+      <link href="performance-settings.dita"/>
+    </linklist>
+  </related-links>
+</reference>

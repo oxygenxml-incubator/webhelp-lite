@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map xml:lang="en-US">
+  <title>Prism Studio Help</title>
+  <topichead navtitle="File and export">
+    <topicref href="topics/export-dialog.dita"/>
+    <topicref href="topics/export-formats.dita"/>
+    <topicref href="topics/batch-export.dita"/>
+  </topichead>
+  <topichead navtitle="Image">
+    <topicref href="topics/resize-image.dita"/>
+    <topicref href="topics/canvas-size.dita"/>
+    <topicref href="topics/crop-straighten.dita"/>
+  </topichead>
+  <topichead navtitle="Color">
+    <topicref href="topics/color-settings.dita"/>
+    <topicref href="topics/soft-proof.dita"/>
+  </topichead>
+  <topichead navtitle="Preferences">
+    <topicref href="topics/keyboard-shortcuts.dita"/>
+    <topicref href="topics/performance-settings.dita"/>
+  </topichead>
+</map>

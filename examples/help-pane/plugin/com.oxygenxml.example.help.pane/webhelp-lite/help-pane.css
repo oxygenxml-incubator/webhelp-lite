@@ -1,0 +1,297 @@
+/*
+ * Prism Studio help pane: a compact shell for a side panel of 360 to 480 px.
+ * The pages use only the design tokens, so the dark themes work too.
+ */
+
+/* ---------- Tokens ---------- */
+
+:root {
+  /* The bar height also sets the header row of the drawer. */
+  --wh-header-height: 44px;
+  /* The page has no breadcrumb bar, so the rail sticks right under the bar. */
+  --wh-toolbar-height: 0rem;
+  --wh-toc-width: 15rem;
+  --hp-target: 40px;
+}
+
+/* Small type for the narrow panel. The bar and the touch targets are in px, so they keep their size. */
+@media (max-width: 639px) {
+  html {
+    font-size: 87.5%;
+  }
+}
+
+/* ---------- Bar ---------- */
+
+.hp-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--wh-z-header);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--wh-header-height);
+  padding: 0 4px;
+  border-bottom: 1px solid var(--wh-border-subtle);
+  background: var(--wh-surface-0);
+  color: var(--wh-text-secondary);
+}
+
+.hp-bar__group {
+  display: flex;
+  gap: 2px;
+}
+
+.hp-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: var(--hp-target);
+  min-width: var(--hp-target);
+  height: var(--hp-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--wh-radius-sm);
+  background: transparent;
+  color: var(--wh-text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hp-button:hover {
+  background: var(--wh-surface-2);
+  color: var(--wh-text-primary);
+  text-decoration: none;
+}
+
+.hp-button:focus-visible {
+  outline: 2px solid var(--wh-focus-ring);
+  outline-offset: -2px;
+}
+
+.hp-button--label {
+  width: auto;
+  padding: 0 10px 0 8px;
+}
+
+/* `display` above beats the `lg:hidden` class of `Reading.RailTrigger`, so hide it again where the contents are a rail. */
+@media (min-width: 1024px) {
+  .hp-bar [data-scope="reading"][data-part="rail-trigger"] {
+    display: none;
+  }
+}
+
+.hp-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hp-bar__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  padding-inline: 6px;
+  color: var(--wh-text-muted);
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 379px) {
+  .hp-bar__title {
+    visibility: hidden;
+  }
+}
+
+/* ---------- Page and topic ---------- */
+
+/* The shell and the column draw padding for a wide page. The panel needs less. */
+@media (max-width: 1023px) {
+  [data-scope="reading"][data-part="shell"] {
+    padding-inline: 14px;
+  }
+
+  [data-scope="reading"][data-part="column"] {
+    padding-block: 12px 32px;
+  }
+}
+
+.hp-area {
+  margin-block: 0 0.25rem;
+  color: var(--wh-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wh-topic h1 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.wh-topic h2 {
+  font-size: 1.125rem;
+}
+
+/* ---------- Related links ---------- */
+
+/* The default draws the links in a box. Keep the box, with short rows and no description. */
+.wh-topic .related-links {
+  margin-block: 1.5rem 1rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.wh-topic .related-links__group {
+  margin-block: 0 0.75rem;
+}
+
+.wh-topic .related-links__title {
+  margin: 0 0 0.375rem;
+  color: var(--wh-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wh-topic .related-links__row {
+  padding: 0 12px;
+}
+
+.wh-topic .related-links__row + .related-links__row {
+  border-top: 1px solid var(--wh-border-subtle);
+}
+
+.wh-topic .related-links .related-links__row > a {
+  display: flex;
+  align-items: center;
+  min-height: var(--hp-target);
+  font-weight: 500;
+}
+
+.wh-topic .related-links__desc {
+  display: none;
+}
+
+/* A wide window has space for the description of each link. */
+@media (min-width: 1024px) {
+  .wh-topic .related-links__row {
+    padding-block: 6px;
+  }
+
+  .wh-topic .related-links .related-links__row > a {
+    min-height: 0;
+  }
+
+  .wh-topic .related-links__desc {
+    display: block;
+    color: var(--wh-text-muted);
+    font-size: 0.875rem;
+  }
+}
+
+/* ---------- Contents ---------- */
+
+.hp-rail [data-scope="toc"][data-part="tree"],
+.hp-rail [data-scope="toc"][data-part="item-group"] {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.hp-rail [data-scope="toc"][data-part="item"] {
+  display: block;
+  margin: 0;
+}
+
+.hp-rail [data-scope="toc"][data-part="item"][data-depth="0"] + [data-depth="0"] {
+  margin-top: 0.75rem;
+}
+
+.hp-rail [data-scope="toc"][data-part="item-link"] {
+  display: flex;
+  align-items: center;
+  min-height: var(--hp-target);
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+}
+
+.hp-rail [data-scope="toc"][data-part="item-link"][data-depth="0"] {
+  min-height: 2rem;
+  color: var(--wh-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 1024px) {
+  .hp-rail [data-scope="toc"][data-part="item-link"]:not([data-depth="0"]) {
+    min-height: 2rem;
+  }
+}
+
+/* ---------- Landing page ---------- */
+
+/* The map title keeps the reading styles of `.wh-topic h1`. `h1` gives this rule the same weight, and it comes later. */
+h1.hp-landing-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.375rem;
+}
+
+.hp-groups {
+  display: grid;
+  gap: 1rem 2rem;
+}
+
+@media (min-width: 900px) {
+  .hp-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hp-group__title {
+  margin-bottom: 0.25rem;
+  color: var(--wh-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hp-group__list {
+  border-top: 1px solid var(--wh-border-subtle);
+}
+
+.hp-group__list li {
+  border-bottom: 1px solid var(--wh-border-subtle);
+}
+
+.hp-group__list a {
+  display: flex;
+  align-items: center;
+  min-height: var(--hp-target);
+  padding-inline: 0.25rem;
+  color: var(--wh-link);
+  font-size: 0.9375rem;
+}
+
+.hp-group__list a:hover {
+  background: var(--wh-surface-1);
+  color: var(--wh-link-hover);
+  text-decoration: underline;
+}

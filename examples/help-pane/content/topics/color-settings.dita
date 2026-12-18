@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="color-settings">
+  <title>Color settings</title>
+  <shortdesc>The options of <menucascade><uicontrol>Edit</uicontrol><uicontrol>Color
+    Settings</uicontrol></menucascade>.</shortdesc>
+  <refbody>
+    <section id="options">
+      <title>Options</title>
+      <dl>
+        <dlentry>
+          <dt>Working space</dt>
+          <dd>The color profile of a new document. Select <uicontrol>sRGB</uicontrol> for
+            images for the screen, and <uicontrol>Wide RGB</uicontrol> for print.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Missing profile</dt>
+          <dd>What Prism Studio does when you open a file with no profile:
+            <uicontrol>Assume sRGB</uicontrol>, or <uicontrol>Ask</uicontrol>.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Profile mismatch</dt>
+          <dd>What Prism Studio does when a file has a profile that is not the working
+            space: <uicontrol>Keep</uicontrol>, <uicontrol>Convert</uicontrol>, or
+            <uicontrol>Ask</uicontrol>.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Rendering intent</dt>
+          <dd>How colors outside the target profile change. <uicontrol>Perceptual</uicontrol>
+            keeps the relation between colors. <uicontrol>Relative</uicontrol> keeps the
+            colors that fit.</dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section id="export">
+      <title>Effect on export</title>
+      <p>The <uicontrol>Export</uicontrol> dialog converts the image to sRGB for JPEG, PNG,
+        and WebP files. TIFF and PRISM files keep the profile of the document.</p>
+    </section>
+  </refbody>
+  <related-links>
+    <linklist>
+      <title>Related dialogs</title>
+      <link href="soft-proof.dita"/>
+      <link href="export-formats.dita"/>
+    </linklist>
+  </related-links>
+</reference>

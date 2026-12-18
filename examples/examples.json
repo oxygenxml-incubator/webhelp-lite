@@ -74,6 +74,23 @@
     "preview": "screenshots/topic-1440.png"
   },
   {
+    "folder": "help-pane",
+    "kind": "shell",
+    "title": "In-app help pane",
+    "summary": "The help of a photo editor in a 400 px side panel: a slim bar with Back, Forward, Home, Contents, and Open in browser, beside a mock application window.",
+    "maps": [
+      {
+        "input": "content/prism-studio-help.ditamap",
+        "output": "out"
+      }
+    ],
+    "open": "demo.html",
+    "preview": "screenshots/3-demo.png",
+    "files": [
+      "demo.html"
+    ]
+  },
+  {
     "folder": "positron-pricing",
     "kind": "content",
     "title": "Interactive rate table",

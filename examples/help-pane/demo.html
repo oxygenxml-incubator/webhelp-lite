@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism Studio help pane demo</title>
+<!--
+  A mock window of the invented photo editor Prism Studio, with the published
+  help in a 400 px side panel. The ? button of each dialog opens the help topic
+  of that dialog. The help comes from `out/` beside this file. A `site` query
+  parameter gives another site folder, for example `demo.html?site=file:///C:/site/`.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex;
+    flex-direction: column;
+    background: #1b1d22;
+    color: #d9dce3;
+    font: 13px/1.4 "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  .titlebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 32px;
+    padding: 0 12px;
+    background: #111216;
+    color: #9aa0ad;
+  }
+  .titlebar strong { color: #e8eaf0; font-weight: 600; }
+  .menubar { display: flex; gap: 2px; padding: 2px 8px; background: #23262d; border-bottom: 1px solid #2f333b; }
+  .menubar span { padding: 4px 10px; border-radius: 4px; }
+  .app { display: flex; flex: 1; min-height: 0; }
+  .tools { display: flex; flex-direction: column; gap: 6px; width: 44px; padding: 8px 6px; background: #23262d; border-right: 1px solid #2f333b; }
+  .tools span { height: 32px; border-radius: 6px; background: #2d3139; }
+  .tools span:first-child { background: #3d6fd8; }
+  .workspace { position: relative; flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .canvas {
+    width: min(78%, 620px);
+    aspect-ratio: 3 / 2;
+    border-radius: 2px;
+    background:
+      radial-gradient(circle at 72% 30%, #ffe3a6 0 7%, transparent 8%),
+      linear-gradient(180deg, #f6b36b 0%, #e98a6a 38%, #6f7fb8 62%, #2c3f6b 63%, #1d2b4d 100%);
+    box-shadow: 0 10px 40px rgb(0 0 0 / 45%);
+  }
+  .dialogs { position: absolute; inset: 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; pointer-events: none; }
+  .dialog {
+    width: 260px;
+    border: 1px solid #3a3f49;
+    border-radius: 8px;
+    background: #2a2d34;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 50%);
+    pointer-events: auto;
+  }
+  .dialog header { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 12px; border-bottom: 1px solid #3a3f49; font-weight: 600; }
+  .dialog .help {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #4a505c;
+    border-radius: 50%;
+    background: #33373f;
+    color: #e8eaf0;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .dialog .help:hover, .dialog .help:focus-visible { border-color: #6d9bff; outline: none; color: #ffffff; }
+  .dialog .help[aria-pressed="true"] { border-color: #6d9bff; background: #3d6fd8; }
+  .dialog .body { display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; padding: 12px; }
+  .field { height: 24px; border: 1px solid #454a55; border-radius: 4px; background: #1f2127; }
+  .dialog footer { display: flex; justify-content: flex-end; gap: 8px; padding: 0 12px 12px; }
+  .dialog footer span { padding: 4px 12px; border: 1px solid #454a55; border-radius: 4px; }
+  .dialog footer span:last-child { border-color: #3d6fd8; background: #3d6fd8; color: #ffffff; }
+  .pane { display: flex; flex-direction: column; width: 401px; border-left: 1px solid #2f333b; background: #23262d; }
+  .pane > header { display: flex; align-items: center; height: 30px; padding: 0 12px; color: #9aa0ad; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .pane iframe { flex: 1; width: 400px; border: 0; background: #ffffff; }
+</style>
+</head>
+<body>
+  <div class="titlebar"><strong>Prism Studio</strong><span>harbor-dusk.prism</span></div>
+  <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>Image</span><span>View</span><span>Help</span></div>
+  <div class="app">
+    <div class="tools" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <main class="workspace">
+      <div class="canvas" role="img" aria-label="A photo of a harbor at dusk"></div>
+      <div class="dialogs">
+        <section class="dialog" aria-label="Export dialog">
+          <header>Export<button type="button" class="help" data-help="export-dialog" aria-label="Help for the Export dialog" aria-pressed="true">?</button></header>
+          <div class="body"><span>Format</span><span class="field"></span><span>Quality</span><span class="field"></span></div>
+          <footer><span>Cancel</span><span>Export</span></footer>
+        </section>
+        <section class="dialog" aria-label="Resize Image dialog">
+          <header>Resize Image<button type="button" class="help" data-help="resize-image" aria-label="Help for the Resize Image dialog" aria-pressed="false">?</button></header>
+          <div class="body"><span>Width</span><span class="field"></span><span>Height</span><span class="field"></span></div>
+          <footer><span>Cancel</span><span>OK</span></footer>
+        </section>
+        <section class="dialog" aria-label="Color Settings dialog">
+          <header>Color Settings<button type="button" class="help" data-help="color-settings" aria-label="Help for the Color Settings dialog" aria-pressed="false">?</button></header>
+          <div class="body"><span>Working space</span><span class="field"></span><span>Intent</span><span class="field"></span></div>
+          <footer><span>Cancel</span><span>OK</span></footer>
+        </section>
+      </div>
+    </main>
+    <aside class="pane" aria-label="Help panel">
+      <header>Help</header>
+      <iframe id="hp-demo-help" title="Prism Studio Help"></iframe>
+    </aside>
+  </div>
+<script>
+  // Only a file or web address can name the site, so the query cannot run a script in the frame.
+  function siteBase() {
+    const given = new URLSearchParams(location.search).get('site');
+    const base = new URL(given || 'out/', location.href);
+    if (!['file:', 'http:', 'https:'].includes(base.protocol)) return new URL('out/', location.href);
+    if (!base.pathname.endsWith('/')) base.pathname += '/';
+    return base;
+  }
+
+  const base = siteBase();
+  const frame = document.getElementById('hp-demo-help');
+  const buttons = document.querySelectorAll('[data-help]');
+
+  function showHelp(button) {
+    frame.src = new URL(`topics/${button.dataset.help}.html`, base).href;
+    buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+  }
+
+  buttons.forEach((button) => button.addEventListener('click', () => showHelp(button)));
+  showHelp(buttons[0]);
+</script>
+</body>
+</html>

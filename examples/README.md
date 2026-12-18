@@ -20,6 +20,7 @@ These examples change the pages around the topics.
 | [`version-switcher`](version-switcher/README.md) | Two versions of a command-line tool side by side. A version menu opens the same topic in the other version. An old version shows a banner, and new topics show a badge. | `webhelp-lite-chrome`, `webhelp-lite-element-component`, `webhelp-lite-plugin` |
 | [`topic-actions`](topic-actions/README.md) | A toolbar on each topic: Edit this page, Report an issue, Copy link, and Print. A feedback box, and previous and next cards with keyboard shortcuts. | `webhelp-lite-chrome`, `webhelp-lite-plugin` |
 | [`section-tabs`](section-tabs/README.md) | One header tab for each top-level section of the map. The table of contents shows only the current section. | `webhelp-lite-chrome`, `webhelp-lite-plugin` |
+| [`help-pane`](help-pane/README.md) | Context-sensitive help in a 400 px side panel of an application, with a slim bar of history and contents buttons. | `webhelp-lite-theme`, `webhelp-lite-chrome`, `webhelp-lite-plugin` |
 
 ## Interactive content
 
