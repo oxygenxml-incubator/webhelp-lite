@@ -1,0 +1,72 @@
+[
+  {
+    "folder": "content-fusion-manual",
+    "kind": "shell",
+    "title": "Documentation site look",
+    "summary": "A product manual with a docs site header, a grouped table of contents, a title search, code windows with a Copy button, and a dark footer.",
+    "maps": [
+      {
+        "input": "content/content-fusion-manual.ditamap",
+        "output": "."
+      }
+    ],
+    "open": "index.html",
+    "preview": "screenshots/topic-1440.png"
+  },
+  {
+    "folder": "positron-pricing",
+    "kind": "content",
+    "title": "Interactive rate table",
+    "summary": "A DITA table that a React component turns into a provider filter and a cost estimator.",
+    "maps": [
+      {
+        "input": "content/positron-pricing.ditamap",
+        "output": "."
+      }
+    ],
+    "open": "index.html",
+    "preview": "screenshots/2-filtered-estimate.png"
+  },
+  {
+    "folder": "latency-numbers",
+    "kind": "content",
+    "title": "Log-scale bar chart",
+    "summary": "A DITA table of computer latencies that shows as log-scale bars, with a switch that scales the values to human time.",
+    "maps": [
+      {
+        "input": "content/latency-numbers.ditamap",
+        "output": "."
+      }
+    ],
+    "open": "index.html",
+    "preview": "screenshots/1-desktop.png"
+  },
+  {
+    "folder": "complexity-growth",
+    "kind": "content",
+    "title": "Growth chart calculator",
+    "summary": "A DITA table of time complexity classes that shows step counts, running times, and a growth chart for an input size that you set.",
+    "maps": [
+      {
+        "input": "content/complexity-growth.ditamap",
+        "output": "."
+      }
+    ],
+    "open": "index.html",
+    "preview": "screenshots/1-desktop-n1000.png"
+  },
+  {
+    "folder": "utf8-encoding",
+    "kind": "content",
+    "title": "UTF-8 encoder",
+    "summary": "The DITA table of the UTF-8 byte layout, with an encoder that shows where each bit of the text that you type goes.",
+    "maps": [
+      {
+        "input": "content/utf8-encoding.ditamap",
+        "output": "."
+      }
+    ],
+    "open": "index.html",
+    "preview": "screenshots/1-euro-3-bytes.png"
+  }
+]

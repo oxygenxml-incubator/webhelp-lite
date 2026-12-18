@@ -6,9 +6,23 @@ transtype. AI agents made all the examples. They followed only the
 customization skills in the [`skills/`](../skills/README.md) folder of this
 repository.
 
+The GitHub Pages site of the repository publishes all the examples:
+<https://oxygenxml-incubator.github.io/webhelp-lite/>.
+
+## Application shell
+
+These examples change the pages around the topics.
+
 | Example | What it shows | Skills |
 |---|---|---|
 | [`content-fusion-manual`](content-fusion-manual/README.md) | A product manual for Oxygen Content Fusion with a docs site layout and the colours of oxygenxml.com. | `webhelp-lite-theme`, `webhelp-lite-chrome`, `webhelp-lite-element-component`, `webhelp-lite-plugin` |
+
+## Interactive content
+
+These examples change how a DITA element renders.
+
+| Example | What it shows | Skills |
+|---|---|---|
 | [`positron-pricing`](positron-pricing/README.md) | A DITA table with `outputclass="pricing"` that a React component turns into a provider filter and a cost estimator. | `webhelp-lite-element-component`, `webhelp-lite-plugin` |
 | [`latency-numbers`](latency-numbers/README.md) | A DITA table of computer latencies that a React component shows as log-scale bars. A switch scales the values to human time (1 ns = 1 second). | `webhelp-lite-element-component`, `webhelp-lite-plugin` |
 | [`complexity-growth`](complexity-growth/README.md) | A DITA table of time complexity classes that a React component turns into step counts, running times and a growth chart for an input size that you set. | `webhelp-lite-element-component`, `webhelp-lite-plugin` |
@@ -28,3 +42,36 @@ show in the AI Positron Service after you sign in. The values in
 
 Each example README gives the commands that install its plugin, publish its
 map, and check the output. Run the commands from the root of this repository.
+
+## Publish all the examples
+
+`scripts/build-examples-site.mjs` publishes each example of
+[`examples.json`](examples.json) and writes an index page that links to them.
+Each example gets its own copy of DITA-OT, because an installed plugin changes
+every publish of its DITA-OT install.
+
+```sh
+npm run build:plugin
+npm run site:examples -- --dita-ot <dita-ot> --out <site> --work <folder>
+```
+
+The script writes each example to `<site>/<example>/`, and the index page to
+`<site>/index.html`. On Windows, give a short `--work` folder, for example
+`C:\tmp\wl`. `dita.bat` puts all the DITA-OT libraries on one command line,
+and a long folder name makes the line too long.
+
+To add an example to the site, add an entry to `examples.json`:
+
+| Field | Value |
+|---|---|
+| `folder` | The folder of the example in `examples/`. The `plugin/` folder of the example must hold one plugin. |
+| `kind` | `shell` for a change of the pages, or `content` for a change of a DITA element. The index page has one section for each kind. |
+| `title`, `summary` | The text of the card on the index page. |
+| `maps` | Each map, and the folder in the site of the example to publish it to. Use `.` for the site folder. |
+| `open` | The page that the card opens, relative to the site of the example. |
+| `preview` | The screenshot on the card, relative to the example folder. |
+| `files` | Optional. More files to copy from the example folder into its site folder, for example a demo page. |
+
+The [`pages.yml`](../.github/workflows/pages.yml) workflow runs the script
+with DITA-OT 4.2.4 at each push to `main`, and deploys the site to GitHub
+Pages.

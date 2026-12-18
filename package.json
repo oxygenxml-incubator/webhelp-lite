@@ -20,7 +20,8 @@
     "test:webhelp": "jest --testPathPatterns plugins/webhelp && node scripts/check-hydration.mjs",
     "build:plugin": "mvn -B -f plugins/webhelp/dita-ot/java/pom.xml package",
     "test:graal": "node scripts/test-graal.mjs",
-    "test:examples": "node scripts/check-example-plugins.mjs"
+    "test:examples": "node scripts/check-example-plugins.mjs",
+    "site:examples": "node scripts/build-examples-site.mjs"
   },
   "devDependencies": {
     "@babel/parser": "^7.29.9",

@@ -22,6 +22,8 @@ cannot run in GraalJS, or when a Markdown link does not resolve.
 
 The examples in `examples/` are not part of a test command. Each example has a
 browser check script that its `README.md` tells how to run.
+`.github/workflows/pages.yml` publishes all the examples at each push to
+`main`, so a change that breaks the publish of an example fails that workflow.
 
 `.github/workflows/ci.yml` runs on each pull request and on each push to
 `main`. It runs `npm run quality`, `npm test`, `npm run test:webhelp`,

@@ -72,6 +72,10 @@ A customization ships in a separate DITA-OT plugin that you install next to WebH
 <param name="webhelp.lite.element-rendering" path="element-rendering.json"/>
 ```
 
+The [examples site](https://oxygenxml-incubator.github.io/webhelp-lite/)
+shows customizations of the application shell and of the content. The source
+of each example is in [`examples/`](examples/README.md).
+
 ## How it works
 
 A publish runs in five steps:
