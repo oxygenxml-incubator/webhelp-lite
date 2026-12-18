@@ -16,7 +16,9 @@ code: a contributed style sheet is enough.
 
 Every colour, radius, shadow, and type step resolves through a CSS custom
 property with the prefix `--wh-`. `plugins/elements/styles/design-tokens.css`
-declares the full set on `:root` and documents each group. A component does not
+declares the full set on `:root` and documents each group.
+[`references/tokens.md`](references/tokens.md) lists every token, its Tailwind
+name, and its use. A component does not
 write a colour literal. A component that needs a new colour adds a token.
 
 The Tailwind names come from the preset
@@ -190,6 +192,7 @@ it for each theme as in [Change the palette](#change-the-palette).
 | Hazard statement (`<hazardstatement>`) | `.hazardstatement_<type>` | `--wh-danger-*` for `danger`, `--wh-warning-*` for `warning`, `--wh-caution-*` for `caution`, `--wh-note-*` for `notice` |
 | Table (`<table>`, `<simpletable>`) | `.dita-table-frame`, `table`, `th`, `td` | `--wh-table-head-bg`, `--wh-table-head-text`, `--wh-table-border`, `--wh-table-stripe` (the row under the pointer) |
 | Link | `a` | `--wh-link`, `--wh-link-hover` |
+| Related links (`<related-links>`, `<linklist>`) | `.related-links`, `.related-links__title`, `.related-links__group`, `.related-links__group-label`, `.related-links__row`, `.related-links__text`, `.related-links__desc`, `.linklist`, `.linklist__title`, `.linklist__links`, `.linklist__desc`, `.linklist__info` | `--wh-border-subtle`, `--wh-surface-raised`, `--wh-text-secondary`, `--wh-box-inset`. A broken link has `.dita-xref--broken` and uses `--wh-danger-border` and `--wh-danger-accent`. |
 | Headings and body text | `h1` to `h6`, `p` | `--wh-text-primary`, `--wh-text-secondary`, `--wh-font-sans`, `--wh-read-body` |
 | Code font | all code | `--wh-font-mono`, `--wh-read-code` |
 | Box corners | notes, code blocks, tables | `--wh-radius-xs`, `--wh-radius-sm`, `--wh-radius-md` |
